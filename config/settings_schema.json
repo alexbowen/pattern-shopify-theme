@@ -1512,10 +1512,22 @@
         "default": "Ships soon."
       },
       {
+        "type": "header",
+        "content": "Available to order (order-in)"
+      },
+      {
         "type": "text",
-        "id": "availability_line_order_in",
-        "label": "Order-in line",
-        "default": "Ordered in for you, ships in 10-14 working days. Portugal and Spain only."
+        "id": "availability_lead_time",
+        "label": "Delivery time",
+        "default": "10–14 working days",
+        "info": "Used in every available-to-order text: the line under Add to cart, the cart line and the product page Postage row. The texts themselves are in Online Store > Themes > Edit default theme content (Pattern > Availability > Order in)."
+      },
+      {
+        "type": "text",
+        "id": "availability_regions",
+        "label": "Regions",
+        "default": "Portugal and Spain only",
+        "info": "Where available-to-order records ship, used in the same texts."
       },
       {
         "type": "range",
@@ -1545,36 +1557,12 @@
         "info": "With no date, or once it has passed, the cart shows the Pre-order badge and the product page line, e.g. \"Pre-order · ships soon\"."
       },
       {
-        "type": "text",
-        "id": "availability_cart_order_in",
-        "label": "Order-in cart line",
-        "default": "Ordered in · ships in 10-14 working days"
-      },
-      {
         "type": "header",
         "content": "Product page info rows"
       },
       {
         "type": "paragraph",
-        "content": "Postage, Collect and Delivery rows on the product page for arriving, pre-order and order-in records. In-stock and sold-out records keep each row's own text. The date suffix is added when the expected date is set and not past; you can also put {date} in a text."
-      },
-      {
-        "type": "text",
-        "id": "availability_info_postage_order_in",
-        "label": "Order-in postage",
-        "default": "Portugal & Spain only, ships 10-14 working days after you order"
-      },
-      {
-        "type": "text",
-        "id": "availability_info_collect_order_in",
-        "label": "Order-in collect",
-        "default": "Collect in store, Alcântara, once it arrives"
-      },
-      {
-        "type": "text",
-        "id": "availability_info_delivery_order_in",
-        "label": "Order-in delivery",
-        "default": "Lisbon delivery once it arrives"
+        "content": "Postage, Collect and Delivery rows on the product page for arriving and pre-order records (available-to-order records use the Delivery time and Regions above). In-stock and sold-out records keep each row's own text. The date suffix is added when the expected date is set and not past; you can also put {date} in a text."
       },
       {
         "type": "text",

@@ -50,6 +50,10 @@
   assign av_state = ''
   assign av_date = ''
   assign av_date_status = ''
+  # Available to order (order_in): one delivery time and one regions text (Theme settings >
+  # Availability) fill every order-in text
+  assign av_lead_time = settings.availability_lead_time | strip
+  assign av_regions = settings.availability_regions | strip
 
   if product != blank
     assign av_value = product.metafields.custom.pattern_availability.value | strip | downcase
@@ -148,10 +152,11 @@
             assign av_text = av_label | append: ' · ' | append: av_first | append: av_rest
           endif
         when 'order_in'
+          # Wording: locales (pattern.availability.order_in), delivery time and regions: settings
           if part == 'cart_line'
-            assign av_text = settings.availability_cart_order_in | default: 'Ordered in · ships in 10-14 working days'
+            assign av_text = 'pattern.availability.order_in.cart_line' | t: lead_time: av_lead_time
           else
-            assign av_text = settings.availability_line_order_in | default: 'Ordered in for you, ships in 10-14 working days. Portugal and Spain only.'
+            assign av_text = 'pattern.availability.order_in.line' | t: lead_time: av_lead_time, regions: av_regions
           endif
       endcase
       assign av_text = av_text | replace: '{date}', av_date | strip
@@ -198,11 +203,11 @@
         when 'order_in'
           case av_row
             when 'postage'
-              assign av_text = settings.availability_info_postage_order_in | default: 'Portugal & Spain only, ships 10-14 working days after you order'
+              assign av_text = 'pattern.availability.order_in.info_postage' | t: lead_time: av_lead_time, regions: av_regions
             when 'collect'
-              assign av_text = settings.availability_info_collect_order_in | default: 'Collect in store, Alcântara, once it arrives'
+              assign av_text = 'pattern.availability.order_in.info_collect' | t
             when 'delivery'
-              assign av_text = settings.availability_info_delivery_order_in | default: 'Lisbon delivery once it arrives'
+              assign av_text = 'pattern.availability.order_in.info_delivery' | t
           endcase
         when 'arriving'
           case av_row
