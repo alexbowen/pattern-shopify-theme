@@ -545,5 +545,16 @@
       "expanded": "Formulário de destinatário do cartão de oferta expandido",
       "collapsed": "Formulário de destinatário do cartão de oferta fechado"
     }
+  },
+  "pattern": {
+    "availability": {
+      "order_in": {
+        "line": "Disponível para encomenda · Envio em {{ lead_time }} · {{ regions }}",
+        "cart_line": "Disponível para encomenda · Envio em {{ lead_time }}",
+        "info_postage": "{{ regions }}, envio em {{ lead_time }}",
+        "info_collect": "Levantamento na loja, em Alcântara, assim que chegar",
+        "info_delivery": "Entrega em Lisboa assim que chegar"
+      }
+    }
   }
 }

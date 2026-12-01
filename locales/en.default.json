@@ -624,5 +624,16 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "pattern": {
+    "availability": {
+      "order_in": {
+        "line": "Available to order · Ships in {{ lead_time }} · {{ regions }}",
+        "cart_line": "Available to order · Ships in {{ lead_time }}",
+        "info_postage": "{{ regions }}, ships in {{ lead_time }}",
+        "info_collect": "Collect in store, Alcântara, once it arrives",
+        "info_delivery": "Lisbon delivery once it arrives"
+      }
+    }
   }
 }

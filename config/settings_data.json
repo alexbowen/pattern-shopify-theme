@@ -9,10 +9,8 @@
  */
 {
   "current": {
-    "availability_line_order_in": "Ordered in for you, ships in 10-14 working days. Portugal and Spain only.",
-    "availability_info_postage_order_in": "Portugal & Spain only, ships 10-14 working days after you order",
-    "availability_info_collect_order_in": "Collect in store, Alcântara, once it arrives",
-    "availability_info_delivery_order_in": "Lisbon delivery once it arrives",
+    "availability_lead_time": "10–14 working days",
+    "availability_regions": "Portugal and Spain only",
     "availability_info_postage_arriving": "Ships once it arrives",
     "availability_info_collect_arriving": "Collect in store once it arrives",
     "availability_info_delivery_arriving": "Lisbon delivery once it arrives",
