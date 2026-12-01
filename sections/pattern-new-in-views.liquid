@@ -8,6 +8,12 @@
   plain text links in look, but are role="tab" buttons for assistive tech, with arrow-key support.
   A view can be linked to with its hash (#new-in-flipside). Without JS only the first view shows.
 
+  Layout: the large title, then a controls row between two hairline rules ("Show" + the view tabs
+  on the left, the See all button on the right), the grid, then the See all button again and an
+  optional "browse everything" note. See all follows the active view (label, link, optional item
+  count). Switching views fades the new grid in (instant with reduced motion), holding the grid
+  area's height while it swaps.
+
   Cards use snippets/card-product.liquid in Dawn's grid / grid__item list markup, as the original
   New in section does, so .card__inner and .grid__item still match Audioly's selectors.
 
@@ -37,7 +43,8 @@
       assign view_count = view_count | plus: 1
       if view_count == 1
         assign first_url = view_collection.url
-        assign first_see_all = block.settings.see_all_label | default: see_all_default
+        assign first_see_all = block.settings.see_all_label | strip | default: see_all_default
+        assign first_count = view_collection.products_count
       endif
     endif
   endfor
@@ -62,111 +69,141 @@
 >
   <section class="pattern-wrap pattern-new-in-views__inner" aria-labelledby="PatternNewInViewsHeading-{{ section.id }}">
     <div class="pattern-new-in-views__head">
-      <div class="pattern-new-in-views__title">
-        <h2 class="pattern-display pattern-new-in-views__heading" id="PatternNewInViewsHeading-{{ section.id }}">
-          {{- section.settings.heading | escape -}}
-        </h2>
-
-        {%- if view_count > 1 -%}
-          <div
-            class="pattern-new-in-views__tabs"
-            role="tablist"
-            aria-label="{{ 'sections.pattern_new_in.views_label' | t: heading: section.settings.heading | escape }}"
-          >
-            {%- assign tab_index = 0 -%}
-            {%- for block in section.blocks -%}
-              {%- liquid
-                if block.settings.collection == blank or block.settings.collection.products_count == 0
-                  continue
-                endif
-                assign tab_index = tab_index | plus: 1
-                assign is_active = false
-                if tab_index == 1
-                  assign is_active = true
-                endif
-                assign view_label = block.settings.label | default: block.settings.collection.title
-                assign view_slug = view_label | handle
-                assign view_see_all = block.settings.see_all_label | default: see_all_default
-              -%}
-              <button
-                type="button"
-                class="pattern-new-in-views__tab"
-                id="new-in-{{ view_slug }}"
-                role="tab"
-                aria-selected="{{ is_active }}"
-                aria-controls="PatternNewInPanel-{{ block.id }}"
-                tabindex="{% if is_active %}0{% else %}-1{% endif %}"
-                data-view-hash="new-in-{{ view_slug }}"
-                data-see-all-url="{{ block.settings.collection.url }}"
-                data-see-all-label="{{ view_see_all | escape }}"
-                {{ block.shopify_attributes }}
-              >
-                {{- view_label | escape -}}
-              </button>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-      </div>
-
-      {%- if view_count > 0 -%}
-        <a href="{{ first_url }}" class="pattern-link pattern-new-in-views__see-all">
-          <span data-see-all-text>{{ first_see_all | escape }}</span>
-          {%- render 'pattern-arrow' -%}
-        </a>
-      {%- endif -%}
+      <h2 class="pattern-display pattern-new-in-views__heading" id="PatternNewInViewsHeading-{{ section.id }}">
+        {{- section.settings.heading | escape -}}
+      </h2>
     </div>
 
+    {%- capture see_all_button -%}
+      <a href="{{ first_url }}" class="pattern-new-in-views__see-all" data-see-all>
+        <span class="pattern-new-in-views__see-all-text" data-see-all-text>{{ first_see_all | escape }}</span>
+        {%- if section.settings.show_count -%}
+          <span class="pattern-new-in-views__count" data-see-all-count>({{ first_count }})</span>
+        {%- endif -%}
+        {%- render 'pattern-arrow' -%}
+      </a>
+    {%- endcapture -%}
+
     {%- if view_count > 0 -%}
-      {%- assign panel_index = 0 -%}
-      {%- for block in section.blocks -%}
-        {%- liquid
-          if block.settings.collection == blank or block.settings.collection.products_count == 0
-            continue
-          endif
-          assign panel_index = panel_index | plus: 1
-          assign is_active = false
-          if panel_index == 1
-            assign is_active = true
-          endif
-          assign view_label = block.settings.label | default: block.settings.collection.title
-          assign view_slug = view_label | handle
-        -%}
-        <div
-          class="pattern-new-in-views__panel"
-          id="PatternNewInPanel-{{ block.id }}"
-          {% if view_count > 1 %}
-            role="tabpanel" aria-labelledby="new-in-{{ view_slug }}" tabindex="0"
-          {% endif %}
-          {% unless is_active %}
-            hidden
-          {% endunless %}
-        >
-          <ul class="grid product-grid pattern-new-in-views__grid collection" role="list">
-            {%- for product in block.settings.collection.products limit: products_to_show -%}
-              {%- liquid
-                assign skip_card_styles = true
-                if forloop.first and is_active
-                  assign skip_card_styles = false
-                endif
-              -%}
-              <li class="grid__item">
-                {% render 'card-product',
-                  card_product: product,
-                  media_aspect_ratio: section.settings.image_ratio,
-                  image_shape: 'default',
-                  show_secondary_image: false,
-                  show_vendor: false,
-                  show_rating: false,
-                  lazy_load: true,
-                  skip_styles: skip_card_styles,
-                  quick_add: 'none',
-                  section_id: section.id
-                %}
-              </li>
-            {%- endfor -%}
-          </ul>
-        </div>
-      {%- endfor -%}
+      <div class="pattern-new-in-views__controls{% if view_count < 2 %} pattern-new-in-views__controls--single{% endif %}">
+        {%- if view_count > 1 -%}
+          <div class="pattern-new-in-views__tabs-wrap">
+            {%- if section.settings.tabs_label != blank -%}
+              <span class="pattern-label pattern-new-in-views__show" aria-hidden="true">{{ section.settings.tabs_label | escape }}</span>
+            {%- endif -%}
+            <div
+              class="pattern-new-in-views__tabs"
+              role="tablist"
+              aria-label="{{ 'sections.pattern_new_in.views_label' | t: heading: section.settings.heading | escape }}"
+            >
+              {%- assign tab_index = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  if block.settings.collection == blank or block.settings.collection.products_count == 0
+                    continue
+                  endif
+                  assign tab_index = tab_index | plus: 1
+                  assign is_active = false
+                  if tab_index == 1
+                    assign is_active = true
+                  endif
+                  assign view_label = block.settings.label | default: block.settings.collection.title
+                  assign view_slug = view_label | handle
+                  assign view_see_all = block.settings.see_all_label | strip | default: see_all_default
+                -%}
+                <button
+                  type="button"
+                  class="pattern-new-in-views__tab"
+                  id="new-in-{{ view_slug }}"
+                  role="tab"
+                  aria-selected="{{ is_active }}"
+                  aria-controls="PatternNewInPanel-{{ block.id }}"
+                  tabindex="{% if is_active %}0{% else %}-1{% endif %}"
+                  data-view-hash="new-in-{{ view_slug }}"
+                  data-see-all-url="{{ block.settings.collection.url }}"
+                  data-see-all-label="{{ view_see_all | escape }}"
+                  data-see-all-count="{{ block.settings.collection.products_count }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {{- view_label | escape -}}
+                  {%- if section.settings.show_tab_counts -%}
+                    <span class="pattern-new-in-views__tab-count">{{ block.settings.collection.products_count }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {{ see_all_button }}
+      </div>
+
+      <div class="pattern-new-in-views__panels" data-panels>
+        {%- assign panel_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            if block.settings.collection == blank or block.settings.collection.products_count == 0
+              continue
+            endif
+            assign panel_index = panel_index | plus: 1
+            assign is_active = false
+            if panel_index == 1
+              assign is_active = true
+            endif
+            assign view_label = block.settings.label | default: block.settings.collection.title
+            assign view_slug = view_label | handle
+          -%}
+          <div
+            class="pattern-new-in-views__panel"
+            id="PatternNewInPanel-{{ block.id }}"
+            {% if view_count > 1 %}
+              role="tabpanel" aria-labelledby="new-in-{{ view_slug }}" tabindex="0"
+            {% endif %}
+            {% unless is_active %}
+              hidden
+            {% endunless %}
+          >
+            <ul class="grid product-grid pattern-new-in-views__grid collection" role="list">
+              {%- for product in block.settings.collection.products limit: products_to_show -%}
+                {%- liquid
+                  assign skip_card_styles = true
+                  if forloop.first and is_active
+                    assign skip_card_styles = false
+                  endif
+                -%}
+                <li class="grid__item">
+                  {% render 'card-product',
+                    card_product: product,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    image_shape: 'default',
+                    show_secondary_image: false,
+                    show_vendor: false,
+                    show_rating: false,
+                    lazy_load: true,
+                    skip_styles: skip_card_styles,
+                    quick_add: 'none',
+                    section_id: section.id
+                  %}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="pattern-new-in-views__foot">
+        {{ see_all_button }}
+        {%- if section.settings.show_browse_note and section.settings.browse_note_link != blank -%}
+          <p class="pattern-new-in-views__note">
+            {%- if section.settings.browse_note_text != blank -%}
+              <span>{{ section.settings.browse_note_text | escape }}</span>
+            {%- endif -%}
+            <a href="{{ section.settings.browse_note_link | escape }}" class="pattern-new-in-views__note-link">
+              {{- section.settings.browse_note_link_text | default: 'Browse everything' | escape -}}
+              {%- render 'pattern-arrow' -%}
+            </a>
+          </p>
+        {%- endif -%}
+      </div>
     {%- elsif request.design_mode -%}
       {%- comment -%} No view has a collection yet: placeholder cards so the layout shows in the editor. {%- endcomment -%}
       <ul class="grid product-grid pattern-new-in-views__grid collection" role="list">
@@ -183,7 +220,7 @@
 {%- if view_count > 1 -%}
   <noscript>
     <style>
-      #shopify-section-{{ section.id }} .pattern-new-in-views__tabs { display: none; }
+      #shopify-section-{{ section.id }} .pattern-new-in-views__tabs-wrap { display: none; }
     </style>
   </noscript>
 {%- endif -%}
@@ -191,6 +228,7 @@
 {% stylesheet %}
   .pattern-new-in-views {
     display: block;
+    --niv-rule: color-mix(in srgb, var(--pattern-ink) 18%, transparent);
   }
 
   .pattern-new-in-views--wide .pattern-new-in-views__inner {
@@ -205,67 +243,93 @@
     padding-bottom: var(--pattern-section-space);
   }
 
-  /* Heading and view labels on the left, See all on the right of the same row */
-  .pattern-new-in-views__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.2rem 3.2rem;
-  }
-
-  .pattern-new-in-views__title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 1.2rem 4.8rem;
-    min-width: 0;
-  }
-
   .pattern-new-in-views__heading {
     font-size: clamp(4rem, 5vw, 7.2rem);
     line-height: 1;
     letter-spacing: -0.04em;
   }
 
-  /* View labels: plain text links, no boxes or tab shapes */
+  /* Controls row: hairline rules above and below, "Show" + tabs on the left, See all on the right */
+  .pattern-new-in-views__inner > .pattern-new-in-views__controls {
+    margin-top: -1.6rem;
+  }
+
+  .pattern-new-in-views__controls {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2.4rem;
+    border-top: 1px solid var(--niv-rule);
+    border-bottom: 1px solid var(--niv-rule);
+  }
+
+  .pattern-new-in-views__controls--single {
+    justify-content: flex-end;
+    padding: 1.2rem 0;
+  }
+
+  .pattern-new-in-views__tabs-wrap {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    min-width: 0;
+  }
+
+  .pattern-new-in-views__show {
+    flex: 0 0 auto;
+    color: var(--pattern-muted);
+  }
+
   .pattern-new-in-views__tabs {
     display: flex;
+    align-self: stretch;
     gap: 3.2rem;
     min-width: 0;
   }
 
+  /* Tabs: plain text, no boxes. Active: orange text with a 2px orange underline on the bottom
+     rule. Inactive: underline in the text colour on hover. */
   .pattern-new-in-views__tab {
     flex: 0 0 auto;
-    margin: 0;
-    padding: 0.8rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 -1px;
+    padding: 1.8rem 0 calc(1.8rem - 1px);
     border: 0;
+    border-bottom: 2px solid transparent;
     background: none;
     border-radius: 0;
     box-shadow: none;
-    color: var(--pattern-muted);
+    color: var(--pattern-ink);
     font-family: var(--font-body);
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.6rem;
-    text-decoration-color: transparent;
+    text-decoration: none;
+    text-underline-offset: 0.5rem;
     cursor: pointer;
-    transition: color 0.15s ease, text-decoration-color 0.2s ease;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  /* Hover: ink text, underline in the text colour. Active view: burnt orange text and underline. */
   .pattern-new-in-views__tab:hover {
-    color: var(--pattern-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-decoration-color: currentColor;
   }
 
   .pattern-new-in-views__tab[aria-selected='true'] {
     color: var(--accent-text);
-    text-decoration-color: currentColor;
+    border-bottom-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .pattern-new-in-views__tab-count {
+    font-family: var(--font-mono, 'DM Mono', monospace);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--pattern-muted);
   }
 
   .pattern-new-in-views__tab:focus {
@@ -273,17 +337,99 @@
   }
 
   .pattern-new-in-views__tab:focus-visible {
-    outline: 2px solid var(--pattern-ink);
-    outline-offset: 0.4rem;
+    outline: 2px solid var(--accent);
+    outline-offset: 0.2rem;
   }
 
+  /* See all: a real button (ink border on paper), at the end of the controls row and under the grid */
   .pattern-new-in-views__see-all {
     flex: 0 0 auto;
-    transition: color 0.15s ease;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 4.8rem;
+    margin: 0.8rem 0;
+    padding: 0 2rem;
+    border: 1px solid var(--pattern-ink);
+    background-color: var(--pattern-paper);
+    color: var(--pattern-ink);
+    font-family: var(--font-body);
+    font-size: 1.9rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    text-underline-offset: 0.4rem;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  .pattern-new-in-views__see-all:hover {
+  .pattern-new-in-views__see-all:hover,
+  .pattern-new-in-views__see-all:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .pattern-new-in-views__see-all:hover .pattern-new-in-views__see-all-text,
+  .pattern-new-in-views__see-all:focus-visible .pattern-new-in-views__see-all-text {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+
+  .pattern-new-in-views__see-all:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0.3rem;
+    box-shadow: none;
+  }
+
+  .pattern-new-in-views__count {
+    font-family: var(--font-mono, 'DM Mono', monospace);
+    font-size: 1.4rem;
+    color: var(--pattern-muted);
+  }
+
+  /* Under the grid: See all again (left-aligned), then the note */
+  .pattern-new-in-views__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .pattern-new-in-views__foot .pattern-new-in-views__see-all {
+    align-self: flex-start;
+    margin: 0;
+  }
+
+  .pattern-new-in-views__note {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.2rem;
+    font-family: var(--font-mono, 'DM Mono', monospace);
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--pattern-muted);
+  }
+
+  .pattern-new-in-views__note-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     color: var(--pattern-ink);
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.3rem;
+  }
+
+  .pattern-new-in-views__note-link:hover,
+  .pattern-new-in-views__note-link:focus-visible {
+    color: var(--accent-text);
+  }
+
+  .pattern-new-in-views__note-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0.2rem;
   }
 
   .pattern-new-in-views__panel:focus {
@@ -291,12 +437,29 @@
   }
 
   .pattern-new-in-views__panel:focus-visible {
-    outline: 2px solid var(--pattern-ink);
+    outline: 2px solid var(--accent);
     outline-offset: 0.8rem;
   }
 
   .pattern-new-in-views__panel[hidden] {
     display: none;
+  }
+
+  /* View switch: the new grid fades in (the script holds the grid area's height meanwhile) */
+  .pattern-new-in-views__panel.is-entering {
+    opacity: 0;
+  }
+
+  .pattern-new-in-views__panel.is-fading {
+    transition: opacity 0.18s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pattern-new-in-views__panel.is-fading,
+    .pattern-new-in-views__tab,
+    .pattern-new-in-views__see-all {
+      transition: none;
+    }
   }
 
   /* Dawn's .grid is a flex row with fixed column widths; here it's an auto-fit grid */
@@ -316,40 +479,64 @@
   }
 
   @media screen and (max-width: 749px) {
-    /* Heading on its own row; labels and See all share the row below */
-    .pattern-new-in-views__head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 1.6rem 2rem;
+    /* Controls: the rules hold the tab row, which scrolls sideways; See all full width below */
+    .pattern-new-in-views__inner > .pattern-new-in-views__controls {
+      margin-top: -2rem;
     }
 
-    .pattern-new-in-views__title {
-      display: contents;
+    .pattern-new-in-views__controls {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.6rem;
+      border: 0;
     }
 
-    .pattern-new-in-views__heading {
-      grid-column: 1 / -1;
+    .pattern-new-in-views__controls--single {
+      padding: 0;
     }
 
-    /* One horizontally scrollable row of labels, no visible scrollbar */
-    .pattern-new-in-views__tabs {
-      gap: 2.8rem;
-      margin-left: calc(var(--pattern-gutter) * -1);
-      padding-left: var(--pattern-gutter);
+    .pattern-new-in-views__tabs-wrap {
+      gap: 2rem;
+      margin: 0 calc(var(--pattern-gutter) * -1);
+      padding: 0 var(--pattern-gutter);
+      border-top: 1px solid var(--niv-rule);
+      border-bottom: 1px solid var(--niv-rule);
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
 
-    .pattern-new-in-views__tabs::-webkit-scrollbar {
+    .pattern-new-in-views__tabs-wrap::-webkit-scrollbar {
       display: none;
     }
-  }
 
-  /* Under 750px: two columns ("Products on mobile" sets how many show, above) */
-  @media screen and (max-width: 749px) {
+    .pattern-new-in-views__tabs {
+      gap: 2.8rem;
+    }
+
+    .pattern-new-in-views__tab {
+      font-size: 1.8rem;
+      padding: 1.4rem 0 calc(1.4rem - 1px);
+    }
+
+    /* The scrolling row clips anything outside it, so the focus ring sits inside the tab */
+    .pattern-new-in-views__tab:focus-visible {
+      outline-offset: -0.2rem;
+    }
+
+    .pattern-new-in-views__see-all {
+      justify-content: center;
+      width: 100%;
+      margin: 0;
+      font-size: 1.7rem;
+    }
+
+    .pattern-new-in-views__foot .pattern-new-in-views__see-all {
+      align-self: stretch;
+    }
+
+    /* Two columns ("Products on mobile" sets how many show, above) */
     .pattern-new-in-views .pattern-new-in-views__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 3.2rem 1.2rem;
@@ -363,8 +550,9 @@
       connectedCallback() {
         this.tabs = Array.from(this.querySelectorAll('[role="tab"]'));
         if (this.tabs.length === 0) return;
-        this.seeAll = this.querySelector('.pattern-new-in-views__see-all');
-        this.seeAllText = this.seeAll ? this.seeAll.querySelector('[data-see-all-text]') : null;
+        this.seeAlls = Array.from(this.querySelectorAll('[data-see-all]'));
+        this.panelsWrap = this.querySelector('[data-panels]');
+        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         this.onClick = (event) => {
           const tab = event.target.closest('[role="tab"]');
@@ -401,6 +589,11 @@
       }
 
       select(tab, { focus = false, updateHash = false } = {}) {
+        const newPanel = document.getElementById(tab.getAttribute('aria-controls'));
+        const changing = newPanel && newPanel.hidden;
+        // Hold the grid area's height while the views swap, so the page doesn't jump.
+        if (changing && this.panelsWrap) this.panelsWrap.style.minHeight = `${this.panelsWrap.offsetHeight}px`;
+
         this.tabs.forEach((t) => {
           const active = t === tab;
           t.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -409,10 +602,16 @@
           if (panel) panel.hidden = !active;
         });
 
-        if (this.seeAll) {
-          this.seeAll.href = tab.dataset.seeAllUrl;
-          if (this.seeAllText) this.seeAllText.textContent = tab.dataset.seeAllLabel;
-        }
+        // See all (controls row and under the grid): label, link and item count follow the view.
+        this.seeAlls.forEach((link) => {
+          link.href = tab.dataset.seeAllUrl;
+          const text = link.querySelector('[data-see-all-text]');
+          if (text) text.textContent = tab.dataset.seeAllLabel;
+          const count = link.querySelector('[data-see-all-count]');
+          if (count) count.textContent = `(${tab.dataset.seeAllCount})`;
+        });
+
+        if (changing) this.fadeIn(newPanel);
 
         if (focus) {
           tab.focus();
@@ -423,6 +622,26 @@
         if (updateHash && history.replaceState) {
           history.replaceState(history.state, '', '#' + tab.dataset.viewHash);
         }
+      }
+
+      fadeIn(panel) {
+        const release = () => {
+          panel.classList.remove('is-entering', 'is-fading');
+          if (this.panelsWrap) this.panelsWrap.style.minHeight = '';
+        };
+        clearTimeout(this.fadeTimer);
+        if (this.reduceMotion.matches) {
+          release();
+          return;
+        }
+        panel.classList.add('is-entering');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            panel.classList.add('is-fading');
+            panel.classList.remove('is-entering');
+          });
+        });
+        this.fadeTimer = setTimeout(release, 260);
       }
 
       handleKey(event) {
@@ -506,6 +725,59 @@
       "default": "square"
     },
     {
+      "type": "header",
+      "content": "Controls"
+    },
+    {
+      "type": "text",
+      "id": "tabs_label",
+      "label": "Label before the tabs",
+      "default": "Show"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tab_counts",
+      "label": "Show tab counts",
+      "info": "The number of products in each view's collection, after its label.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show item count",
+      "info": "Adds the active view's product count to the See all button, e.g. \"All new electronic arrivals (142)\".",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Under the grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_browse_note",
+      "label": "Show 'browse everything' note under the grid",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "browse_note_text",
+      "label": "Note text",
+      "default": "Plus more titles available to order"
+    },
+    {
+      "type": "text",
+      "id": "browse_note_link",
+      "label": "Note link",
+      "info": "A page address. Empty hides the note.",
+      "default": "/collections/all?sort_by=created-descending"
+    },
+    {
+      "type": "text",
+      "id": "browse_note_link_text",
+      "label": "Note link text",
+      "default": "Browse everything"
+    },
+    {
       "type": "paragraph",
       "content": "Views with no collection, or an empty one, are hidden. For Audioly play buttons, add an Apps section directly below with one \"featured collection\" play buttons block per view, each set to that view's collection."
     }
@@ -529,7 +801,8 @@
         {
           "type": "text",
           "id": "see_all_label",
-          "label": "\"See all\" link text",
+          "label": "See all label",
+          "info": "The See all button's text for this view (it links to the view's collection). Empty shows \"See all\".",
           "default": "See all"
         }
       ]
@@ -539,9 +812,9 @@
     {
       "name": "Pattern new in (views)",
       "blocks": [
-        { "type": "view", "settings": { "label": "Electronic" } },
-        { "type": "view", "settings": { "label": "Flipside" } },
-        { "type": "view", "settings": { "label": "Popular" } }
+        { "type": "view", "settings": { "label": "Electronic", "see_all_label": "All new electronic arrivals" } },
+        { "type": "view", "settings": { "label": "Flipside", "see_all_label": "All new flipside arrivals" } },
+        { "type": "view", "settings": { "label": "Popular", "see_all_label": "All popular arrivals" } }
       ]
     }
   ]

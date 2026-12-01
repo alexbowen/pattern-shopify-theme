@@ -215,7 +215,7 @@
           "settings": {
             "label": "Electronic",
             "collection": "new-in-electronic",
-            "see_all_label": "See all"
+            "see_all_label": "All new electronic arrivals"
           }
         },
         "view_flipside": {
@@ -223,7 +223,7 @@
           "settings": {
             "label": "Flipside",
             "collection": "new-in-flipside",
-            "see_all_label": "See all"
+            "see_all_label": "All new flipside arrivals"
           }
         },
         "view_popular": {
@@ -231,7 +231,7 @@
           "settings": {
             "label": "Popular",
             "collection": "new-in-popular",
-            "see_all_label": "See all"
+            "see_all_label": "All popular arrivals"
           }
         }
       },
@@ -700,7 +700,7 @@
           "settings": {
             "label": "All",
             "collection": "coming-soon-electronic",
-            "see_all_label": "See all"
+            "see_all_label": "All coming soon"
           }
         },
         "view_MBe8NG": {
@@ -708,7 +708,7 @@
           "settings": {
             "label": "This week",
             "collection": "this-week-coming-soon",
-            "see_all_label": "See all"
+            "see_all_label": "All arriving this week"
           }
         },
         "view_LH93Yw": {
@@ -716,7 +716,7 @@
           "settings": {
             "label": "Pre order",
             "collection": "pre-order-coming-soon",
-            "see_all_label": "See all"
+            "see_all_label": "All pre-orders"
           }
         }
       },
@@ -732,7 +732,9 @@
         "products_to_show": 12,
         "products_on_mobile": 8,
         "container_width": "standard",
-        "image_ratio": "square"
+        "image_ratio": "square",
+        "show_count": false,
+        "show_browse_note": false
       }
     },
     "179548282811c2c151": {
