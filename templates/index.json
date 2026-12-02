@@ -56,7 +56,7 @@
         "record_3": {
           "type": "pattern-record",
           "settings": {
-            "product": "philip-chernikov-rodella-incl-janeret-remix",
+            "product": "js-zeiter-accelerate-ep-syncro74-b2b",
             "label": "",
             "artist": "",
             "title": ""
@@ -246,7 +246,14 @@
         "products_to_show": 12,
         "products_on_mobile": 12,
         "container_width": "standard",
-        "image_ratio": "square"
+        "image_ratio": "square",
+        "tabs_label": "Show",
+        "show_tab_counts": false,
+        "show_count": true,
+        "show_browse_note": true,
+        "browse_note_text": "Plus more titles available to order",
+        "browse_note_link": "/collections/all?sort_by=created-descending",
+        "browse_note_link_text": "Browse everything"
       }
     },
     "apps_new_in_views_audioly": {
@@ -733,8 +740,13 @@
         "products_on_mobile": 8,
         "container_width": "standard",
         "image_ratio": "square",
+        "tabs_label": "Show",
+        "show_tab_counts": false,
         "show_count": false,
-        "show_browse_note": false
+        "show_browse_note": false,
+        "browse_note_text": "Plus more titles available to order",
+        "browse_note_link": "/collections/all?sort_by=created-descending",
+        "browse_note_link_text": "Browse everything"
       }
     },
     "179548282811c2c151": {
