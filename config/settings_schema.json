@@ -1661,7 +1661,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "A \"Browse\" row on the collection page that switches between the shop shelf, the available-to-order shelf and the full catalogue. It shows only on the three collections below, each link sorted newest first."
+        "content": "A \"Browse\" row on the collection page that switches between the shop shelf, the available-to-order shelf and the full catalogue. It shows only on the three collections below. Each tab links to /collections/<handle>?sort_by=<sort>; the current tab is found by handle, so it stays marked whatever sort is picked."
       },
       {
         "type": "checkbox",
@@ -1692,6 +1692,23 @@
         "default": "in-the-shop"
       },
       {
+        "type": "select",
+        "id": "shelf_shop_sort",
+        "label": "Sort",
+        "options": [
+          { "value": "created-descending", "label": "Newest first" },
+          { "value": "created-ascending", "label": "Oldest first" },
+          { "value": "title-ascending", "label": "Title A-Z" },
+          { "value": "title-descending", "label": "Title Z-A" },
+          { "value": "price-ascending", "label": "Price low-high" },
+          { "value": "price-descending", "label": "Price high-low" },
+          { "value": "best-selling", "label": "Best selling" },
+          { "value": "default", "label": "Collection default" }
+        ],
+        "default": "created-descending",
+        "info": "Added to the link as ?sort_by=. Collection default adds nothing, so the collection's own sort applies."
+      },
+      {
         "type": "header",
         "content": "Available-to-order shelf"
       },
@@ -1708,6 +1725,23 @@
         "default": "available-to-order"
       },
       {
+        "type": "select",
+        "id": "shelf_order_sort",
+        "label": "Sort",
+        "options": [
+          { "value": "created-descending", "label": "Newest first" },
+          { "value": "created-ascending", "label": "Oldest first" },
+          { "value": "title-ascending", "label": "Title A-Z" },
+          { "value": "title-descending", "label": "Title Z-A" },
+          { "value": "price-ascending", "label": "Price low-high" },
+          { "value": "price-descending", "label": "Price high-low" },
+          { "value": "best-selling", "label": "Best selling" },
+          { "value": "default", "label": "Collection default" }
+        ],
+        "default": "title-ascending",
+        "info": "Added to the link as ?sort_by=. Collection default adds nothing, so the collection's own sort applies."
+      },
+      {
         "type": "header",
         "content": "Full catalogue"
       },
@@ -1722,6 +1756,23 @@
         "id": "shelf_all_handle",
         "label": "Collection handle",
         "default": "all"
+      },
+      {
+        "type": "select",
+        "id": "shelf_all_sort",
+        "label": "Sort",
+        "options": [
+          { "value": "created-descending", "label": "Newest first" },
+          { "value": "created-ascending", "label": "Oldest first" },
+          { "value": "title-ascending", "label": "Title A-Z" },
+          { "value": "title-descending", "label": "Title Z-A" },
+          { "value": "price-ascending", "label": "Price low-high" },
+          { "value": "price-descending", "label": "Price high-low" },
+          { "value": "best-selling", "label": "Best selling" },
+          { "value": "default", "label": "Collection default" }
+        ],
+        "default": "created-descending",
+        "info": "Added to the link as ?sort_by=. Collection default adds nothing, so the collection's own sort applies."
       },
       {
         "type": "header",

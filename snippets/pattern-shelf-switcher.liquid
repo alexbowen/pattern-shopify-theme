@@ -2,7 +2,9 @@
   Shelf switcher: a "Browse" row on the collection page between the shop shelf (in-the-shop), the
   available-to-order shelf and the full catalogue (all). Shows only when the current collection is
   one of the three. Labels, handles and options: Theme settings > Shop shelves. Each tab is a link
-  to its collection sorted newest first; the current one is marked with aria-current="page".
+  to the address built by snippets/pattern-shelf-url.liquid (handle + the shelf's Sort setting).
+  The current tab is found by collection handle, not by URL, so it stays marked whatever sort is
+  picked; it gets aria-current="page".
   Styles: .pattern-shelves in assets/pattern-collection.css (same look as the new-in controls row).
 
   Collection note (one quiet line; the "all" collection has none):
@@ -57,8 +59,8 @@
           echo '<span>'
           echo 'pattern.shelves.order_in_lead' | t
           echo '</span> <a href="'
-          echo order_collection.url
-          echo '?sort_by=created-descending" class="pattern-shelves__note-link">'
+          render 'pattern-shelf-url', shelf: 'order'
+          echo '" class="pattern-shelves__note-link">'
           echo 'pattern.shelves.order_in_link' | t: count: order_count
           render 'pattern-arrow'
           echo '</a>'
@@ -85,16 +87,19 @@
             case forloop.index
               when 1
                 assign shelf_label = label_shop
+                assign shelf_key = 'shop'
               when 2
                 assign shelf_label = label_order
+                assign shelf_key = 'order'
               else
                 assign shelf_label = label_all
+                assign shelf_key = 'all'
             endcase
             assign shelf_collection = collections[shelf_handle]
-            assign shelf_url = '/collections/' | append: shelf_handle | append: '?sort_by=created-descending'
-            if shelf_collection.url != blank
-              assign shelf_url = shelf_collection.url | append: '?sort_by=created-descending'
-            endif
+            capture shelf_url
+              render 'pattern-shelf-url', shelf: shelf_key
+            endcapture
+            assign shelf_url = shelf_url | strip
             assign is_current = false
             if current.handle == shelf_handle
               assign is_current = true
