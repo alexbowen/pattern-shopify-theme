@@ -1736,9 +1736,20 @@
       {
         "type": "checkbox",
         "id": "shelves_show_intro",
-        "label": "Show the intro line under the row",
+        "label": "Show the collection note",
         "default": true,
         "info": "Available-to-order shelf: the delivery time and regions from Availability. Shop shelf: \"Looking for something else? N titles are available to order\", hidden when there are none."
+      },
+      {
+        "type": "select",
+        "id": "shelves_note_position",
+        "label": "Collection note position",
+        "options": [
+          { "value": "top", "label": "Top" },
+          { "value": "bottom", "label": "Bottom" }
+        ],
+        "default": "bottom",
+        "info": "Top: under the Browse row. Bottom: after the records and page numbers."
       }
     ]
   },

@@ -285,6 +285,18 @@
             {%- endif -%}
           </div>
         {%- endif -%}
+        {%- comment -%}
+          Shop shelves note when Theme settings > Shop shelves > Collection note position is Bottom:
+          a closing line after the grid and pagination. Inside #ProductGridContainer, so facets.js
+          re-renders it with the grid on every filter / sort / page change.
+        {%- endcomment -%}
+        {%- liquid
+          assign shelf_note_container = ''
+          if section.settings.filter_type != 'vertical'
+            assign shelf_note_container = 'page-width'
+          endif
+        -%}
+        {% render 'pattern-shelf-switcher', current: collection, position: 'bottom', container_class: shelf_note_container %}
       </div>
     </div>
   {%- endpaginate -%}

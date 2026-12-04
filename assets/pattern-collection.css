@@ -904,29 +904,58 @@
   outline-offset: 0.2rem;
 }
 
-/* Intro line: one short muted mono line under the row */
-.pattern-shelves__intro {
-  margin: 1.2rem 0 0;
+/* Collection note (snippets/pattern-shelf-switcher.liquid): one quiet muted mono line. Top: under
+   the Browse row. Bottom (default): a closing block after the grid and pagination, a hairline
+   rule above. The link underline follows the text colour; orange only on hover / focus. */
+.pattern-shelves__note {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 1.3rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--pattern-muted);
 }
 
-.pattern-shelves__intro-link {
-  margin-left: 0.4rem;
+.pattern-shelves__note--top {
+  margin-top: 1.2rem;
+}
+
+.pattern-shelves-foot {
+  --shelves-rule: color-mix(in srgb, var(--pattern-ink) 18%, transparent);
+  margin-top: 4.8rem;
+}
+
+.pattern-shelves__note--bottom {
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--shelves-rule);
+}
+
+.pattern-shelves__note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--pattern-ink);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-decoration-color: currentColor;
   text-underline-offset: 0.3rem;
 }
 
-.pattern-shelves__intro-link:hover,
-.pattern-shelves__intro-link:focus-visible {
+.pattern-shelves__note-link .pattern-arrow {
+  flex: 0 0 auto;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.pattern-shelves__note-link:hover,
+.pattern-shelves__note-link:focus-visible {
   color: var(--accent-text);
 }
 
-.pattern-shelves__intro-link:focus-visible {
+.pattern-shelves__note-link:focus {
+  outline: none;
+}
+
+.pattern-shelves__note-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 0.2rem;
 }
@@ -934,6 +963,24 @@
 @media screen and (max-width: 749px) {
   .pattern-shelves {
     margin-top: 1.6rem;
+  }
+
+  .pattern-shelves-foot {
+    margin-top: 3.2rem;
+  }
+
+  .pattern-shelves__note--bottom {
+    padding-top: 2rem;
+  }
+
+  .pattern-shelves__note-link {
+    display: inline;
+  }
+
+  .pattern-shelves__note-link .pattern-arrow {
+    display: inline-block;
+    margin-left: 0.4rem;
+    vertical-align: -0.2rem;
   }
 
   .pattern-shelves__row {
