@@ -789,12 +789,13 @@
 
 /* ===== Shop shelves in the filter row (snippets/pattern-shelf-switcher.liquid, position 'bar') =====
    On in-the-shop / available-to-order / all the controls are one band between two hairlines:
-   [Browse  In store  To order  All] | [Format] [Condition] [Label] ....... [Sort]
+   [Browse  In store  To order  All] .............. [Format] [Condition] [Label] [Sort]
    - Tabs: plain text links. Current: orange text, 2px orange underline sitting on the band's
      bottom rule; others underline on hover. The tabs run the full height of the row, so the
      underline lands on the rule and the text centres with the boxed controls.
-   - 1280px and wider: one row. 750-1279px: the tabs get their own line above the filters (a
-     hairline between, which the underline sits on). Under 750px: the tabs line scrolls sideways,
+   - 1280px and wider: one row, tabs left, filters + sort right-aligned as one cluster (equal
+     1rem gaps). 750-1279px: the tabs get their own line, a hairline (which the underline sits
+     on), then the filters + sort left-aligned. Under 750px: the tabs line scrolls sideways,
      then Filters + Sort (snippets/pattern-filter-bar.liquid mobile copy). */
 :is(.template-collection, .template-search) .filter-bar-container--shelves {
   --shelves-rule: var(--pattern-hairline);
@@ -877,10 +878,14 @@
   outline-offset: -0.2rem;
 }
 
-/* Desktop: tabs + divider, then the filters and sort, on one centre line */
+/* Desktop: tabs on the left, filters + sort on the right, on one centre line. If they ever
+   don't fit (many filter groups), the cluster wraps whole onto the next line rather than
+   squashing. */
 :is(.template-collection, .template-search) .filter-bar__row--shelves {
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: stretch;
-  gap: 2.4rem;
+  gap: 0 2.4rem;
   min-height: 6.4rem;
 }
 
@@ -896,16 +901,22 @@
   align-self: stretch;
 }
 
-.filter-bar__divider {
-  flex: 0 0 1px;
+.filter-bar__row--shelves .filter-bar__controls {
+  flex: 0 1 auto;
   align-self: center;
-  width: 1px;
-  height: 2.4rem;
-  background-color: var(--shelves-rule, var(--pattern-hairline));
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-left: auto;
 }
 
-.filter-bar__row--shelves .filter-bar__controls {
-  align-self: center;
+.filter-bar__row--shelves .filter-bar__filters {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.filter-bar__row--shelves .filter-bar__meta {
+  margin-left: 0;
 }
 
 /* 750-1279px: tabs on their own line above the filters */
@@ -927,13 +938,15 @@
     display: none;
   }
 
-  .filter-bar__divider {
-    display: none;
-  }
-
   .filter-bar__row--shelves .filter-bar__controls {
     align-self: stretch;
+    justify-content: flex-start;
+    margin-left: 0;
     padding: 1.2rem 0;
+  }
+
+  .filter-bar__row--shelves .filter-bar__filters {
+    justify-content: flex-start;
   }
 }
 

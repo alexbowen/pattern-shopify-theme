@@ -565,6 +565,7 @@ class FacetFiltersForm extends HTMLElement {
         if (!(details instanceof HTMLDetailsElement)) return;
         if (!details.matches('.filter-chip-disclosure, .filter-sheet > details')) return;
         details.querySelector(':scope > summary')?.setAttribute('aria-expanded', String(details.open));
+        if (details.open && details.matches('.filter-chip-disclosure')) FacetFiltersForm.alignFilterPopover(details);
         if (details.open && details.closest('.filter-sheet')) {
           setTimeout(() => details.querySelector('.filter-sheet__close')?.focus(), 150);
         }
@@ -583,6 +584,22 @@ class FacetFiltersForm extends HTMLElement {
         }
       });
     });
+  }
+
+  // Filter bar popovers open left-aligned to their button. One that would run past the right edge
+  // of the screen (the last groups in the right-aligned shop-shelf row) opens right-aligned
+  // instead, unless that would run it off the left edge. Re-runs after an AJAX re-render, since
+  // re-opening the new <details> fires 'toggle' again.
+  static alignFilterPopover(details) {
+    const popover = details.querySelector('.filter-chip__popover');
+    if (!popover) return;
+    popover.classList.remove('filter-chip__popover--end');
+    const margin = 16;
+    const viewport = document.documentElement.clientWidth;
+    const rect = popover.getBoundingClientRect();
+    if (rect.right <= viewport - margin) return;
+    const summary = details.querySelector(':scope > summary').getBoundingClientRect();
+    if (summary.right - rect.width >= margin) popover.classList.add('filter-chip__popover--end');
   }
 
   static renderActiveFacets(html) {
