@@ -1,5 +1,5 @@
 /* Collection filter UI: discovery zone (genre pills, origin line) in the sticky bar, utility zone
-   (format, condition, in stock, count, sort) below its hairline. Markup: snippets/genre-pills.liquid,
+   (format, condition, count, sort) below its hairline. Markup: snippets/genre-pills.liquid,
    genre-tray.liquid, origin-line.liquid, pattern-filter-bar.liquid, pattern-sort.liquid.
 
    Palette: --pattern-opal / --pattern-sandstone / --pattern-charcoal (+ --pattern-opal-text for
@@ -687,6 +687,16 @@ body:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   padding: 0.2rem 0 1rem;
 }
 
+/* Filters + count / sort. A wrapper so the shop-shelf tabs can lead the row
+   (assets/pattern-collection.css); without tabs it lays out exactly as the row did. */
+.filter-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .filter-bar__filters {
   display: flex;
   flex-wrap: wrap;
@@ -718,7 +728,7 @@ body:has(.section-header.shopify-section-header-sticky:not(.shopify-section-head
   font-variant-numeric: tabular-nums;
 }
 
-/* Quiet control: dropdown chips, In stock toggle, mobile Filters button */
+/* Quiet control: dropdown chips, mobile Filters button */
 .filter-chip,
 .filter-bar .facets__summary.filter-chip {
   display: inline-flex;
@@ -754,23 +764,15 @@ summary.filter-chip::-webkit-details-marker {
 }
 
 /* Selected: Charcoal border (doubled with an inset ring) and the count, no fill. Classes come
-   from the server; :has() gives the toggle instant feedback; the mobile button keys off its badge
-   because facets.js only swaps its innerHTML. */
+   from the server; the mobile button keys off its badge because facets.js only swaps its
+   innerHTML. */
 .filter-chip--active,
 .filter-bar .facets__summary.filter-chip--active,
-.filter-chip--toggle:has(input:checked),
 .mobile-facets__open.filter-chip:has(.filter-sheet__badge) {
   border-color: var(--pal-charcoal);
   box-shadow: inset 0 0 0 0.1rem var(--pal-charcoal);
   color: var(--pal-charcoal);
   font-weight: var(--font-body-weight-bold);
-}
-
-/* Unticked before the AJAX response: drop the server's selected state */
-.filter-chip--toggle.filter-chip--active:not(:has(input:checked)) {
-  border-color: var(--pal-quiet-border);
-  box-shadow: none;
-  font-weight: inherit;
 }
 
 .filter-chip__count {
@@ -809,7 +811,6 @@ summary.filter-chip::-webkit-details-marker {
 }
 
 .filter-bar summary.filter-chip:focus-visible,
-.filter-chip--toggle:has(input:focus-visible),
 .filter-sheet__toggle:focus-visible .filter-chip,
 .filter-option:has(input:focus-visible),
 .filter-sheet__close:focus-visible {
@@ -1162,10 +1163,6 @@ summary.filter-chip::-webkit-details-marker {
   min-height: 4.4rem;
 }
 
-.filter-sheet__list .filter-chip--toggle {
-  margin: 0.4rem 0.8rem;
-}
-
 .filter-sheet__footer {
   display: flex;
   align-items: center;
@@ -1193,25 +1190,11 @@ summary.filter-chip::-webkit-details-marker {
 }
 
 /* Dawn hides input.mobile-facets__checkbox (appearance: none, absolutely placed). The sheet uses
-   native checkboxes in option rows, and a full-cover invisible input on the In stock control. */
+   native checkboxes in option rows. */
 .filter-sheet .filter-option input.mobile-facets__checkbox {
   position: static;
   appearance: auto;
   -webkit-appearance: checkbox;
-}
-
-.filter-chip--toggle {
-  position: relative;
-}
-
-.filter-sheet .filter-chip--toggle input.mobile-facets__checkbox {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
 }
 
 /* ===================================================================== */

@@ -252,7 +252,7 @@
         "show_count": true,
         "show_browse_note": true,
         "browse_note_text": "",
-        "browse_note_link": "/collections/available-to-order?sort_by=created-descending",
+        "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
         "browse_note_link_text": "Plus more titles available to order"
       }
     },
@@ -745,7 +745,7 @@
         "show_count": false,
         "show_browse_note": false,
         "browse_note_text": "",
-        "browse_note_link": "/collections/available-to-order?sort_by=created-descending",
+        "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
         "browse_note_link_text": "Plus more titles available to order"
       }
     },
