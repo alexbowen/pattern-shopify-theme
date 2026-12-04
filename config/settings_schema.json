@@ -1480,7 +1480,7 @@
         "id": "in_stock_hide_handles",
         "label": "Hide it on these collection handles",
         "default": "in-the-shop",
-        "info": "Comma-separated collection handles. On these collection pages the marker is left off the cards, and the In stock filter toggle is hidden (everything there is shop stock)."
+        "info": "Comma-separated collection handles. On these collection pages the marker is left off the cards (everything there is shop stock)."
       },
       {
         "type": "header",
@@ -1661,7 +1661,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "A \"Browse\" row on the collection page that switches between the shop shelf, the available-to-order shelf and the full catalogue. It shows only on the three collections below. Each tab links to /collections/<handle>?sort_by=<sort>; the current tab is found by handle, so it stays marked whatever sort is picked."
+        "content": "\"Browse\" tabs at the start of the collection page's filter row that switch between the shop shelf, the available-to-order shelf and the full catalogue. They show only on the three collections below. Each tab links to /collections/<handle>?sort_by=<sort>; the current tab is found by handle, so it stays marked whatever sort is picked."
       },
       {
         "type": "checkbox",
@@ -1672,8 +1672,9 @@
       {
         "type": "text",
         "id": "shelves_label",
-        "label": "Row label",
-        "default": "Browse"
+        "label": "Label before the tabs",
+        "default": "Browse",
+        "info": "Small mono label, desktop only. Leave empty to hide it."
       },
       {
         "type": "header",
@@ -1800,7 +1801,7 @@
           { "value": "bottom", "label": "Bottom" }
         ],
         "default": "bottom",
-        "info": "Top: under the Browse row. Bottom: after the records and page numbers."
+        "info": "Top: under the filter row, above the records. Bottom: after the records and page numbers."
       }
     ]
   },

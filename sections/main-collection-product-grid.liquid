@@ -171,8 +171,6 @@
         header_overlay: section.settings.header_overlay
       %}
     {%- endif -%}
-    {%- comment -%} Shop shelves: "Browse" row (Available in store / Available to order / All) on those three collections only {%- endcomment -%}
-    {% render 'pattern-shelf-switcher', current: collection %}
     {%- comment -%} After the filter UI's own stylesheet so the Pattern overrides win {%- endcomment -%}
     {{ 'pattern-collection.css' | asset_url | stylesheet_tag }}
 
@@ -201,6 +199,18 @@
           %}
         </aside>
       {%- endif -%}
+      {%- comment -%}
+        Shop shelves: the Browse tabs lead the filter row (snippets/pattern-filter-bar.liquid). The
+        collection note goes here when Theme settings > Shop shelves > Collection note position is
+        Top (otherwise after the pagination, below).
+      {%- endcomment -%}
+      {%- liquid
+        assign shelf_note_container = ''
+        if section.settings.filter_type != 'vertical'
+          assign shelf_note_container = 'page-width'
+        endif
+      -%}
+      {% render 'pattern-shelf-switcher', current: collection, position: 'top', container_class: shelf_note_container %}
 
       <div
         class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -290,12 +300,6 @@
           a closing line after the grid and pagination. Inside #ProductGridContainer, so facets.js
           re-renders it with the grid on every filter / sort / page change.
         {%- endcomment -%}
-        {%- liquid
-          assign shelf_note_container = ''
-          if section.settings.filter_type != 'vertical'
-            assign shelf_note_container = 'page-width'
-          endif
-        -%}
         {% render 'pattern-shelf-switcher', current: collection, position: 'bottom', container_class: shelf_note_container %}
       </div>
     </div>

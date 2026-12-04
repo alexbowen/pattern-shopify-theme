@@ -93,7 +93,7 @@
   }
 }
 
-/* ===== Controls row: Format / In stock / Condition, Sort =====
+/* ===== Controls row: (shelf tabs,) Format / Condition / Label, Sort =====
    On the paper background inside the shared container: 16px above and below, one hairline
    underneath, 24px down to the first row of cards. Light controls: a softer border and no fill;
    hover and focus darken the border to ink. */
@@ -208,33 +208,6 @@
   display: none;
 }
 
-/* ===== In stock: an on/off toggle =====
-   Off: the outlined control like Format / Condition. On: filled ink, paper text, a small check.
-   :has(input:checked) gives instant feedback before the AJAX render. */
-.filter-chip--toggle .filter-chip__check {
-  display: none;
-}
-
-:is(.template-collection, .template-search) .filter-chip.filter-chip--toggle:has(input:checked) {
-  border-color: var(--pattern-ink);
-  box-shadow: none;
-  background-color: var(--pattern-ink);
-  color: var(--pattern-paper);
-  font-weight: inherit;
-}
-
-:is(.template-collection, .template-search) .filter-chip--toggle:has(input:checked) .filter-chip__check {
-  display: inline-flex;
-  width: 1.1rem;
-  height: 1.1rem;
-  align-items: center;
-}
-
-.filter-chip--toggle .filter-chip__check .icon {
-  width: 1.1rem;
-  height: auto;
-}
-
 /* ===== Accents: hover and keyboard focus fill pills with the accent (charcoal stays selected) ===== */
 :is(.template-collection, .template-search) .genre-pill,
 :is(.template-collection, .template-search) .origin-pill,
@@ -305,7 +278,6 @@
 :is(.template-collection, .template-search) .origin-panel__toggle:focus-visible,
 :is(.template-collection, .template-search) .origin-panel__close:focus-visible,
 :is(.template-collection, .template-search) .filter-bar summary.filter-chip:focus-visible,
-:is(.template-collection, .template-search) .filter-chip--toggle:has(input:focus-visible),
 :is(.template-collection, .template-search) .filter-sheet__toggle:focus-visible .filter-chip,
 :is(.template-collection, .template-search) .filter-option:has(input:focus-visible),
 :is(.template-collection, .template-search) .filter-sheet__close:focus-visible,
@@ -815,24 +787,29 @@
   }
 }
 
-/* ===== Shop shelves: "Browse" row (snippets/pattern-shelf-switcher.liquid) =====
-   Under the collection header, above the filter bar, on in-the-shop / available-to-order / all.
-   Same look as the new-in controls row: hairline rules above and below, a small mono label, then
-   plain text tabs. Current: orange text with a 2px orange underline on the bottom rule; others
-   underline on hover. Mobile: the rules hold one row that scrolls sideways, no wrapping. */
-.pattern-shelves {
-  --shelves-rule: color-mix(in srgb, var(--pattern-ink) 18%, transparent);
+/* ===== Shop shelves in the filter row (snippets/pattern-shelf-switcher.liquid, position 'bar') =====
+   On in-the-shop / available-to-order / all the controls are one band between two hairlines:
+   [Browse  In store  To order  All] | [Format] [Condition] [Label] ....... [Sort]
+   - Tabs: plain text links. Current: orange text, 2px orange underline sitting on the band's
+     bottom rule; others underline on hover. The tabs run the full height of the row, so the
+     underline lands on the rule and the text centres with the boxed controls.
+   - 1280px and wider: one row. 750-1279px: the tabs get their own line above the filters (a
+     hairline between, which the underline sits on). Under 750px: the tabs line scrolls sideways,
+     then Filters + Sort (snippets/pattern-filter-bar.liquid mobile copy). */
+:is(.template-collection, .template-search) .filter-bar-container--shelves {
+  --shelves-rule: var(--pattern-hairline);
   margin-top: 2.4rem;
-  margin-bottom: 0.8rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 1px solid var(--shelves-rule);
+  border-bottom: 1px solid var(--shelves-rule);
 }
 
-.pattern-shelves__row {
+.pattern-shelves {
   display: flex;
   align-items: center;
   gap: 2.4rem;
   min-width: 0;
-  border-top: 1px solid var(--shelves-rule);
-  border-bottom: 1px solid var(--shelves-rule);
 }
 
 .pattern-shelves__label {
@@ -855,22 +832,19 @@
   flex: 0 0 auto;
 }
 
-.pattern-shelves__tab {
+/* Type: the shared .pattern-label class (DM Mono, uppercase, size / weight / tracking in
+   assets/pattern-base.css), the same as the "Browse" label before them. Ink, not muted. */
+.pattern-shelves .pattern-shelves__tab {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   margin: 0 0 -1px;
-  padding: 1.6rem 0 calc(1.6rem - 1px);
+  padding: 0;
   border-bottom: 2px solid transparent;
   color: var(--pattern-ink);
-  font-family: var(--font-body);
-  font-size: 1.8rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0;
   white-space: nowrap;
   text-decoration: none;
-  text-underline-offset: 0.5rem;
+  text-underline-offset: 0.4rem;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -881,16 +855,15 @@
   text-decoration-color: currentColor;
 }
 
-.pattern-shelves__tab--current,
-.pattern-shelves__tab--current:hover {
+.pattern-shelves .pattern-shelves__tab--current,
+.pattern-shelves .pattern-shelves__tab--current:hover {
   color: var(--accent-text);
   border-bottom-color: var(--accent);
   text-decoration: none;
 }
 
+/* Counts inherit the tab's mono type; lighter and muted */
 .pattern-shelves__count {
-  font-family: var(--font-mono);
-  font-size: 1.2rem;
   font-weight: 400;
   color: var(--pattern-muted);
 }
@@ -901,11 +874,120 @@
 
 .pattern-shelves__tab:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 0.2rem;
+  outline-offset: -0.2rem;
+}
+
+/* Desktop: tabs + divider, then the filters and sort, on one centre line */
+:is(.template-collection, .template-search) .filter-bar__row--shelves {
+  align-items: stretch;
+  gap: 2.4rem;
+  min-height: 6.4rem;
+}
+
+.filter-bar__shelves {
+  display: flex;
+  align-items: stretch;
+  gap: 2.4rem;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.filter-bar__shelves .pattern-shelves {
+  align-self: stretch;
+}
+
+.filter-bar__divider {
+  flex: 0 0 1px;
+  align-self: center;
+  width: 1px;
+  height: 2.4rem;
+  background-color: var(--shelves-rule, var(--pattern-hairline));
+}
+
+.filter-bar__row--shelves .filter-bar__controls {
+  align-self: center;
+}
+
+/* 750-1279px: tabs on their own line above the filters */
+@media screen and (min-width: 750px) and (max-width: 1279px) {
+  :is(.template-collection, .template-search) .filter-bar__row--shelves {
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+  }
+
+  .filter-bar__shelves {
+    min-height: 5.2rem;
+    border-bottom: 1px solid var(--shelves-rule, var(--pattern-hairline));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-bar__shelves::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-bar__divider {
+    display: none;
+  }
+
+  .filter-bar__row--shelves .filter-bar__controls {
+    align-self: stretch;
+    padding: 1.2rem 0;
+  }
+}
+
+/* Under 750px: the scrolling tabs line, then Filters + Sort */
+@media screen and (max-width: 749px) {
+  :is(.template-collection, .template-search) .filter-bar-container--shelves {
+    --utility-height: 4.4rem;
+    margin-top: 1.6rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .filter-bar-container--shelves .pattern-sort {
+    --utility-height: 4.4rem;
+  }
+
+  .filter-bar__shelves-mobile {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0 calc(var(--pattern-gutter) * -1) 1.2rem;
+    padding: 0 var(--pattern-gutter);
+    border-bottom: 1px solid var(--shelves-rule);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar__shelves-mobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  :is(.template-collection, .template-search) .filter-bar-container--shelves > menu-drawer,
+  :is(.template-collection, .template-search) .filter-bar-container--shelves > .facets-mobile-sort {
+    grid-row: 2;
+  }
+
+  .pattern-shelves--mobile .pattern-shelves__label {
+    display: none;
+  }
+
+  .pattern-shelves--mobile .pattern-shelves__tab {
+    min-height: 4.4rem;
+  }
+
+  /* Trailing space so the last tab can scroll clear of the edge */
+  .pattern-shelves--mobile .pattern-shelves__tabs::after {
+    content: '';
+    flex: 0 0 0.1rem;
+  }
 }
 
 /* Collection note (snippets/pattern-shelf-switcher.liquid): one quiet muted mono line. Top: under
-   the Browse row. Bottom (default): a closing block after the grid and pagination, a hairline
+   the filter row, above the records. Bottom (default): a closing block after the grid and pagination, a hairline
    rule above. The link underline follows the text colour; orange only on hover / focus. */
 .pattern-shelves__note {
   margin: 0;
@@ -915,8 +997,8 @@
   color: var(--pattern-muted);
 }
 
-.pattern-shelves__note--top {
-  margin-top: 1.2rem;
+.pattern-shelves-head {
+  margin-bottom: 1.6rem;
 }
 
 .pattern-shelves-foot {
@@ -961,10 +1043,6 @@
 }
 
 @media screen and (max-width: 749px) {
-  .pattern-shelves {
-    margin-top: 1.6rem;
-  }
-
   .pattern-shelves-foot {
     margin-top: 3.2rem;
   }
@@ -981,40 +1059,6 @@
     display: inline-block;
     margin-left: 0.4rem;
     vertical-align: -0.2rem;
-  }
-
-  .pattern-shelves__row {
-    gap: 2rem;
-    margin: 0 calc(var(--pattern-gutter) * -1);
-    padding: 0 var(--pattern-gutter);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .pattern-shelves__row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pattern-shelves__tabs {
-    gap: 2.8rem;
-  }
-
-  .pattern-shelves__tab {
-    font-size: 1.7rem;
-    padding: 1.3rem 0 calc(1.3rem - 1px);
-  }
-
-  /* The scrolling row clips anything outside it, so the focus ring sits inside the tab */
-  .pattern-shelves__tab:focus-visible {
-    outline-offset: -0.2rem;
-  }
-
-  /* Trailing space so the last tab can scroll clear of the edge */
-  .pattern-shelves__tabs::after {
-    content: '';
-    flex: 0 0 0.1rem;
   }
 }
 

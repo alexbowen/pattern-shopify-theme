@@ -1,15 +1,17 @@
 {% comment %}
   Pattern filter bar: replaces Dawn's horizontal filter UI on collections with genre pills.
 
-  Desktop (#FacetFiltersForm): one row of chips. List filters are dropdown chips (Dawn
+  Desktop (#FacetFiltersForm): one row. On the shop shelves (in-the-shop, available-to-order, all)
+  it starts with the shelf tabs (snippets/pattern-shelf-switcher.liquid, position 'bar') and a
+  thin divider. Then the filters: list filters are dropdown chips (Dawn
   details.disclosure-has-popup popovers, so facets.js renderCounts updates an open popover in
   place), then a "Clear" link for just those filters while one of them is active. Price (if ever
-  enabled) uses Dawn's default markup. On the right: the record count (paper header only), the
-  "In stock" on/off toggle and sort. There is no global "Clear all": each group has its own Clear
-  (genre and origin in snippets/genre-pills.liquid and origin-line.liquid), and none of them
-  touches In stock or sort.
+  enabled) uses Dawn's default markup. On the right: the record count (paper header only) and
+  sort. There is no global "Clear all": each group has its own Clear (genre and origin in
+  snippets/genre-pills.liquid and origin-line.liquid), and none of them touches sort.
 
-  Mobile (#FacetFiltersFormMobile inside menu-drawer): a "Filters" button with an active-count
+  Mobile (#FacetFiltersFormMobile inside menu-drawer): the shelf tabs on their own scrolling line
+  (shop shelves only), then a "Filters" button with an active-count
   badge opens a bottom sheet with the same controls and a "Show N records" button. Sort sits next
   to the button (proxy select, see pattern-sort.liquid).
 
@@ -25,55 +27,22 @@
     already show them)
   - paginate: {Object}
 
-  In stock toggle: applies two filters together, availability = in stock (filter.v.availability=1)
-  AND the product metafield custom.pattern_availability = in_stock (a Search & Discovery filter, so
-  arriving / pre-order / order-in products drop out). It shows as on only when both are in the URL.
-  The metafield value rides along in a hidden input that is enabled only while the toggle is ticked
-  (assets/facets.js), so ticking adds both, unticking removes both, and other filters, sort and the
-  query are kept (pagination resets, as with any filter). The metafield group itself isn't shown
-  anywhere (row, sheet, chips) and its "remove" links go through snippets/pattern-in-stock-url.liquid.
-  Until the metafield filter is enabled in Search & Discovery the toggle uses availability alone.
+  Availability filters (filter.v.availability, the metafield custom.pattern_availability) are
+  never offered as controls; the shelves do that job. If one arrives in a URL it shows as an
+  active chip, so it can be removed.
 {% endcomment %}
 
 {%- comment -%} The search object has no products_count; results_count is its (filtered) total. {%- endcomment -%}
 {%- assign results_total = results.products_count | default: results.results_count -%}
 {%- liquid
-  # In stock toggle pair (see above)
-  assign pa_param = 'filter.p.m.custom.pattern_availability'
-  assign pa_filter = results.filters | where: 'param_name', pa_param | first
-  assign pa_value = pa_filter.values | where: 'value', 'in_stock' | first
-  assign availability_filter = results.filters | where: 'param_name', 'filter.v.availability' | first
-  assign in_stock_value = availability_filter.values | where: 'value', '1' | first
-  assign in_stock_on = false
-  if in_stock_value.active
-    assign in_stock_on = true
-    if pa_filter and pa_value.active != true
-      assign in_stock_on = false
-    endif
-  endif
+  # Availability filters aren't offered (see above): leave them out of the row and the sheet
   if utility_excludes == blank
     assign utility_excludes = ','
   endif
   if chip_excludes == blank
     assign chip_excludes = ','
   endif
-  assign utility_excludes = utility_excludes | append: pa_param | append: ','
-  assign chip_excludes = chip_excludes | append: pa_param | append: ','
-
-  # The In stock toggle is left off on collections listed in Theme settings > Availability >
-  # "Hide it on these collection handles" (the shop shelf, where everything is shop stock). If the
-  # filter is already on there (an old link) the toggle still shows so it can be turned off.
-  assign hide_in_stock_toggle = false
-  if template.name == 'collection' and collection.handle != blank and in_stock_on == false
-    assign hide_toggle_handles = settings.in_stock_hide_handles | split: ','
-    for hide_toggle_handle in hide_toggle_handles
-      assign hide_toggle_handle = hide_toggle_handle | strip
-      if hide_toggle_handle == collection.handle
-        assign hide_in_stock_toggle = true
-        break
-      endif
-    endfor
-  endif
+  assign utility_excludes = utility_excludes | append: 'filter.v.availability,filter.p.m.custom.pattern_availability,'
 
   assign sort_by = results.sort_by | default: results.default_sort_by
   assign clear_all_url = results.url | append: '?sort_by=' | append: sort_by
@@ -83,10 +52,10 @@
     assign clear_all_url = routes.search_url | append: '?q=' | append: clear_terms | append: '&type=product&options%5Bprefix%5D=last&sort_by=' | append: sort_by
   endif
 
-  # Mobile sheet "Clear": remove the sheet's filters but keep genres, origin, In stock and sort.
+  # Mobile sheet "Clear": remove the sheet's filters but keep genres, origin and sort.
   assign clear_sheet_url = clear_all_url
   # Row "Clear" (after Format / Condition): remove only the row's list filters (everything in the
-  # row except In stock and price); keep every other filter, In stock and sort. No page param.
+  # row except price); keep every other filter and sort. No page param.
   assign row_clear_url = clear_all_url
   assign row_active = false
   assign row_labels = ''
@@ -94,7 +63,7 @@
   for filter in results.filters
     assign filter_key = ',' | append: filter.param_name | append: ','
     assign in_row = false
-    unless utility_excludes contains filter_key or filter.param_name == 'filter.v.availability' or filter.type == 'price_range'
+    unless utility_excludes contains filter_key or filter.type == 'price_range'
       assign in_row = true
     endunless
     if in_row
@@ -120,7 +89,7 @@
         endif
       endif
     endif
-    if discovery_params contains filter_key or filter.param_name == 'filter.v.availability' or filter.param_name == pa_param
+    if discovery_params contains filter_key
       for value in filter.active_values
         assign encoded_value = value.value | url_encode
         assign clear_sheet_url = clear_sheet_url | append: '&' | append: value.param_name | append: '=' | append: encoded_value
@@ -142,7 +111,17 @@
   endfor
 -%}
 
-<div class="facets-container facets-container--bar-sort filter-bar-container">
+{%- comment -%} Shop shelves: the Browse tabs (blank off the three shelf collections and on search) {%- endcomment -%}
+{%- capture shelf_tabs_desktop -%}{%- render 'pattern-shelf-switcher', current: collection, position: 'bar', variant: 'desktop' -%}{%- endcapture -%}
+{%- capture shelf_tabs_mobile -%}{%- render 'pattern-shelf-switcher', current: collection, position: 'bar', variant: 'mobile' -%}{%- endcapture -%}
+{%- assign has_shelves = false -%}
+{%- if shelf_tabs_desktop != blank -%}{%- assign has_shelves = true -%}{%- endif -%}
+
+<div class="facets-container facets-container--bar-sort filter-bar-container{% if has_shelves %} filter-bar-container--shelves{% endif %}">
+  {%- if has_shelves -%}
+    {%- comment -%} Mobile: the tabs on their own scrolling line, above Filters and Sort {%- endcomment -%}
+    <div class="filter-bar__shelves-mobile medium-hide large-up-hide">{{ shelf_tabs_mobile }}</div>
+  {%- endif -%}
   {%- comment -%} ===== Desktop row ===== {%- endcomment -%}
   <facet-filters-form class="facets filter-bar small-hide">
     <form id="FacetFiltersForm" class="filter-bar__form">
@@ -151,172 +130,137 @@
         <input type="hidden" name="q" value="{{ results.terms | escape }}">
         <input type="hidden" name="options[prefix]" value="last">
       {%- endif -%}
-      <div id="FacetsWrapperDesktop" class="filter-bar__row">
-        <h2 class="visually-hidden" id="verticalTitle" tabindex="-1">{{ 'products.facets.filter_by_label' | t }}</h2>
-        <div class="filter-bar__filters" id="FilterBarFilters">
-          {%- for filter in results.filters -%}
-            {%- assign filter_key = ',' | append: filter.param_name | append: ',' -%}
-            {%- if utility_excludes contains filter_key -%}{%- continue -%}{%- endif -%}
-            {%- liquid
-              assign visible_values = 0
-              for value in filter.values
-                if value.count > 0 or value.active
-                  assign visible_values = visible_values | plus: 1
-                endif
-              endfor
-            -%}
-            {%- case filter.type -%}
-              {%- when 'boolean', 'list' -%}
-                {%- if filter.param_name == 'filter.v.availability' -%}
-                  {%- comment -%} In stock: rendered on the right, before sort (below). {%- endcomment -%}
-                {%- else -%}
-                  {%- comment -%} Wrapper is the .js-filter so the hidden state re-renders with innerHTML. {%- endcomment -%}
-                  <div id="Details-{{ filter.param_name | escape }}-{{ section.id }}" class="filter-bar__item js-filter">
-                    <details
-                      class="filter-chip-disclosure disclosure-has-popup"
-                      {% if visible_values == 0 %}
-                        hidden
-                      {% endif %}
-                    >
-                      <summary
-                        class="facets__summary filter-chip{% if filter.active_values.size > 0 %} filter-chip--active{% endif %}"
-                        aria-controls="FilterPopover-{{ forloop.index }}-{{ section.id }}"
-                        aria-expanded="false"
-                        aria-label="{{ filter.label | escape }} ({{ 'products.facets.filters_selected.one' | t: count: filter.active_values.size }})"
-                      >
-                        <span class="filter-chip__label">{{ filter.label | escape }}</span>
-                        {%- if filter.active_values.size > 0 -%}
-                          <span class="filter-chip__count" aria-hidden="true">· {{ filter.active_values.size }}</span>
-                        {%- endif -%}
-                        <span class="filter-chip__caret svg-wrapper" aria-hidden="true">
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </span>
-                      </summary>
-                      <div class="filter-chip__popover" id="FilterPopover-{{ forloop.index }}-{{ section.id }}">
-                        <fieldset class="facets-wrap filter-chip__fieldset">
-                          <legend class="visually-hidden">{{ filter.label | escape }}</legend>
-                          <ul class="filter-chip__list list-unstyled" role="list">
-                            {%- for value in filter.values -%}
-                              {%- if value.count == 0 and value.active == false -%}{%- continue -%}{%- endif -%}
-                              {%- assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index -%}
-                              <li class="filter-chip__option">
-                                <label for="{{ input_id }}" class="filter-option">
-                                  <input
-                                    type="checkbox"
-                                    class="filter-option__input"
-                                    id="{{ input_id }}"
-                                    name="{{ value.param_name }}"
-                                    value="{{ value.value }}"
-                                    {% if value.active %}
-                                      checked
-                                    {% endif %}
-                                  >
-                                  <span class="filter-option__label">{{ value.label | escape }}</span>
-                                  <span class="filter-option__count">{{ value.count }}</span>
-                                </label>
-                              </li>
-                            {%- endfor -%}
-                          </ul>
-                        </fieldset>
-                      </div>
-                    </details>
-                  </div>
-                {%- endif -%}
-              {%- when 'price_range' -%}
-                {%- comment -%} Price: Dawn's default horizontal markup and styling, unchanged. {%- endcomment -%}
-                <details
-                  id="Details-{{ filter.param_name | escape }}-{{ section.id }}"
-                  class="disclosure-has-popup facets__disclosure js-filter filter-bar__price"
-                  data-index="{{ forloop.index }}"
-                >
-                  <summary class="facets__summary caption-large focus-offset">
-                    <div>
-                      <span>{{ filter.label | escape }}</span>
-                      {{- 'icon-caret.svg' | inline_asset_content -}}
-                    </div>
-                  </summary>
-                  <div id="Facet-{{ forloop.index }}-{{ section.id }}" class="facets__display">
-                    <div class="facets__header">
-                      {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
-                      <span class="facets__selected">
-                        {{- 'products.facets.max_price' | t: price: max_price_amount -}}
-                      </span>
-                      <facet-remove>
-                        <a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link">
-                          {{ 'products.facets.reset' | t }}
-                        </a>
-                      </facet-remove>
-                    </div>
-                    <price-range class="facets__price">
-                      {% render 'price-facet', filter: filter, id_prefix: 'Filter-', filter_type: 'horizontal' %}
-                    </price-range>
-                  </div>
-                </details>
-            {%- endcase -%}
-          {%- endfor -%}
-          {%- comment -%}
-            Clear for the row's filters (Format, Condition). facets.js re-renders this wrapper
-            (renderFilterBarCount), so it appears and goes with the filters.
-          {%- endcomment -%}
-          <div class="filter-bar__clear" id="FilterBarClear">
-            {%- if row_active -%}
-              <facet-remove>
-                <a href="{{ row_clear_url }}" class="pattern-clear-link">
-                  {{- 'products.facets.clear' | t -}}
-                  <span class="visually-hidden">: {{ row_labels | escape }}</span>
-                </a>
-              </facet-remove>
-            {%- endif -%}
+      <div id="FacetsWrapperDesktop" class="filter-bar__row{% if has_shelves %} filter-bar__row--shelves{% endif %}">
+        {%- if has_shelves -%}
+          {%- comment -%} Shelf tabs, then a thin divider. Static links: facets.js never re-renders them. {%- endcomment -%}
+          <div class="filter-bar__shelves">
+            {{ shelf_tabs_desktop }}
+            <span class="filter-bar__divider" aria-hidden="true"></span>
           </div>
-        </div>
-
-        <div class="filter-bar__meta">
-          {%- comment -%} The count is hidden when the dark header band shows it instead. {%- endcomment -%}
-          <p class="filter-bar__count" id="FilterBarCount">
-            <span class="filter-bar__count-value">{{ 'products.facets.genre_pills.records' | t: count: results_total }}</span>
-          </p>
-          {%- for filter in results.filters -%}
-            {%- assign filter_key = ',' | append: filter.param_name | append: ',' -%}
-            {%- if utility_excludes contains filter_key -%}{%- continue -%}{%- endif -%}
-            {%- if filter.param_name == 'filter.v.availability' -%}
-              {%- assign in_stock = filter.values | where: 'value', '1' | first -%}
-              {%- comment -%} "In stock" on/off toggle (a native checkbox, so its role and state are announced): availability=1 plus the paired metafield filter (see above). {%- endcomment -%}
-              <div id="Details-{{ filter.param_name | escape }}-{{ section.id }}" class="filter-bar__item js-filter">
-                {%- if hide_in_stock_toggle -%}
-                  {%- comment -%} Hidden on this collection (see hide_in_stock_toggle above) {%- endcomment -%}
-                {%- elsif in_stock and in_stock.count > 0 or in_stock.active -%}
-                  <label class="filter-chip filter-chip--toggle{% if in_stock_on %} filter-chip--active{% endif %}" for="FilterToggle-{{ filter.param_name | escape }}">
-                    <input
-                      type="checkbox"
-                      class="filter-chip__toggle-input visually-hidden"
-                      id="FilterToggle-{{ filter.param_name | escape }}"
-                      name="{{ in_stock.param_name }}"
-                      value="{{ in_stock.value }}"
-                      data-pattern-in-stock
-                      {% if in_stock_on %}
-                        checked
-                      {% endif %}
-                    >
-                    {%- if pa_filter -%}
-                      <input
-                        type="hidden"
-                        name="{{ pa_param }}"
-                        value="in_stock"
-                        data-pattern-in-stock-pair
-                        {% unless in_stock_on %}
-                          disabled
-                        {% endunless %}
+        {%- endif -%}
+        <h2 class="visually-hidden" id="verticalTitle" tabindex="-1">{{ 'products.facets.filter_by_label' | t }}</h2>
+        <div class="filter-bar__controls">
+          <div class="filter-bar__filters" id="FilterBarFilters">
+            {%- for filter in results.filters -%}
+              {%- assign filter_key = ',' | append: filter.param_name | append: ',' -%}
+              {%- if utility_excludes contains filter_key -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign visible_values = 0
+                for value in filter.values
+                  if value.count > 0 or value.active
+                    assign visible_values = visible_values | plus: 1
+                  endif
+                endfor
+              -%}
+              {%- case filter.type -%}
+                {%- when 'boolean', 'list' -%}
+                    {%- comment -%} Wrapper is the .js-filter so the hidden state re-renders with innerHTML. {%- endcomment -%}
+                    <div id="Details-{{ filter.param_name | escape }}-{{ section.id }}" class="filter-bar__item js-filter">
+                      <details
+                        class="filter-chip-disclosure disclosure-has-popup"
+                        {% if visible_values == 0 %}
+                          hidden
+                        {% endif %}
                       >
-                    {%- endif -%}
-                    <span class="filter-chip__check svg-wrapper" aria-hidden="true">{{- 'icon-checkmark.svg' | inline_asset_content -}}</span>
-                    <span class="filter-chip__label">{{ 'products.facets.filter_bar.in_stock' | t }}</span>
-                  </label>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
-          {%- endfor -%}
-          <div class="filter-bar__sort">
-            {% render 'pattern-sort', results: results, id: 'PatternSort' %}
+                        <summary
+                          class="facets__summary filter-chip{% if filter.active_values.size > 0 %} filter-chip--active{% endif %}"
+                          aria-controls="FilterPopover-{{ forloop.index }}-{{ section.id }}"
+                          aria-expanded="false"
+                          aria-label="{{ filter.label | escape }} ({{ 'products.facets.filters_selected.one' | t: count: filter.active_values.size }})"
+                        >
+                          <span class="filter-chip__label">{{ filter.label | escape }}</span>
+                          {%- if filter.active_values.size > 0 -%}
+                            <span class="filter-chip__count" aria-hidden="true">· {{ filter.active_values.size }}</span>
+                          {%- endif -%}
+                          <span class="filter-chip__caret svg-wrapper" aria-hidden="true">
+                            {{- 'icon-caret.svg' | inline_asset_content -}}
+                          </span>
+                        </summary>
+                        <div class="filter-chip__popover" id="FilterPopover-{{ forloop.index }}-{{ section.id }}">
+                          <fieldset class="facets-wrap filter-chip__fieldset">
+                            <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+                            <ul class="filter-chip__list list-unstyled" role="list">
+                              {%- for value in filter.values -%}
+                                {%- if value.count == 0 and value.active == false -%}{%- continue -%}{%- endif -%}
+                                {%- assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index -%}
+                                <li class="filter-chip__option">
+                                  <label for="{{ input_id }}" class="filter-option">
+                                    <input
+                                      type="checkbox"
+                                      class="filter-option__input"
+                                      id="{{ input_id }}"
+                                      name="{{ value.param_name }}"
+                                      value="{{ value.value }}"
+                                      {% if value.active %}
+                                        checked
+                                      {% endif %}
+                                    >
+                                    <span class="filter-option__label">{{ value.label | escape }}</span>
+                                    <span class="filter-option__count">{{ value.count }}</span>
+                                  </label>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </fieldset>
+                        </div>
+                      </details>
+                    </div>
+                {%- when 'price_range' -%}
+                  {%- comment -%} Price: Dawn's default horizontal markup and styling, unchanged. {%- endcomment -%}
+                  <details
+                    id="Details-{{ filter.param_name | escape }}-{{ section.id }}"
+                    class="disclosure-has-popup facets__disclosure js-filter filter-bar__price"
+                    data-index="{{ forloop.index }}"
+                  >
+                    <summary class="facets__summary caption-large focus-offset">
+                      <div>
+                        <span>{{ filter.label | escape }}</span>
+                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                      </div>
+                    </summary>
+                    <div id="Facet-{{ forloop.index }}-{{ section.id }}" class="facets__display">
+                      <div class="facets__header">
+                        {%- assign max_price_amount = filter.range_max | money | strip_html | escape -%}
+                        <span class="facets__selected">
+                          {{- 'products.facets.max_price' | t: price: max_price_amount -}}
+                        </span>
+                        <facet-remove>
+                          <a href="{{ filter.url_to_remove }}" class="facets__reset link underlined-link">
+                            {{ 'products.facets.reset' | t }}
+                          </a>
+                        </facet-remove>
+                      </div>
+                      <price-range class="facets__price">
+                        {% render 'price-facet', filter: filter, id_prefix: 'Filter-', filter_type: 'horizontal' %}
+                      </price-range>
+                    </div>
+                  </details>
+              {%- endcase -%}
+            {%- endfor -%}
+            {%- comment -%}
+              Clear for the row's filters (Format, Condition). facets.js re-renders this wrapper
+              (renderFilterBarCount), so it appears and goes with the filters.
+            {%- endcomment -%}
+            <div class="filter-bar__clear" id="FilterBarClear">
+              {%- if row_active -%}
+                <facet-remove>
+                  <a href="{{ row_clear_url }}" class="pattern-clear-link">
+                    {{- 'products.facets.clear' | t -}}
+                    <span class="visually-hidden">: {{ row_labels | escape }}</span>
+                  </a>
+                </facet-remove>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div class="filter-bar__meta">
+            {%- comment -%} The count is hidden when the dark header band shows it instead. {%- endcomment -%}
+            <p class="filter-bar__count" id="FilterBarCount">
+              <span class="filter-bar__count-value">{{ 'products.facets.genre_pills.records' | t: count: results_total }}</span>
+            </p>
+            <div class="filter-bar__sort">
+              {% render 'pattern-sort', results: results, id: 'PatternSort' %}
+            </div>
           </div>
         </div>
       </div>
@@ -327,9 +271,8 @@
           {%- assign filter_key = ',' | append: filter.param_name | append: ',' -%}
           {%- if chip_excludes contains filter_key -%}{%- continue -%}{%- endif -%}
           {%- for value in filter.active_values -%}
-            {%- capture remove_url -%}{%- if filter.param_name == 'filter.v.availability' -%}{%- render 'pattern-in-stock-url', url: value.url_to_remove -%}{%- else -%}{{ value.url_to_remove }}{%- endif -%}{%- endcapture -%}
             <facet-remove>
-              <a href="{{ remove_url }}" class="active-facets__button active-facets__button--light">
+              <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                 <span class="active-facets__button-inner button button--tertiary">
                   {{ filter.label | escape }}: {{ value.label | escape }}
                   <span class="svg-wrapper">
@@ -419,46 +362,7 @@
                 {%- case filter.type -%}
                   {%- when 'boolean', 'list' -%}
                     <div id="Details-Mobile-{{ filter.param_name | escape }}-{{ section.id }}" class="filter-sheet__item js-filter">
-                      {%- if filter.param_name == 'filter.v.availability' -%}
-                        {%- assign in_stock = filter.values | where: 'value', '1' | first -%}
-                        {%- if hide_in_stock_toggle -%}
-                          {%- comment -%} Hidden on this collection (see hide_in_stock_toggle above) {%- endcomment -%}
-                        {%- elsif in_stock and in_stock.count > 0 or in_stock.active -%}
-                          <fieldset class="filter-sheet__group">
-                            <legend class="filter-sheet__legend">{{ filter.label | escape }}</legend>
-                            <ul class="mobile-facets__list filter-sheet__list list-unstyled" role="list">
-                              <li>
-                                <label class="filter-chip filter-chip--toggle{% if in_stock_on %} filter-chip--active{% endif %}" for="FilterToggle-Mobile-{{ filter.param_name | escape }}">
-                                  <input
-                                    type="checkbox"
-                                    class="mobile-facets__checkbox"
-                                    id="FilterToggle-Mobile-{{ filter.param_name | escape }}"
-                                    name="{{ in_stock.param_name }}"
-                                    value="{{ in_stock.value }}"
-                                    data-pattern-in-stock
-                                    {% if in_stock_on %}
-                                      checked
-                                    {% endif %}
-                                  >
-                                {%- if pa_filter -%}
-                                  <input
-                                    type="hidden"
-                                    name="{{ pa_param }}"
-                                    value="in_stock"
-                                    data-pattern-in-stock-pair
-                                    {% unless in_stock_on %}
-                                      disabled
-                                    {% endunless %}
-                                  >
-                                {%- endif -%}
-                                  <span class="filter-chip__check svg-wrapper" aria-hidden="true">{{- 'icon-checkmark.svg' | inline_asset_content -}}</span>
-                                  <span class="filter-chip__label">{{ 'products.facets.filter_bar.in_stock' | t }}</span>
-                                </label>
-                              </li>
-                            </ul>
-                          </fieldset>
-                        {%- endif -%}
-                      {%- elsif visible_values > 0 -%}
+                      {%- if visible_values > 0 -%}
                         <fieldset class="filter-sheet__group">
                           <legend class="filter-sheet__legend">
                             {{ filter.label | escape }}
@@ -538,9 +442,8 @@
       {%- assign filter_key = ',' | append: filter.param_name | append: ',' -%}
       {%- if chip_excludes contains filter_key -%}{%- continue -%}{%- endif -%}
       {%- for value in filter.active_values -%}
-        {%- capture remove_url -%}{%- if filter.param_name == 'filter.v.availability' -%}{%- render 'pattern-in-stock-url', url: value.url_to_remove -%}{%- else -%}{{ value.url_to_remove }}{%- endif -%}{%- endcapture -%}
         <facet-remove>
-          <a href="{{ remove_url }}" class="active-facets__button active-facets__button--light">
+          <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
             <span class="active-facets__button-inner button button--tertiary">
               {{ filter.label | escape }}: {{ value.label | escape }}
               <span class="svg-wrapper">

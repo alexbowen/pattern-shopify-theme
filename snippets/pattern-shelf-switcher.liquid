@@ -1,11 +1,12 @@
 {%- comment -%}
-  Shelf switcher: a "Browse" row on the collection page between the shop shelf (in-the-shop), the
-  available-to-order shelf and the full catalogue (all). Shows only when the current collection is
-  one of the three. Labels, handles and options: Theme settings > Shop shelves. Each tab is a link
+  Shelf switcher: the "Browse" tabs on the collection page between the shop shelf (in-the-shop),
+  the available-to-order shelf and the full catalogue (all). They lead the filter row
+  (snippets/pattern-filter-bar.liquid renders them with position 'bar'). Shows only when the
+  current collection is one of the three. Labels, handles and options: Theme settings > Shop shelves. Each tab is a link
   to the address built by snippets/pattern-shelf-url.liquid (handle + the shelf's Sort setting).
   The current tab is found by collection handle, not by URL, so it stays marked whatever sort is
   picked; it gets aria-current="page".
-  Styles: .pattern-shelves in assets/pattern-collection.css (same look as the new-in controls row).
+  Styles: .pattern-shelves in assets/pattern-collection.css (text tabs as in the new-in controls).
 
   Collection note (one quiet line; the "all" collection has none):
   - available-to-order shelf: the order-in line (locales pattern.availability.order_in.line, with
@@ -13,19 +14,23 @@
   - shop shelf: "Looking for something else? N titles are available to order", linking to the
     available-to-order shelf; hidden when that collection is empty
   Where it goes: Theme settings > Shop shelves > Collection note position.
-  - Top: under the Browse row
+  - Top: under the filter row, above the records
   - Bottom (default): a closing block after the grid and pagination. It's rendered inside
     #ProductGridContainer (sections/main-collection-product-grid.liquid), which facets.js
     replaces on every filter / sort / page change, so it's re-rendered with the grid.
 
   Accepts:
   - current: {Object} the current collection
-  - position: {String} 'top' (the Browse row, plus the note when the setting is Top) or
-    'bottom' (the note only, when the setting is Bottom). Default 'top'.
-  - container_class: {String} for 'bottom': the container classes, matching the grid's (optional)
+  - position: {String}
+    - 'bar': the tabs (a <nav>), for the filter row; nothing when not on a shelf
+    - 'top': the note only, when the setting is Top
+    - 'bottom': the note only, when the setting is Bottom
+  - variant: {String} for 'bar': 'desktop' or 'mobile' (adds a class; optional)
+  - container_class: {String} for 'top' / 'bottom': the container classes (optional)
 
   Usage:
-  {% render 'pattern-shelf-switcher', current: collection %}
+  {% render 'pattern-shelf-switcher', current: collection, position: 'bar', variant: 'desktop' %}
+  {% render 'pattern-shelf-switcher', current: collection, position: 'top', container_class: 'page-width' %}
   {% render 'pattern-shelf-switcher', current: collection, position: 'bottom', container_class: 'page-width' %}
 {%- endcomment -%}
 {%- liquid
@@ -33,7 +38,7 @@
   assign order_handle = settings.shelf_order_handle | strip | default: 'available-to-order'
   assign all_handle = settings.shelf_all_handle | strip | default: 'all'
   assign shelf_handles = shop_handle | append: '|' | append: order_handle | append: '|' | append: all_handle | split: '|'
-  assign place = position | default: 'top'
+  assign place = position | default: 'bar'
   assign note_position = settings.shelves_note_position | default: 'bottom'
 
   assign on_shelf = false
@@ -69,62 +74,61 @@
     endif
   endif
 -%}
-{%- if on_shelf and place == 'top' -%}
+{%- if on_shelf and place == 'bar' -%}
   {%- liquid
     assign label_shop = settings.shelf_shop_label | strip | default: 'Available in store'
     assign label_order = settings.shelf_order_label | strip | default: 'Available to order'
     assign label_all = settings.shelf_all_label | strip | default: 'All'
     assign row_label = settings.shelves_label | strip
   -%}
-  <div class="pattern-shelves page-width">
-    <nav class="pattern-shelves__row" aria-label="{{ 'pattern.shelves.nav_label' | t | escape }}">
-      {%- if row_label != blank -%}
-        <span class="pattern-label pattern-shelves__label" aria-hidden="true">{{ row_label | escape }}</span>
-      {%- endif -%}
-      <ul class="pattern-shelves__tabs list-unstyled" role="list">
-        {%- for shelf_handle in shelf_handles -%}
-          {%- liquid
-            case forloop.index
-              when 1
-                assign shelf_label = label_shop
-                assign shelf_key = 'shop'
-              when 2
-                assign shelf_label = label_order
-                assign shelf_key = 'order'
-              else
-                assign shelf_label = label_all
-                assign shelf_key = 'all'
-            endcase
-            assign shelf_collection = collections[shelf_handle]
-            capture shelf_url
-              render 'pattern-shelf-url', shelf: shelf_key
-            endcapture
-            assign shelf_url = shelf_url | strip
-            assign is_current = false
-            if current.handle == shelf_handle
-              assign is_current = true
-            endif
-          -%}
-          <li class="pattern-shelves__item">
-            <a
-              href="{{ shelf_url }}"
-              class="pattern-shelves__tab{% if is_current %} pattern-shelves__tab--current{% endif %}"
-              {% if is_current %}
-                aria-current="page"
-              {% endif %}
-            >
-              {{- shelf_label | escape -}}
-              {%- if settings.shelves_show_counts and shelf_collection.products_count != blank -%}
-                <span class="pattern-shelves__count">{{ shelf_collection.products_count }}</span>
-              {%- endif -%}
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
-    {%- if note_html != blank -%}
-      <p class="pattern-shelves__note pattern-shelves__note--top">{{ note_html }}</p>
+  <nav class="pattern-shelves pattern-shelves--{{ variant | default: 'desktop' }}" aria-label="{{ 'pattern.shelves.nav_label' | t | escape }}">
+    {%- if row_label != blank -%}
+      <span class="pattern-label pattern-shelves__label" aria-hidden="true">{{ row_label | escape }}</span>
     {%- endif -%}
+    <ul class="pattern-shelves__tabs list-unstyled" role="list">
+      {%- for shelf_handle in shelf_handles -%}
+        {%- liquid
+          case forloop.index
+            when 1
+              assign shelf_label = label_shop
+              assign shelf_key = 'shop'
+            when 2
+              assign shelf_label = label_order
+              assign shelf_key = 'order'
+            else
+              assign shelf_label = label_all
+              assign shelf_key = 'all'
+          endcase
+          assign shelf_collection = collections[shelf_handle]
+          capture shelf_url
+            render 'pattern-shelf-url', shelf: shelf_key
+          endcapture
+          assign shelf_url = shelf_url | strip
+          assign is_current = false
+          if current.handle == shelf_handle
+            assign is_current = true
+          endif
+        -%}
+        <li class="pattern-shelves__item">
+          <a
+            href="{{ shelf_url }}"
+            class="pattern-label pattern-shelves__tab{% if is_current %} pattern-shelves__tab--current{% endif %}"
+            {% if is_current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- shelf_label | escape -}}
+            {%- if settings.shelves_show_counts and shelf_collection.products_count != blank -%}
+              <span class="pattern-shelves__count">{{ shelf_collection.products_count }}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- elsif place == 'top' and note_html != blank -%}
+  <div class="pattern-shelves-head{% if container_class != blank %} {{ container_class }}{% endif %}">
+    <p class="pattern-shelves__note pattern-shelves__note--top">{{ note_html }}</p>
   </div>
 {%- elsif place == 'bottom' and note_html != blank -%}
   <div class="pattern-shelves-foot{% if container_class != blank %} {{ container_class }}{% endif %}">

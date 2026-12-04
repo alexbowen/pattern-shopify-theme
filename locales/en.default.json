@@ -224,7 +224,6 @@
       },
       "filter_bar": {
         "filters": "Filters",
-        "in_stock": "In stock",
         "clear_all": "Clear all",
         "show_records": {
           "one": "Show {{ count }} record",
