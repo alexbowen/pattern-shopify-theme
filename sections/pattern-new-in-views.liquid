@@ -10,7 +10,7 @@
 
   Layout: the large title, then a controls row between two hairline rules ("Show" + the view tabs
   on the left, the See all button on the right), the grid, then the See all button again and an
-  optional "browse everything" note. See all follows the active view (label, link, optional item
+  optional note under the grid (by default a link to the available-to-order shelf). See all follows the active view (label, link, optional item
   count). Switching views fades the new grid in (instant with reduced motion), holding the grid
   area's height while it swaps.
 
@@ -181,7 +181,8 @@
                     lazy_load: true,
                     skip_styles: skip_card_styles,
                     quick_add: 'none',
-                    section_id: section.id
+                    section_id: section.id,
+                    show_stock_marker: section.settings.show_stock_marker
                   %}
                 </li>
               {%- endfor -%}
@@ -198,7 +199,7 @@
               <span>{{ section.settings.browse_note_text | escape }}</span>
             {%- endif -%}
             <a href="{{ section.settings.browse_note_link | escape }}" class="pattern-new-in-views__note-link">
-              {{- section.settings.browse_note_link_text | default: 'Browse everything' | escape -}}
+              {{- section.settings.browse_note_link_text | default: 'Plus more titles available to order' | escape -}}
               {%- render 'pattern-arrow' -%}
             </a>
           </p>
@@ -749,33 +750,40 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_stock_marker",
+      "label": "Show stock marker",
+      "info": "The small \"In stock\" label on cards (Theme settings > Availability). Pre-order and Available to order chips always show.",
+      "default": false
+    },
+    {
       "type": "header",
       "content": "Under the grid"
     },
     {
       "type": "checkbox",
       "id": "show_browse_note",
-      "label": "Show 'browse everything' note under the grid",
+      "label": "Show note under the grid",
       "default": true
     },
     {
       "type": "text",
       "id": "browse_note_text",
       "label": "Note text",
-      "default": "Plus more titles available to order"
+      "info": "Optional plain text before the link."
     },
     {
       "type": "text",
       "id": "browse_note_link",
       "label": "Note link",
       "info": "A page address. Empty hides the note.",
-      "default": "/collections/all?sort_by=created-descending"
+      "default": "/collections/available-to-order?sort_by=created-descending"
     },
     {
       "type": "text",
       "id": "browse_note_link_text",
       "label": "Note link text",
-      "default": "Browse everything"
+      "default": "Plus more titles available to order"
     },
     {
       "type": "paragraph",

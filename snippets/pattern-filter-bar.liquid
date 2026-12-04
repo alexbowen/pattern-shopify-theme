@@ -60,6 +60,21 @@
   assign utility_excludes = utility_excludes | append: pa_param | append: ','
   assign chip_excludes = chip_excludes | append: pa_param | append: ','
 
+  # The In stock toggle is left off on collections listed in Theme settings > Availability >
+  # "Hide it on these collection handles" (the shop shelf, where everything is shop stock). If the
+  # filter is already on there (an old link) the toggle still shows so it can be turned off.
+  assign hide_in_stock_toggle = false
+  if template.name == 'collection' and collection.handle != blank and in_stock_on == false
+    assign hide_toggle_handles = settings.in_stock_hide_handles | split: ','
+    for hide_toggle_handle in hide_toggle_handles
+      assign hide_toggle_handle = hide_toggle_handle | strip
+      if hide_toggle_handle == collection.handle
+        assign hide_in_stock_toggle = true
+        break
+      endif
+    endfor
+  endif
+
   assign sort_by = results.sort_by | default: results.default_sort_by
   assign clear_all_url = results.url | append: '?sort_by=' | append: sort_by
   # Search results: keep the query (products, prefix match) when clearing filters.
@@ -267,7 +282,9 @@
               {%- assign in_stock = filter.values | where: 'value', '1' | first -%}
               {%- comment -%} "In stock" on/off toggle (a native checkbox, so its role and state are announced): availability=1 plus the paired metafield filter (see above). {%- endcomment -%}
               <div id="Details-{{ filter.param_name | escape }}-{{ section.id }}" class="filter-bar__item js-filter">
-                {%- if in_stock and in_stock.count > 0 or in_stock.active -%}
+                {%- if hide_in_stock_toggle -%}
+                  {%- comment -%} Hidden on this collection (see hide_in_stock_toggle above) {%- endcomment -%}
+                {%- elsif in_stock and in_stock.count > 0 or in_stock.active -%}
                   <label class="filter-chip filter-chip--toggle{% if in_stock_on %} filter-chip--active{% endif %}" for="FilterToggle-{{ filter.param_name | escape }}">
                     <input
                       type="checkbox"
@@ -404,7 +421,9 @@
                     <div id="Details-Mobile-{{ filter.param_name | escape }}-{{ section.id }}" class="filter-sheet__item js-filter">
                       {%- if filter.param_name == 'filter.v.availability' -%}
                         {%- assign in_stock = filter.values | where: 'value', '1' | first -%}
-                        {%- if in_stock and in_stock.count > 0 or in_stock.active -%}
+                        {%- if hide_in_stock_toggle -%}
+                          {%- comment -%} Hidden on this collection (see hide_in_stock_toggle above) {%- endcomment -%}
+                        {%- elsif in_stock and in_stock.count > 0 or in_stock.active -%}
                           <fieldset class="filter-sheet__group">
                             <legend class="filter-sheet__legend">{{ filter.label | escape }}</legend>
                             <ul class="mobile-facets__list filter-sheet__list list-unstyled" role="list">

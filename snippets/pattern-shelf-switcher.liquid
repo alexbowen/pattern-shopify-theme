@@ -1,0 +1,106 @@
+{%- comment -%}
+  Shelf switcher: a "Browse" row on the collection page between the shop shelf (in-the-shop), the
+  available-to-order shelf and the full catalogue (all). Shows only when the current collection is
+  one of the three. Labels, handles and options: Theme settings > Shop shelves. Each tab is a link
+  to its collection sorted newest first; the current one is marked with aria-current="page".
+  Styles: .pattern-shelves in assets/pattern-collection.css (same look as the new-in controls row).
+
+  Intro line under the row:
+  - available-to-order shelf: the order-in line (locales pattern.availability.order_in.line, with
+    the delivery time and regions from Theme settings > Availability)
+  - shop shelf: "Looking for something else? N titles are available to order", linking to the
+    available-to-order shelf; hidden when that collection is empty
+
+  Accepts:
+  - current: {Object} the current collection
+
+  Usage:
+  {% render 'pattern-shelf-switcher', current: collection %}
+{%- endcomment -%}
+{%- liquid
+  assign shop_handle = settings.shelf_shop_handle | strip | default: 'in-the-shop'
+  assign order_handle = settings.shelf_order_handle | strip | default: 'available-to-order'
+  assign all_handle = settings.shelf_all_handle | strip | default: 'all'
+  assign shelf_handles = shop_handle | append: '|' | append: order_handle | append: '|' | append: all_handle | split: '|'
+
+  assign on_shelf = false
+  if settings.shelves_enable and current != blank
+    if current.handle == shop_handle or current.handle == order_handle or current.handle == all_handle
+      assign on_shelf = true
+    endif
+  endif
+-%}
+{%- if on_shelf -%}
+  {%- liquid
+    assign label_shop = settings.shelf_shop_label | strip | default: 'In the shop'
+    assign label_order = settings.shelf_order_label | strip | default: 'Available to order'
+    assign label_all = settings.shelf_all_label | strip | default: 'Everything'
+    assign row_label = settings.shelves_label | strip
+  -%}
+  <div class="pattern-shelves page-width">
+    <nav class="pattern-shelves__row" aria-label="{{ 'pattern.shelves.nav_label' | t | escape }}">
+      {%- if row_label != blank -%}
+        <span class="pattern-label pattern-shelves__label" aria-hidden="true">{{ row_label | escape }}</span>
+      {%- endif -%}
+      <ul class="pattern-shelves__tabs list-unstyled" role="list">
+        {%- for shelf_handle in shelf_handles -%}
+          {%- liquid
+            case forloop.index
+              when 1
+                assign shelf_label = label_shop
+              when 2
+                assign shelf_label = label_order
+              else
+                assign shelf_label = label_all
+            endcase
+            assign shelf_collection = collections[shelf_handle]
+            assign shelf_url = '/collections/' | append: shelf_handle | append: '?sort_by=created-descending'
+            if shelf_collection.url != blank
+              assign shelf_url = shelf_collection.url | append: '?sort_by=created-descending'
+            endif
+            assign is_current = false
+            if current.handle == shelf_handle
+              assign is_current = true
+            endif
+          -%}
+          <li class="pattern-shelves__item">
+            <a
+              href="{{ shelf_url }}"
+              class="pattern-shelves__tab{% if is_current %} pattern-shelves__tab--current{% endif %}"
+              {% if is_current %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- shelf_label | escape -}}
+              {%- if settings.shelves_show_counts and shelf_collection.products_count != blank -%}
+                <span class="pattern-shelves__count">{{ shelf_collection.products_count }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- if settings.shelves_show_intro -%}
+      {%- if current.handle == order_handle -%}
+        {%- liquid
+          assign intro_lead_time = settings.availability_lead_time | strip
+          assign intro_regions = settings.availability_regions | strip
+          assign intro_text = 'pattern.availability.order_in.line' | t: lead_time: intro_lead_time, regions: intro_regions
+        -%}
+        <p class="pattern-shelves__intro">{{ intro_text | escape }}</p>
+      {%- elsif current.handle == shop_handle -%}
+        {%- assign order_collection = collections[order_handle] -%}
+        {%- assign order_count = order_collection.products_count | default: 0 -%}
+        {%- if order_count > 0 -%}
+          <p class="pattern-shelves__intro">
+            <span>{{ 'pattern.shelves.order_in_lead' | t }}</span>
+            <a href="{{ order_collection.url }}?sort_by=created-descending" class="pattern-shelves__intro-link">
+              {{- 'pattern.shelves.order_in_link' | t: count: order_count -}}
+            </a>
+          </p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

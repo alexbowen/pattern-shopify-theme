@@ -1466,6 +1466,24 @@
       },
       {
         "type": "header",
+        "content": "In stock marker"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_in_stock_marker",
+        "label": "Show 'In stock' marker",
+        "default": true,
+        "info": "A small \"In stock\" label with a green dot on product cards for records in the shop. Available-to-order records show an \"Available to order\" chip instead (wording in Edit default theme content, Pattern > Availability). A card never shows more than one marker."
+      },
+      {
+        "type": "text",
+        "id": "in_stock_hide_handles",
+        "label": "Hide it on these collection handles",
+        "default": "in-the-shop",
+        "info": "Comma-separated collection handles. On these collection pages the marker is left off the cards, and the In stock filter toggle is hidden (everything there is shop stock)."
+      },
+      {
+        "type": "header",
         "content": "Product page"
       },
       {
@@ -1635,6 +1653,92 @@
         "label": "Date format",
         "default": "%-d %B",
         "info": "strftime format. %-d %B gives \"7 December\"; month names follow the store's language."
+      }
+    ]
+  },
+  {
+    "name": "Shop shelves",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A \"Browse\" row on the collection page that switches between the shop shelf, the available-to-order shelf and the full catalogue. It shows only on the three collections below, each link sorted newest first."
+      },
+      {
+        "type": "checkbox",
+        "id": "shelves_enable",
+        "label": "Show the shelf switcher",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "shelves_label",
+        "label": "Row label",
+        "default": "Browse"
+      },
+      {
+        "type": "header",
+        "content": "Shop shelf"
+      },
+      {
+        "type": "text",
+        "id": "shelf_shop_label",
+        "label": "Label",
+        "default": "In the shop"
+      },
+      {
+        "type": "text",
+        "id": "shelf_shop_handle",
+        "label": "Collection handle",
+        "default": "in-the-shop"
+      },
+      {
+        "type": "header",
+        "content": "Available-to-order shelf"
+      },
+      {
+        "type": "text",
+        "id": "shelf_order_label",
+        "label": "Label",
+        "default": "Available to order"
+      },
+      {
+        "type": "text",
+        "id": "shelf_order_handle",
+        "label": "Collection handle",
+        "default": "available-to-order"
+      },
+      {
+        "type": "header",
+        "content": "Full catalogue"
+      },
+      {
+        "type": "text",
+        "id": "shelf_all_label",
+        "label": "Label",
+        "default": "Everything"
+      },
+      {
+        "type": "text",
+        "id": "shelf_all_handle",
+        "label": "Collection handle",
+        "default": "all"
+      },
+      {
+        "type": "header",
+        "content": "Extras"
+      },
+      {
+        "type": "checkbox",
+        "id": "shelves_show_counts",
+        "label": "Show record counts on the tabs",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "shelves_show_intro",
+        "label": "Show the intro line under the row",
+        "default": true,
+        "info": "Available-to-order shelf: the delivery time and regions from Availability. Shop shelf: \"Looking for something else? N titles are available to order\", hidden when there are none."
       }
     ]
   },
