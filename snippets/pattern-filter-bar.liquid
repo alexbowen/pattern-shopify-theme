@@ -2,8 +2,8 @@
   Pattern filter bar: replaces Dawn's horizontal filter UI on collections with genre pills.
 
   Desktop (#FacetFiltersForm): one row. On the shop shelves (in-the-shop, available-to-order, all)
-  it starts with the shelf tabs (snippets/pattern-shelf-switcher.liquid, position 'bar') and a
-  thin divider. Then the filters: list filters are dropdown chips (Dawn
+  it starts with the shelf tabs (snippets/pattern-shelf-switcher.liquid, position 'bar') on the
+  left, with the filters and sort clustered on the right. The filters: list filters are dropdown chips (Dawn
   details.disclosure-has-popup popovers, so facets.js renderCounts updates an open popover in
   place), then a "Clear" link for just those filters while one of them is active. Price (if ever
   enabled) uses Dawn's default markup. On the right: the record count (paper header only) and
@@ -132,10 +132,9 @@
       {%- endif -%}
       <div id="FacetsWrapperDesktop" class="filter-bar__row{% if has_shelves %} filter-bar__row--shelves{% endif %}">
         {%- if has_shelves -%}
-          {%- comment -%} Shelf tabs, then a thin divider. Static links: facets.js never re-renders them. {%- endcomment -%}
+          {%- comment -%} Shelf tabs on the left; filters + sort cluster on the right. Static links: facets.js never re-renders them. {%- endcomment -%}
           <div class="filter-bar__shelves">
             {{ shelf_tabs_desktop }}
-            <span class="filter-bar__divider" aria-hidden="true"></span>
           </div>
         {%- endif -%}
         <h2 class="visually-hidden" id="verticalTitle" tabindex="-1">{{ 'products.facets.filter_by_label' | t }}</h2>

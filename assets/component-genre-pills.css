@@ -841,6 +841,13 @@ summary.filter-chip::-webkit-details-marker {
   animation: genrePillIn var(--genre-pill-duration) ease;
 }
 
+/* Opens right-aligned to its button when it would run off the right edge (assets/facets.js
+   alignFilterPopover) */
+.filter-chip__popover.filter-chip__popover--end {
+  left: auto;
+  right: 0;
+}
+
 .filter-chip__fieldset {
   border: 0;
   margin: 0;
