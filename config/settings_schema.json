@@ -8,6 +8,40 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
+    "name": "Pattern design",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Colours and type for the Pattern sections. Paper, ink, clay, sand and muted text are fixed design tokens (snippets/pattern-tokens.liquid); the accent can be changed here."
+      },
+      {
+        "type": "color",
+        "id": "pattern_accent",
+        "label": "Accent colour",
+        "info": "Buttons, markers, focus rings and genre tile hovers. Text on it (charcoal or white), the hover shade and a darker shade for small text are worked out automatically.",
+        "default": "#C2551F"
+      },
+      {
+        "type": "select",
+        "id": "collection_page_width",
+        "label": "Collection page width",
+        "info": "Wide lets the product grid run up to about 1680px, with the same side gutters. The header stays as it is.",
+        "options": [
+          { "value": "standard", "label": "Standard" },
+          { "value": "wide", "label": "Wide" }
+        ],
+        "default": "standard"
+      },
+      {
+        "type": "text",
+        "id": "all_products_heading",
+        "label": "All products heading",
+        "info": "Heading for /collections/all. It's also used in the browser tab title and link previews. Other collections show their own title.",
+        "default": "Shop"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.logo.name",
     "settings": [
       {
@@ -1396,6 +1430,390 @@
         "id": "currency_code_enabled",
         "label": "t:settings_schema.currency_format.settings.currency_code_enabled.label",
         "default": true
+      }
+    ]
+  },
+  {
+    "name": "Availability",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Set per product with the metafields Availability (custom.pattern_availability: arriving, preorder or order_in; blank or in_stock is a normal product) and Expected date (custom.pattern_expected_date). In the texts below, {date} is replaced by the expected date."
+      },
+      {
+        "type": "header",
+        "content": "Chips"
+      },
+      {
+        "type": "text",
+        "id": "availability_badge_arriving",
+        "label": "Arriving chip",
+        "default": "Arriving",
+        "info": "On the price row of product cards, the product page and cart lines, when shown."
+      },
+      {
+        "type": "text",
+        "id": "availability_badge_preorder",
+        "label": "Pre-order chip",
+        "default": "Pre-order",
+        "info": "On the price row of product cards, the product page and pre-order cart lines."
+      },
+      {
+        "type": "checkbox",
+        "id": "availability_show_arriving_chip",
+        "label": "Show a chip for Arriving",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "In stock marker"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_in_stock_marker",
+        "label": "Show 'In stock' marker",
+        "default": true,
+        "info": "A small \"In stock\" label with a green dot on product cards for records in the shop. Available-to-order records show an \"Available to order\" chip instead (wording in Edit default theme content, Pattern > Availability). A card never shows more than one marker."
+      },
+      {
+        "type": "text",
+        "id": "in_stock_hide_handles",
+        "label": "Hide it on these collection handles",
+        "default": "in-the-shop",
+        "info": "Comma-separated collection handles. On these collection pages the marker is left off the cards (everything there is shop stock)."
+      },
+      {
+        "type": "header",
+        "content": "Product page"
+      },
+      {
+        "type": "text",
+        "id": "availability_button_preorder",
+        "label": "Pre-order button label",
+        "default": "Pre-order"
+      },
+      {
+        "type": "text",
+        "id": "availability_line_arriving",
+        "label": "Arriving line",
+        "default": "Arriving around {date}, ships the same week",
+        "info": "Under the add-to-cart button."
+      },
+      {
+        "type": "text",
+        "id": "availability_line_arriving_no_date",
+        "label": "Arriving line, no date",
+        "default": "Arriving soon"
+      },
+      {
+        "type": "text",
+        "id": "availability_line_arriving_past",
+        "label": "Arriving line, date passed",
+        "default": "Arriving shortly"
+      },
+      {
+        "type": "text",
+        "id": "availability_line_preorder",
+        "label": "Pre-order line",
+        "default": "Out {date}. Ships on release."
+      },
+      {
+        "type": "text",
+        "id": "availability_line_preorder_no_date",
+        "label": "Pre-order line, no date",
+        "default": "Ships on release."
+      },
+      {
+        "type": "text",
+        "id": "availability_line_preorder_past",
+        "label": "Pre-order line, date passed",
+        "default": "Ships soon."
+      },
+      {
+        "type": "header",
+        "content": "Available to order (order-in)"
+      },
+      {
+        "type": "text",
+        "id": "availability_lead_time",
+        "label": "Delivery time",
+        "default": "10–14 working days",
+        "info": "Used in every available-to-order text: the line under Add to cart, the cart line and the product page Postage row. The texts themselves are in Online Store > Themes > Edit default theme content (Pattern > Availability > Order in)."
+      },
+      {
+        "type": "text",
+        "id": "availability_regions",
+        "label": "Regions",
+        "default": "Portugal and Spain only",
+        "info": "Where available-to-order records ship, used in the same texts."
+      },
+      {
+        "type": "range",
+        "id": "availability_max_quantity",
+        "label": "Pre-order and order-in maximum quantity",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "type": "header",
+        "content": "Cart"
+      },
+      {
+        "type": "text",
+        "id": "availability_cart_arriving",
+        "label": "Arriving cart line",
+        "default": "Arriving · around {date}",
+        "info": "Under the item on the cart page and in the added-to-cart pop-up. With no date, or once it has passed, the cart uses the product page line."
+      },
+      {
+        "type": "text",
+        "id": "availability_cart_preorder",
+        "label": "Pre-order cart line",
+        "default": "Pre-order · out {date}",
+        "info": "With no date, or once it has passed, the cart shows the Pre-order badge and the product page line, e.g. \"Pre-order · ships soon\"."
+      },
+      {
+        "type": "header",
+        "content": "Product page info rows"
+      },
+      {
+        "type": "paragraph",
+        "content": "Postage, Collect and Delivery rows on the product page for arriving and pre-order records (available-to-order records use the Delivery time and Regions above). In-stock and sold-out records keep each row's own text. The date suffix is added when the expected date is set and not past; you can also put {date} in a text."
+      },
+      {
+        "type": "text",
+        "id": "availability_info_postage_arriving",
+        "label": "Arriving postage",
+        "default": "Ships once it arrives"
+      },
+      {
+        "type": "text",
+        "id": "availability_info_collect_arriving",
+        "label": "Arriving collect",
+        "default": "Collect in store once it arrives"
+      },
+      {
+        "type": "text",
+        "id": "availability_info_delivery_arriving",
+        "label": "Arriving delivery",
+        "default": "Lisbon delivery once it arrives"
+      },
+      {
+        "type": "text",
+        "id": "availability_info_date_arriving",
+        "label": "Arriving date suffix",
+        "default": ", around {date}",
+        "info": "Added to the arriving rows when there is an expected date."
+      },
+      {
+        "type": "text",
+        "id": "availability_info_postage_preorder",
+        "label": "Pre-order postage",
+        "default": "Ships on release"
+      },
+      {
+        "type": "text",
+        "id": "availability_info_collect_preorder",
+        "label": "Pre-order collect",
+        "default": "Collect in store on release"
+      },
+      {
+        "type": "text",
+        "id": "availability_info_delivery_preorder",
+        "label": "Pre-order delivery",
+        "default": "Lisbon delivery on release"
+      },
+      {
+        "type": "text",
+        "id": "availability_info_date_preorder",
+        "label": "Pre-order date suffix",
+        "default": ", out {date}",
+        "info": "Added to the pre-order rows when there is an expected date."
+      },
+      {
+        "type": "header",
+        "content": "Checkout buttons"
+      },
+      {
+        "type": "checkbox",
+        "id": "availability_hide_dynamic_checkout_order_in",
+        "label": "Hide Shop Pay / accelerated checkout buttons for order-in products",
+        "default": true,
+        "info": "Add to cart stays. Arriving, pre-order and order-in records never show the store pickup widget."
+      },
+      {
+        "type": "header",
+        "content": "Date"
+      },
+      {
+        "type": "text",
+        "id": "availability_date_format",
+        "label": "Date format",
+        "default": "%-d %B",
+        "info": "strftime format. %-d %B gives \"7 December\"; month names follow the store's language."
+      }
+    ]
+  },
+  {
+    "name": "Shop shelves",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "\"Browse\" tabs at the start of the collection page's filter row that switch between the shop shelf, the available-to-order shelf and the full catalogue. They show only on the three collections below. Each tab links to /collections/<handle>?sort_by=<sort>; the current tab is found by handle, so it stays marked whatever sort is picked."
+      },
+      {
+        "type": "checkbox",
+        "id": "shelves_enable",
+        "label": "Show the shelf switcher",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "shelves_label",
+        "label": "Label before the tabs",
+        "default": "Browse",
+        "info": "Small mono label, desktop only. Leave empty to hide it."
+      },
+      {
+        "type": "header",
+        "content": "Shop shelf"
+      },
+      {
+        "type": "text",
+        "id": "shelf_shop_label",
+        "label": "Label",
+        "default": "Available in store"
+      },
+      {
+        "type": "text",
+        "id": "shelf_shop_handle",
+        "label": "Collection handle",
+        "default": "in-the-shop"
+      },
+      {
+        "type": "select",
+        "id": "shelf_shop_sort",
+        "label": "Sort",
+        "options": [
+          { "value": "created-descending", "label": "Newest first" },
+          { "value": "created-ascending", "label": "Oldest first" },
+          { "value": "title-ascending", "label": "Title A-Z" },
+          { "value": "title-descending", "label": "Title Z-A" },
+          { "value": "price-ascending", "label": "Price low-high" },
+          { "value": "price-descending", "label": "Price high-low" },
+          { "value": "best-selling", "label": "Best selling" },
+          { "value": "default", "label": "Collection default" }
+        ],
+        "default": "created-descending",
+        "info": "Added to the link as ?sort_by=. Collection default adds nothing, so the collection's own sort applies."
+      },
+      {
+        "type": "header",
+        "content": "Available-to-order shelf"
+      },
+      {
+        "type": "text",
+        "id": "shelf_order_label",
+        "label": "Label",
+        "default": "Available to order"
+      },
+      {
+        "type": "text",
+        "id": "shelf_order_handle",
+        "label": "Collection handle",
+        "default": "available-to-order"
+      },
+      {
+        "type": "select",
+        "id": "shelf_order_sort",
+        "label": "Sort",
+        "options": [
+          { "value": "created-descending", "label": "Newest first" },
+          { "value": "created-ascending", "label": "Oldest first" },
+          { "value": "title-ascending", "label": "Title A-Z" },
+          { "value": "title-descending", "label": "Title Z-A" },
+          { "value": "price-ascending", "label": "Price low-high" },
+          { "value": "price-descending", "label": "Price high-low" },
+          { "value": "best-selling", "label": "Best selling" },
+          { "value": "default", "label": "Collection default" }
+        ],
+        "default": "title-ascending",
+        "info": "Added to the link as ?sort_by=. Collection default adds nothing, so the collection's own sort applies."
+      },
+      {
+        "type": "header",
+        "content": "Full catalogue"
+      },
+      {
+        "type": "text",
+        "id": "shelf_all_label",
+        "label": "Label",
+        "default": "All"
+      },
+      {
+        "type": "text",
+        "id": "shelf_all_handle",
+        "label": "Collection handle",
+        "default": "all"
+      },
+      {
+        "type": "select",
+        "id": "shelf_all_sort",
+        "label": "Sort",
+        "options": [
+          { "value": "created-descending", "label": "Newest first" },
+          { "value": "created-ascending", "label": "Oldest first" },
+          { "value": "title-ascending", "label": "Title A-Z" },
+          { "value": "title-descending", "label": "Title Z-A" },
+          { "value": "price-ascending", "label": "Price low-high" },
+          { "value": "price-descending", "label": "Price high-low" },
+          { "value": "best-selling", "label": "Best selling" },
+          { "value": "default", "label": "Collection default" }
+        ],
+        "default": "created-descending",
+        "info": "Added to the link as ?sort_by=. Collection default adds nothing, so the collection's own sort applies."
+      },
+      {
+        "type": "header",
+        "content": "Extras"
+      },
+      {
+        "type": "checkbox",
+        "id": "shelves_show_counts",
+        "label": "Show record counts on the tabs",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "shelves_show_intro",
+        "label": "Show the collection note",
+        "default": true,
+        "info": "Available-to-order shelf: the delivery time and regions from Availability. Shop shelf: \"Looking for something else? N titles are available to order\", hidden when there are none."
+      },
+      {
+        "type": "select",
+        "id": "shelves_note_position",
+        "label": "Collection note position",
+        "options": [
+          { "value": "top", "label": "Top" },
+          { "value": "bottom", "label": "Bottom" }
+        ],
+        "default": "bottom",
+        "info": "Top: under the filter row, above the records. Bottom: after the records and page numbers."
+      }
+    ]
+  },
+  {
+    "name": "Audio player",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "audioly_match_by_product",
+        "label": "Match Audioly play buttons to cards by product",
+        "default": true,
+        "info": "For Audioly's featured collection play buttons blocks: each button goes on the card that links to its product, so tabbed sections and records shown in more than one tab all get buttons. Turn off to use Audioly's default (by position)."
       }
     ]
   },

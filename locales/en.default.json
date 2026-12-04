@@ -25,6 +25,7 @@
         "share_on_twitter": "Share on X",
         "share_on_pinterest": "Pin on Pinterest"
       },
+      "pattern_new_tab": "{{ network }}, opens in a new tab",
       "links": {
         "twitter": "X (Twitter)",
         "facebook": "Facebook",
@@ -106,7 +107,15 @@
       "back_to_blog": "Back to blog",
       "share": "Share this article",
       "success": "Your comment was posted successfully! Thank you!",
-      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated."
+      "success_moderated": "Your comment was posted successfully. We will publish it in a little while, as our blog is moderated.",
+      "pattern_read": "Read",
+      "pattern_tags": "Tags",
+      "pattern_no_posts": "No posts yet.",
+      "pattern_back": "Back to {{ title }}",
+      "pattern_previous": "Older post",
+      "pattern_next": "Newer post",
+      "pattern_post_navigation": "More posts",
+      "pattern_more": "More from the shop"
     }
   },
   "onboarding": {
@@ -114,6 +123,10 @@
     "collection_title": "Your collection's name"
   },
   "products": {
+    "card": {
+      "condition_new": "New",
+      "condition_used": "Used"
+    },
     "product": {
       "add_to_cart": "Add to cart",
       "choose_options": "Choose options",
@@ -192,6 +205,51 @@
       "label": "Media gallery"
     },
     "facets": {
+      "genre_pills": {
+        "all": "All",
+        "records": {
+          "one": "{{ count }} record",
+          "other": "{{ count }} records"
+        }
+      },
+      "origin": {
+        "from": "From",
+        "all": "All origins",
+        "chip": "Origin",
+        "title": "Origins",
+        "search": "Search origins",
+        "no_match": "No origins match",
+        "more": "More",
+        "less": "Less"
+      },
+      "filter_bar": {
+        "filters": "Filters",
+        "clear_all": "Clear all",
+        "show_records": {
+          "one": "Show {{ count }} record",
+          "other": "Show {{ count }} records"
+        }
+      },
+      "results_count": {
+        "thousands_separator": ",",
+        "records_one": "Showing 1 record",
+        "records_single": "Showing {{ end }} of {{ total }} records",
+        "records_range": "Showing {{ start }}–{{ end }} of {{ total }} records",
+        "results_one": "Showing 1 result for '{{ terms }}'",
+        "results_single": "Showing {{ end }} of {{ total }} results for '{{ terms }}'",
+        "results_range": "Showing {{ start }}–{{ end }} of {{ total }} results for '{{ terms }}'"
+      },
+      "pattern_sort": {
+        "label": "Sort",
+        "manual": "Featured",
+        "best_selling": "Popular",
+        "created_descending": "Newest arrivals",
+        "created_ascending": "Oldest first",
+        "title_ascending": "Artist A-Z",
+        "title_descending": "Artist Z-A",
+        "price_ascending": "Price: low to high",
+        "price_descending": "Price: high to low"
+      },
       "filter_and_operator_subtitle": "Match all",
       "apply": "Apply",
       "clear": "Clear",
@@ -274,6 +332,30 @@
     }
   },
   "sections": {
+    "pattern_search": {
+      "placeholder": "Artist, title or label",
+      "records": "Records",
+      "collections": "Collections",
+      "pages": "Pages",
+      "see_all": "See all results for '{{ terms }}'",
+      "suggestions": "Search suggestions",
+      "result_one": "result",
+      "result_other": "results",
+      "no_suggestions": "No suggestions",
+      "close": "Close search",
+      "results_for": "Results for '{{ terms }}'",
+      "nothing_heading": "Nothing found for '{{ terms }}'.",
+      "nothing_line": "Check the spelling, or try an artist, a title or a label.",
+      "nothing_found": "Nothing found for '{{ terms }}'. Check the spelling, or try an artist, a title or a label.",
+      "search_heading": "Search",
+      "no_query": "Search for an artist, title or label.",
+      "browse_genres": "Browse by genre",
+      "or_try": "Or try"
+    },
+    "pattern_new_in": {
+      "see_all": "See all",
+      "views_label": "{{ heading }}: choose a view"
+    },
     "announcements": {
       "previous_announcement": "Previous announcement",
       "next_announcement": "Next announcement",
@@ -299,6 +381,13 @@
       "note": "Order special instructions",
       "checkout": "Check out",
       "empty": "Your cart is empty",
+      "pattern_subtotal": "Subtotal",
+      "pattern_remove": "Remove",
+      "pattern_add_note": "Add a note",
+      "pattern_item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
       "cart_error": "There was an error while updating your cart. Please try again.",
       "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart.",
       "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Duties and taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
@@ -533,6 +622,29 @@
       "max_characters": "{{ max_chars }} characters max",
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
+    }
+  },
+  "pattern": {
+    "availability": {
+      "order_in": {
+        "line": "Available to order · Ships in {{ lead_time }} · {{ regions }}",
+        "cart_line": "Available to order · Ships in {{ lead_time }}",
+        "info_postage": "{{ regions }}, ships in {{ lead_time }}",
+        "info_collect": "Collect in store, Alcântara, once it arrives",
+        "info_delivery": "Lisbon delivery once it arrives",
+        "chip": "Available to order"
+      },
+      "in_stock": {
+        "marker": "In stock"
+      }
+    },
+    "shelves": {
+      "nav_label": "Browse the shop",
+      "order_in_lead": "Looking for something else?",
+      "order_in_link": {
+        "one": "{{ count }} title is available to order",
+        "other": "{{ count }} titles are available to order"
+      }
     }
   }
 }

@@ -1,0 +1,1082 @@
+/* Pattern collection page: heading, container, compact filter block, slim sticky bar, accent
+   hovers, keyboard-only focus rings and the empty state. The search results page
+   (sections/pattern-search-results.liquid) reuses the same filter UI, so every rule is scoped to
+   both templates. Loaded after component-genre-pills.css
+   (sections/main-collection-product-grid.liquid) so these overrides win. Values come from
+   snippets/pattern-tokens.liquid. facets.js behaviour is unchanged. */
+
+/* ===== One container: same left edge as the header (logo), heading, filters and grid ===== */
+:is(.template-collection, .template-search) .page-width {
+  max-width: var(--pattern-wrap-max);
+  padding-left: var(--pattern-gutter);
+  padding-right: var(--pattern-gutter);
+}
+
+/* Theme setting "Collection page width: Wide" (body.pattern-collection-wide): the page content
+   runs up to ~1680px with the same gutters; the header and footer keep the standard width. */
+:is(.template-collection, .template-search).pattern-collection-wide #MainContent .page-width {
+  max-width: 168rem;
+}
+
+/* ===== Heading ===== */
+:is(.template-collection, .template-search) .collection-hero__inner {
+  padding-top: 4rem;
+  padding-bottom: 1.6rem;
+}
+
+:is(.template-collection, .template-search) .collection-hero__text-wrapper {
+  flex-grow: 1;
+}
+
+.pattern-collection__title.collection-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.6rem, 3.5vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--pattern-ink);
+}
+
+:is(.template-collection, .template-search) .collection-hero__description {
+  margin-top: 1.2rem;
+  margin-bottom: 0;
+  max-width: 62ch;
+}
+
+/* ===== Compact filter block =====
+   Pills: 10px between genre pills (both ways), 18px down to the origin line, 8px between origin
+   pills, then 24px down to the filter band. The band's own top hairline replaces the pill area's
+   bottom border. Heading-to-pills spacing is unchanged. */
+:is(.template-collection, .template-search) .genre-pills {
+  position: static; /* the old sticky pill rows are replaced by the slim bar below */
+  margin-bottom: 2.4rem;
+  border-bottom: 0;
+}
+
+:is(.template-collection, .template-search) .genre-pills__inner {
+  padding-top: 0.5rem;
+  padding-bottom: 0;
+}
+
+:is(.template-collection, .template-search) .genre-pills__row {
+  gap: 1rem;
+}
+
+:is(.template-collection, .template-search) .genre-pills__children.is-open .genre-pills__children-inner {
+  padding-top: 0.5rem;
+}
+
+:is(.template-collection, .template-search) .genre-tray {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+:is(.template-collection, .template-search) .origin-line {
+  padding-top: 1.8rem;
+}
+
+/* Origin pills: a little larger (30px high on desktop, 12px padding, 13px text), 8px apart; same
+   outline and selected state */
+:is(.template-collection, .template-search) .origin-line__row.genre-pills__row {
+  gap: 0.8rem;
+}
+
+:is(.template-collection, .template-search) .origin-pill {
+  padding: 0 1.2rem;
+  font-size: 1.3rem;
+}
+
+@media screen and (min-width: 750px) {
+  :is(.template-collection, .template-search) .genre-pills {
+    --origin-pill-height: 3rem;
+  }
+}
+
+/* ===== Controls row: (shelf tabs,) Format / Condition / Label, Sort =====
+   On the paper background inside the shared container: 16px above and below, one hairline
+   underneath, 24px down to the first row of cards. Light controls: a softer border and no fill;
+   hover and focus darken the border to ink. */
+:is(.template-collection, .template-search) .facets-container {
+  align-items: center;
+  /* 14px down to the results count line, which keeps 20px above the cards */
+  margin-bottom: 1.4rem;
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 0.1rem solid var(--pattern-hairline);
+}
+
+:is(.template-collection, .template-search) .facets-container .filter-bar__row {
+  padding: 0;
+}
+
+:is(.template-collection, .template-search) .facets-container,
+.pattern-filter-sticky {
+  --pal-quiet-border: color-mix(in srgb, var(--pattern-ink) 16%, transparent);
+}
+
+:is(.template-collection, .template-search) .facets-container .filter-chip,
+:is(.template-collection, .template-search) .facets-container .facets__summary.filter-chip,
+:is(.template-collection, .template-search) .facets-container .pattern-sort {
+  background-color: transparent;
+}
+
+/* The standalone active-filter row is hidden: the chips show in the slim sticky bar, and each
+   group has its own Clear link. */
+:is(.template-collection, .template-search) .filter-bar-container .filter-bar__active {
+  display: none;
+}
+
+:is(.template-collection, .template-search) .filter-bar__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* ===== Per-group Clear links =====
+   Genre (end of the genre row), origin (end of the origin line) and the controls row (after
+   Format / Condition). Small DM Mono text, no underline until hover; as tall as the pills or
+   controls beside it, so it's an easy tap target on mobile. Muted ink on paper; paper at 70% in
+   the dark header band. Each is only rendered (or unhidden) while its group has a selection. */
+.pattern-clear-link {
+  /* positioned, so its visually-hidden text stays inside the scrolling pill row */
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--utility-height, 4rem);
+  padding: 0 0.6rem;
+  color: var(--pattern-muted);
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+.genre-pills__row .pattern-clear-link {
+  min-height: var(--genre-pill-height);
+}
+
+.origin-line__row .pattern-clear-link {
+  min-height: var(--origin-pill-height);
+}
+
+@media (hover: hover) {
+  .pattern-clear-link:hover {
+    color: var(--pattern-ink);
+    text-decoration-line: underline;
+  }
+}
+
+.genre-pills--dark .pattern-clear-link {
+  color: color-mix(in srgb, var(--pattern-paper) 70%, transparent);
+}
+
+@media (hover: hover) {
+  .genre-pills--dark .pattern-clear-link:hover {
+    color: color-mix(in srgb, var(--pattern-paper) 70%, transparent);
+  }
+}
+
+.genre-pills__clear-wrapper:not([hidden]),
+.origin-line__clear-wrapper:not([hidden]) {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.pattern-clear-link:focus {
+  outline: none;
+}
+
+.pattern-clear-link:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.2rem;
+}
+
+/* Controls row: Clear right after the last filter; nothing there when inactive */
+.filter-bar__clear {
+  display: flex;
+  align-items: center;
+}
+
+.filter-bar__clear:not(:has(a)) {
+  display: none;
+}
+
+/* ===== Accents: hover and keyboard focus fill pills with the accent (charcoal stays selected) ===== */
+:is(.template-collection, .template-search) .genre-pill,
+:is(.template-collection, .template-search) .origin-pill,
+:is(.template-collection, .template-search) .pattern-filter-sticky__chip,
+:is(.template-collection, .template-search) .pattern-filter-sticky__jump {
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+@media (hover: hover) {
+  :is(.template-collection, .template-search) .genre-pill:not(.genre-pill--active):not(.genre-pill--has-active-child):hover,
+  :is(.template-collection, .template-search) .genre-pill.genre-pill--child:not(.genre-pill--active):hover,
+  :is(.template-collection, .template-search) .origin-pill:not(.origin-pill--active):hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+:is(.template-collection, .template-search) .genre-pill:not(.genre-pill--active):not(.genre-pill--has-active-child):focus-visible,
+:is(.template-collection, .template-search) .genre-pill.genre-pill--child:not(.genre-pill--active):focus-visible,
+:is(.template-collection, .template-search) .origin-pill:not(.origin-pill--active):focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Counts at full strength on the accent fill (dimmed text would drop below 4.5:1) */
+:is(.template-collection, .template-search) .genre-pill:not(.genre-pill--active):hover .genre-pill__count,
+:is(.template-collection, .template-search) .genre-pill:not(.genre-pill--active):focus-visible .genre-pill__count,
+:is(.template-collection, .template-search) .origin-pill:not(.origin-pill--active):hover .origin-pill__count,
+:is(.template-collection, .template-search) .origin-pill:not(.origin-pill--active):focus-visible .origin-pill__count {
+  opacity: 1;
+}
+
+/* Selected sub-genre: charcoal like selected parents (the accent now means hover/focus) */
+:is(.template-collection, .template-search) .genre-pill.genre-pill--child.genre-pill--active,
+:is(.template-collection, .template-search) .genre-pill.genre-pill--child.genre-pill--active:hover {
+  background-color: var(--pattern-ink);
+  border-color: var(--pattern-ink);
+  color: var(--pattern-paper);
+}
+
+/* Text links: underline in the text colour on hover */
+@media (hover: hover) {
+  :is(.template-collection, .template-search) .origin-panel__toggle:hover,
+  :is(.template-collection, .template-search) .filter-bar__clear-all a:hover {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.2rem;
+    text-underline-offset: 0.3rem;
+  }
+}
+
+/* Popovers: faint accent tint on hover, accent check marks */
+@media (hover: hover) {
+  :is(.template-collection, .template-search) .filter-option:hover {
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+}
+
+:is(.template-collection, .template-search) .filter-option input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+
+/* ===== Focus: keyboard only, a 2px accent ring with a 2px offset (no double ring) ===== */
+:is(.template-collection, .template-search) .genre-pill:focus-visible,
+:is(.template-collection, .template-search) .origin-pill:focus-visible,
+:is(.template-collection, .template-search) .origin-panel__toggle:focus-visible,
+:is(.template-collection, .template-search) .origin-panel__close:focus-visible,
+:is(.template-collection, .template-search) .filter-bar summary.filter-chip:focus-visible,
+:is(.template-collection, .template-search) .filter-sheet__toggle:focus-visible .filter-chip,
+:is(.template-collection, .template-search) .filter-option:has(input:focus-visible),
+:is(.template-collection, .template-search) .filter-sheet__close:focus-visible,
+:is(.template-collection, .template-search) .pattern-sort:has(.pattern-sort__select:focus-visible),
+:is(.template-collection, .template-search) .pattern-filter-sticky a:focus-visible,
+:is(.template-collection, .template-search) .pattern-filter-sticky button:focus-visible,
+.pattern-collection-empty a:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.2rem;
+  box-shadow: none;
+}
+
+:is(.template-collection, .template-search) .genre-pill:focus:not(:focus-visible),
+:is(.template-collection, .template-search) .origin-pill:focus:not(:focus-visible),
+:is(.template-collection, .template-search) .pattern-filter-sticky a:focus:not(:focus-visible),
+:is(.template-collection, .template-search) .pattern-filter-sticky button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ===== Slim sticky bar (shown once the filter block has scrolled out of view) ===== */
+.pattern-filter-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  /* Like the controls row: solid paper (cards never show through), one hairline underneath */
+  background-color: var(--pattern-paper);
+  border-bottom: 0.1rem solid var(--pattern-hairline);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.pattern-filters-out .pattern-filter-sticky {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.2s ease;
+}
+
+.pattern-filter-sticky__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 5.6rem;
+}
+
+.pattern-filter-sticky__chips {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.4rem;
+  margin: -0.4rem;
+}
+
+.pattern-filter-sticky__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.pattern-filter-sticky__chip-wrap {
+  flex: 0 0 auto;
+}
+
+.pattern-filter-sticky__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.2rem;
+  padding: 0 1.2rem;
+  border-radius: 99rem;
+  background-color: var(--pattern-ink);
+  color: var(--pattern-paper);
+  font-size: 1.3rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.pattern-filter-sticky__x {
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.pattern-filter-sticky__none {
+  font-size: 1.3rem;
+  color: var(--pattern-muted);
+  white-space: nowrap;
+}
+
+.pattern-filter-sticky__jump {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.6rem;
+  padding: 0 1.6rem;
+  border: 0.1rem solid var(--pattern-ink);
+  border-radius: 99rem;
+  background-color: transparent;
+  color: var(--pattern-ink);
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .pattern-filter-sticky__chip:hover,
+  .pattern-filter-sticky__jump:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.pattern-filter-sticky__sort {
+  flex: 0 0 auto;
+}
+
+/* ===== Empty state ===== */
+.pattern-collection-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 6.4rem 0 8rem;
+}
+
+.pattern-collection-empty__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 2.6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--pattern-ink);
+}
+
+.pattern-collection-empty__text {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--pattern-muted);
+}
+
+.pattern-collection-empty__button {
+  margin-top: 0.8rem;
+}
+
+@media screen and (max-width: 749px) {
+  :is(.template-collection, .template-search) .collection-hero__inner {
+    padding-top: 2.4rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .pattern-filter-sticky__inner {
+    min-height: 5.2rem;
+    gap: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.template-collection, .template-search) .genre-pill,
+  :is(.template-collection, .template-search) .origin-pill,
+  :is(.template-collection, .template-search) .pattern-filter-sticky__chip,
+  :is(.template-collection, .template-search) .pattern-filter-sticky__jump,
+  .pattern-filter-sticky,
+  .pattern-filters-out .pattern-filter-sticky {
+    transition: none;
+  }
+}
+
+/* ===== Even row gaps while scrolling =====
+   Dawn's reveal-on-scroll slides every card up 2rem as it enters the viewport, with a delay per
+   card. Until a row has revealed it sits 20px lower, so the gap above it grows and a row can look
+   ragged mid-reveal. The card heights themselves are uniform. Here the cards keep the fade but
+   don't move. (animation-name only: Dawn's delay and fill mode stay.) */
+:is(.template-collection, .template-search) #ProductGridContainer .grid__item.scroll-trigger.animate--slide-in {
+  transform: none;
+}
+
+:is(.template-collection, .template-search) #ProductGridContainer .grid__item.scroll-trigger.animate--slide-in:not(.scroll-trigger--offscreen) {
+  animation-name: fadeIn;
+}
+
+/* ===== Dark header band (Header style: Dark stripe) =====
+   snippets/genre-pills.liquid with header_style 'dark': the title and record count, then the
+   genre and origin pills, on the dark stripe (.pattern-stripe-dark), full width with the content
+   on the shared container. The banner section above is hidden and the count moves out of the
+   filter strip, which sits directly beneath. Pill sizes, counts and behaviour are unchanged;
+   only their colours are set for the dark ground. Paper style: none of this applies. */
+.template-collection:has(.genre-pills--dark) .collection-hero,
+.template-collection:has(.genre-pills--dark) .filter-bar__count-value {
+  display: none;
+}
+
+:is(.template-collection, .template-search) .genre-pills.genre-pills--dark {
+  --dark-pill: color-mix(in srgb, var(--pattern-paper) 12%, transparent);
+  --dark-outline: color-mix(in srgb, var(--pattern-paper) 40%, transparent);
+  --dark-hover-tint: color-mix(in srgb, var(--pattern-paper) 18%, transparent);
+  --dark-hover-border: color-mix(in srgb, var(--pattern-paper) 60%, transparent);
+  margin-bottom: 0;
+  background-color: var(--pattern-stripe-dark-a);
+  color: var(--pattern-paper);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pills__inner {
+  padding-top: 4rem;
+  padding-bottom: 2.8rem;
+}
+
+.genre-pills__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 2.4rem;
+  margin-bottom: 2rem;
+}
+
+.genre-pills__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 3vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--pattern-paper);
+}
+
+/* Results count above the grid (snippets/pattern-results-count.liquid): "Showing 1–24 of 2,501
+   records". Small muted DM Mono, left on the container, 20px above the first row of cards. Not
+   sticky: it scrolls away with the grid. Wraps on narrow screens. */
+.pattern-results-count {
+  margin: 0 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--pattern-muted);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.genre-pills__total {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--pattern-paper-dim);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.genre-pills__description {
+  max-width: 62ch;
+  margin: -0.8rem 0 2rem;
+  color: var(--pattern-paper-dim);
+}
+
+.genre-pills__description a {
+  color: var(--pattern-paper);
+}
+
+/* Genre pills: paper at 12%, paper text, count at 60%; selected solid paper with ink text.
+   --pill-bg is each pill's resting fill, kept on hover (the hover tint is layered over it). */
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill {
+  --pill-bg: var(--dark-pill);
+  background-color: var(--pill-bg);
+  border-color: transparent;
+  color: var(--pattern-paper);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill__count {
+  opacity: 0.6;
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill.genre-pill--active,
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill.genre-pill--has-active-child {
+  background-color: var(--pattern-paper);
+  border-color: var(--pattern-paper);
+  color: var(--pattern-ink);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill--active .genre-pill__count,
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill--has-active-child .genre-pill__count {
+  opacity: 0.75;
+}
+
+/* Child genre pills (trays) and origin pills: paper outline at 40%, paper text */
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill.genre-pill--child,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-pill {
+  --pill-bg: transparent;
+  background-color: var(--pill-bg);
+  border-color: var(--dark-outline);
+  color: var(--pattern-paper);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill.genre-pill--child.genre-pill--active,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-pill.origin-pill--active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-tray__label,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-line__more,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-panel__toggle {
+  color: var(--pattern-paper);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .origin-panel__toggle {
+  border-color: var(--dark-outline);
+}
+
+/* Hover, the same for every pill type (genre, sub-genre, origin; stripe or image): paper at 18%
+   laid over the pill's own fill (an inset shadow, so it can fade in), border paper at 60%, text
+   unchanged. 120ms; none with reduced motion. Selected pills don't change. Keyboard focus takes
+   the same look plus a paper ring with an offset, on every pill type. */
+:is(.template-collection, .template-search) .genre-pills--dark :is(.genre-pill, .origin-pill) {
+  box-shadow: inset 0 0 0 10rem transparent;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+@media (hover: hover) {
+  :is(.template-collection, .template-search) .genre-pills--dark :is(.genre-pill, .origin-pill):not(.genre-pill--active):not(.genre-pill--has-active-child):not(.origin-pill--active):hover {
+    background-color: var(--pill-bg);
+    border-color: var(--dark-hover-border);
+    color: var(--pattern-paper);
+    box-shadow: inset 0 0 0 10rem var(--dark-hover-tint);
+  }
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark :is(.genre-pill, .origin-pill):not(.genre-pill--active):not(.genre-pill--has-active-child):not(.origin-pill--active):focus-visible {
+  background-color: var(--pill-bg);
+  border-color: var(--dark-hover-border);
+  color: var(--pattern-paper);
+  box-shadow: inset 0 0 0 10rem var(--dark-hover-tint);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill:not(.genre-pill--active):hover .genre-pill__count,
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill:not(.genre-pill--active):focus-visible .genre-pill__count,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-pill:not(.origin-pill--active):hover .origin-pill__count,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-pill:not(.origin-pill--active):focus-visible .origin-pill__count {
+  opacity: 0.6;
+}
+
+/* Selected pills keep their look when focused; only the ring is added */
+:is(.template-collection, .template-search) .genre-pills--dark :is(.genre-pill--active, .genre-pill--has-active-child, .origin-pill--active):focus-visible {
+  box-shadow: none;
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pill:focus-visible,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-pill:focus-visible,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-line__more:focus-visible,
+:is(.template-collection, .template-search) .genre-pills--dark .origin-panel__toggle:focus-visible,
+:is(.template-collection, .template-search) .genre-pills--dark .pattern-clear-link:focus-visible {
+  outline: 0.2rem solid var(--pattern-paper);
+  outline-offset: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.template-collection, .template-search) .genre-pills--dark :is(.genre-pill, .origin-pill) {
+    transition: none;
+  }
+}
+
+/* Background image (optional): a cover image under an ink overlay instead of the stripe. The
+   image layer is absolutely positioned, so the band keeps its height; the content comes after it
+   in the DOM, so it paints on top without a new stacking context (which would trap the slim
+   sticky bar, a fixed element inside this band). */
+:is(.template-collection, .template-search) .genre-pills.genre-pills--image {
+  position: relative;
+  z-index: auto; /* component-genre-pills.css gives .genre-pills z-index 2 */
+  background-color: var(--pattern-ink);
+}
+
+.genre-pills__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.genre-pills__bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.genre-pills__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--pattern-ink);
+  opacity: var(--band-overlay, 0.55);
+}
+
+.genre-pills--image .genre-pills__inner {
+  position: relative;
+}
+
+/* Over a photo the muted count would be the first thing to fade: full paper instead */
+.genre-pills--image .genre-pills__total,
+.genre-pills--image .genre-pills__description {
+  color: var(--pattern-paper);
+}
+
+/* Over a background image: pills carry their own dark, blurred fill so they read on any photo.
+   Every unselected pill (genre, sub-genre, origin) is ink at 85% behind a 6px backdrop blur; genre
+   pills keep a paper hairline at 18%, sub-genre and origin pills their paper outline at 45%.
+   Selected pills are solid, as on the stripe. Hover and focus are the shared dark-band rules
+   above. Heading and count get a soft shadow. */
+:is(.template-collection, .template-search) .genre-pills--image {
+  --image-pill: color-mix(in srgb, var(--pattern-ink) 85%, transparent);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.template-collection, .template-search) .genre-pills--image :is(.genre-pill, .origin-pill):not(.genre-pill--active):not(.genre-pill--has-active-child):not(.origin-pill--active) {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+:is(.template-collection, .template-search) .genre-pills--image .genre-pill:not(.genre-pill--child):not(.genre-pill--active):not(.genre-pill--has-active-child) {
+  --pill-bg: var(--image-pill);
+  background-color: var(--pill-bg);
+  border-color: color-mix(in srgb, var(--pattern-paper) 18%, transparent);
+}
+
+:is(.template-collection, .template-search) .genre-pills--image .genre-pill.genre-pill--child:not(.genre-pill--active),
+:is(.template-collection, .template-search) .genre-pills--image .origin-pill:not(.origin-pill--active) {
+  --pill-bg: var(--image-pill);
+  background-color: var(--pill-bg);
+  border-color: color-mix(in srgb, var(--pattern-paper) 45%, transparent);
+}
+
+.genre-pills--image .genre-pills__title,
+.genre-pills--image .genre-pills__total,
+.genre-pills--image .genre-tray__label {
+  text-shadow: 0 0.1rem 1.2rem color-mix(in srgb, var(--pattern-ink) 40%, transparent);
+}
+
+/* Sub-genre row in the dark band: no indent or tinted box, flush with the genre pills above.
+   The parent label ("World Music ›") leads the row as small DM Mono text, then the pills, 8px
+   apart, with the pill rows' 10px row gap. 10px above it (as between genre rows) and the origin
+   line's usual 18px below it. */
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pills__children-inner {
+  gap: 1rem;
+  /* room for focus rings, which this overflow: hidden wrapper would clip at the left edge */
+  margin: 0 -0.4rem;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pills__children.is-open .genre-pills__children-inner {
+  padding-top: 1rem;
+  padding-bottom: 0.4rem;
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-tray {
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-tray__label {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--pattern-paper) 70%, transparent);
+}
+
+:is(.template-collection, .template-search) .genre-pills--dark .genre-tray .genre-pills__row {
+  gap: 1rem 0.8rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* The bottom padding above makes room for focus rings; the origin line takes it back */
+:is(.template-collection, .template-search) .genre-pills--dark .genre-pills__fieldset:has(.genre-pills__children.is-open) + .origin-line {
+  padding-top: 1.4rem;
+}
+
+/* Mobile: a shorter band so the cards start high */
+@media screen and (max-width: 749px) {
+  :is(.template-collection, .template-search) .genre-pills--dark .genre-pills__inner {
+    padding-top: 2.4rem;
+    padding-bottom: 2rem;
+  }
+
+  .genre-pills__head {
+    margin-bottom: 1.6rem;
+  }
+
+  .genre-pills__title {
+    font-size: 3.2rem;
+  }
+}
+
+/* ===== Shop shelves in the filter row (snippets/pattern-shelf-switcher.liquid, position 'bar') =====
+   On in-the-shop / available-to-order / all the controls are one band between two hairlines:
+   [Browse  In store  To order  All] .............. [Format] [Condition] [Label] [Sort]
+   - Tabs: plain text links. Current: orange text, 2px orange underline sitting on the band's
+     bottom rule; others underline on hover. The tabs run the full height of the row, so the
+     underline lands on the rule and the text centres with the boxed controls.
+   - 1280px and wider: one row, tabs left, filters + sort right-aligned as one cluster (equal
+     1rem gaps). 750-1279px: the tabs get their own line, a hairline (which the underline sits
+     on), then the filters + sort left-aligned. Under 750px: the tabs line scrolls sideways,
+     then Filters + Sort (snippets/pattern-filter-bar.liquid mobile copy). */
+:is(.template-collection, .template-search) .filter-bar-container--shelves {
+  --shelves-rule: var(--pattern-hairline);
+  margin-top: 2.4rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 1px solid var(--shelves-rule);
+  border-bottom: 1px solid var(--shelves-rule);
+}
+
+.pattern-shelves {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  min-width: 0;
+}
+
+.pattern-shelves__label {
+  flex: 0 0 auto;
+  color: var(--pattern-muted);
+}
+
+.pattern-shelves__tabs {
+  display: flex;
+  align-self: stretch;
+  gap: 3.2rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-shelves__item {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+/* Type: the shared .pattern-label class (DM Mono, uppercase, size / weight / tracking in
+   assets/pattern-base.css), the same as the "Browse" label before them. Ink, not muted. */
+.pattern-shelves .pattern-shelves__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 -1px;
+  padding: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--pattern-ink);
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 0.4rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pattern-shelves__tab:hover {
+  color: var(--pattern-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+
+.pattern-shelves .pattern-shelves__tab--current,
+.pattern-shelves .pattern-shelves__tab--current:hover {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+/* Counts inherit the tab's mono type; lighter and muted */
+.pattern-shelves__count {
+  font-weight: 400;
+  color: var(--pattern-muted);
+}
+
+.pattern-shelves__tab:focus {
+  outline: none;
+}
+
+.pattern-shelves__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -0.2rem;
+}
+
+/* Desktop: tabs on the left, filters + sort on the right, on one centre line. If they ever
+   don't fit (many filter groups), the cluster wraps whole onto the next line rather than
+   squashing. */
+:is(.template-collection, .template-search) .filter-bar__row--shelves {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0 2.4rem;
+  min-height: 6.4rem;
+}
+
+.filter-bar__shelves {
+  display: flex;
+  align-items: stretch;
+  gap: 2.4rem;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.filter-bar__shelves .pattern-shelves {
+  align-self: stretch;
+}
+
+.filter-bar__row--shelves .filter-bar__controls {
+  flex: 0 1 auto;
+  align-self: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.filter-bar__row--shelves .filter-bar__filters {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.filter-bar__row--shelves .filter-bar__meta {
+  margin-left: 0;
+}
+
+/* 750-1279px: tabs on their own line above the filters */
+@media screen and (min-width: 750px) and (max-width: 1279px) {
+  :is(.template-collection, .template-search) .filter-bar__row--shelves {
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+  }
+
+  .filter-bar__shelves {
+    min-height: 5.2rem;
+    border-bottom: 1px solid var(--shelves-rule, var(--pattern-hairline));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-bar__shelves::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-bar__row--shelves .filter-bar__controls {
+    align-self: stretch;
+    justify-content: flex-start;
+    margin-left: 0;
+    padding: 1.2rem 0;
+  }
+
+  .filter-bar__row--shelves .filter-bar__filters {
+    justify-content: flex-start;
+  }
+}
+
+/* Under 750px: the scrolling tabs line, then Filters + Sort */
+@media screen and (max-width: 749px) {
+  :is(.template-collection, .template-search) .filter-bar-container--shelves {
+    --utility-height: 4.4rem;
+    margin-top: 1.6rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .filter-bar-container--shelves .pattern-sort {
+    --utility-height: 4.4rem;
+  }
+
+  .filter-bar__shelves-mobile {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    margin: 0 calc(var(--pattern-gutter) * -1) 1.2rem;
+    padding: 0 var(--pattern-gutter);
+    border-bottom: 1px solid var(--shelves-rule);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-bar__shelves-mobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  :is(.template-collection, .template-search) .filter-bar-container--shelves > menu-drawer,
+  :is(.template-collection, .template-search) .filter-bar-container--shelves > .facets-mobile-sort {
+    grid-row: 2;
+  }
+
+  .pattern-shelves--mobile .pattern-shelves__label {
+    display: none;
+  }
+
+  .pattern-shelves--mobile .pattern-shelves__tab {
+    min-height: 4.4rem;
+  }
+
+  /* Trailing space so the last tab can scroll clear of the edge */
+  .pattern-shelves--mobile .pattern-shelves__tabs::after {
+    content: '';
+    flex: 0 0 0.1rem;
+  }
+}
+
+/* Collection note (snippets/pattern-shelf-switcher.liquid): one quiet muted mono line. Top: under
+   the filter row, above the records. Bottom (default): a closing block after the grid and pagination, a hairline
+   rule above. The link underline follows the text colour; orange only on hover / focus. */
+.pattern-shelves__note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--pattern-muted);
+}
+
+.pattern-shelves-head {
+  margin-bottom: 1.6rem;
+}
+
+.pattern-shelves-foot {
+  --shelves-rule: color-mix(in srgb, var(--pattern-ink) 18%, transparent);
+  margin-top: 4.8rem;
+}
+
+.pattern-shelves__note--bottom {
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--shelves-rule);
+}
+
+.pattern-shelves__note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--pattern-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.3rem;
+}
+
+.pattern-shelves__note-link .pattern-arrow {
+  flex: 0 0 auto;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.pattern-shelves__note-link:hover,
+.pattern-shelves__note-link:focus-visible {
+  color: var(--accent-text);
+}
+
+.pattern-shelves__note-link:focus {
+  outline: none;
+}
+
+.pattern-shelves__note-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.2rem;
+}
+
+@media screen and (max-width: 749px) {
+  .pattern-shelves-foot {
+    margin-top: 3.2rem;
+  }
+
+  .pattern-shelves__note--bottom {
+    padding-top: 2rem;
+  }
+
+  .pattern-shelves__note-link {
+    display: inline;
+  }
+
+  .pattern-shelves__note-link .pattern-arrow {
+    display: inline-block;
+    margin-left: 0.4rem;
+    vertical-align: -0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pattern-shelves__tab {
+    transition: none;
+  }
+}

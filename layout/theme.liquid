@@ -15,6 +15,18 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
+    {%- comment -%} Pattern experiment fonts (placeholders; families are set once in snippets/pattern-tokens.liquid) {%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap">
+
+    {%- liquid
+      # /collections/all: the tab title and link previews use the same heading as the page
+      # (Theme settings > Pattern design > All products heading)
+      if request.page_type == 'collection' and collection.handle == 'all' and settings.all_products_heading != blank
+        assign page_title = settings.all_products_heading
+      endif
+    -%}
     <title>
       {{ page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -122,7 +134,7 @@
         --media-shadow-blur-radius: {{ settings.media_shadow_blur }}px;
         --media-shadow-visible: {% if settings.media_shadow_opacity > 0 %}1{% else %}0{% endif %};
 
-        --page-width: {{ settings.page_width | divided_by: 10 }}rem;
+        --page-width: 100vw;
         --page-width-margin: {% if settings.page_width == '1600' %}2{% else %}0{% endif %}rem;
 
         --product-card-image-padding: {{ settings.card_image_padding | divided_by: 10.0 }}rem;
@@ -256,6 +268,13 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} Pattern design tokens and shared building blocks (after base.css so they win) {%- endcomment -%}
+    {% render 'pattern-tokens' %}
+    {{ 'pattern-base.css' | asset_url | stylesheet_tag }}
+    {%- if request.page_type == 'page' or request.page_type == 'policy' -%}
+      {{ 'pattern-pages.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'pattern-anchors.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
@@ -296,9 +315,17 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {%- comment -%}
+      Dev / unpublished themes only: hide Shopify's injected cookie consent banner
+      (section#shopify-pc__banner) so it doesn't cover previews. Never applies to the live
+      (main) theme, where the banner must always show.
+    {%- endcomment -%}
+    {%- if theme.role != 'main' -%}
+      <style>#shopify-pc__banner { display: none !important; }</style>
+    {%- endif -%}
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient template-{{ template.name }}{% if settings.collection_page_width == 'wide' %} pattern-collection-wide{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -371,6 +398,21 @@
 
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {%- if settings.audioly_match_by_product -%}
+      {%- comment -%}
+        Audioly: run its "Play pause buttons for featured collection" blocks in its own "multiple
+        featured collections" mode, which gives each placeholder the first ".collection li" item
+        linking to its product that has no button yet (instead of pairing by position). Needed for
+        tabbed sections whose views share products. A module script runs after the page is parsed,
+        so after the app embed sets its default, and before Audioly's own module (later in the
+        page) scans. Theme settings > Audio player.
+      {%- endcomment -%}
+      <script type="module">
+        window.AudiolyApp = window.AudiolyApp || {};
+        window.AudiolyApp.multipleFeaturedCollectionsEnabled = true;
+      </script>
     {%- endif -%}
   </body>
 </html>

@@ -1,0 +1,38 @@
+{%- comment -%}
+  The link for one shop shelf, built from Theme settings > Shop shelves: /collections/<handle>,
+  plus ?sort_by=<sort> unless the shelf's Sort is "Collection default" (then the collection's own
+  default sort applies). Used by the Browse tabs and the shop-shelf note
+  (snippets/pattern-shelf-switcher.liquid), so they always point at the same address.
+
+  Sort values are Shopify's sort_by values: created-descending, created-ascending,
+  title-ascending, title-descending, price-ascending, price-descending, best-selling; "default"
+  means no sort_by.
+
+  Accepts:
+  - shelf: {String} 'shop' | 'order' | 'all'
+
+  Usage:
+  {%- capture order_url -%}{%- render 'pattern-shelf-url', shelf: 'order' -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  case shelf
+    when 'shop'
+      assign su_handle = settings.shelf_shop_handle | strip | default: 'in-the-shop'
+      assign su_sort = settings.shelf_shop_sort | default: 'created-descending'
+    when 'order'
+      assign su_handle = settings.shelf_order_handle | strip | default: 'available-to-order'
+      assign su_sort = settings.shelf_order_sort | default: 'title-ascending'
+    else
+      assign su_handle = settings.shelf_all_handle | strip | default: 'all'
+      assign su_sort = settings.shelf_all_sort | default: 'created-descending'
+  endcase
+
+  assign su_url = collections[su_handle].url | default: ''
+  if su_url == blank
+    assign su_url = '/collections/' | append: su_handle
+  endif
+  if su_sort != 'default'
+    assign su_url = su_url | append: '?sort_by=' | append: su_sort
+  endif
+  echo su_url
+-%}

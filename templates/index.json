@@ -9,76 +9,907 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "pattern_hero": {
+      "type": "pattern-hero",
+      "settings": {
+        "layout": "full",
+        "eyebrow": "Record shop — Alcântara, Lisboa",
+        "headline_start": "Fresh cuts",
+        "headline_accent": "for",
+        "headline_end": "curious listeners",
+        "body": "Electronic and Organic sounds — new and used vinyl from our Alcântara store in Lisbon and online.",
+        "link_1_label": "Shop all",
+        "link_1_link": "/collections/in-the-shop?sort_by=created-descending",
+        "link_1_style": "primary",
+        "link_1_arrow": "right",
+        "link_2_label": "New arrivals",
+        "link_2_link": "#new-arrivals",
+        "link_2_style": "secondary",
+        "link_2_arrow": "down",
+        "link_3_label": "Browse by genre",
+        "link_3_link": "#browse-by-genre",
+        "link_3_style": "secondary",
+        "link_3_arrow": "down",
+        "link_4_label": "Coming soon",
+        "link_4_link": "#coming-soon",
+        "link_4_style": "secondary",
+        "link_4_arrow": "down",
+        "background_texture": "stripes",
+        "image": "shopify://shop_images/20261123_173850.jpg",
+        "image_alt": "",
+        "fill_screen": true,
+        "parallax": "subtle",
+        "full_height": 520,
+        "full_height_mobile": 460,
+        "full_padding_top": 48,
+        "full_padding_bottom": 48,
+        "full_overlay": 60,
+        "overlay_direction": "left",
+        "bottom_fade": true,
+        "image_position": "right",
+        "overlay_opacity": 0
+      }
+    },
+    "pattern_this_week": {
+      "type": "pattern-this-week",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "record_3": {
+          "type": "pattern-record",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
+            "product": "js-zeiter-accelerate-ep-syncro74-b2b",
+            "label": "",
+            "artist": "",
+            "title": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "record_3"
+      ],
+      "settings": {
+        "heading": "",
+        "label": "Now Playing",
+        "size": "standard",
+        "layout": "lines",
+        "background": "stripes",
+        "show_cover": true,
+        "show_price": false,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "apps_this_week_audioly": {
+      "type": "apps",
+      "blocks": {
+        "audioly_this_week_play_buttons": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "collection": "weekly-electronic",
+            "productsToShow": 18,
+            "size": 56,
+            "position": "center",
+            "padding": 0,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 56,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 0,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "audioly_this_week_play_buttons"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "include_margins": false
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "pattern_featured_records_demo": {
+      "type": "pattern-featured-record-section",
+      "blocks": {
+        "fr_long": {
+          "type": "pattern-featured-record",
+          "settings": {
+            "product": "inta-city-runnin-outta-time-journey-to-the-sun-remixes",
+            "label": "Staff pick",
+            "layout": "vertical",
+            "size": "standard",
+            "background": "none",
+            "show_genres": true,
+            "show_description": true,
+            "description_lines": 3,
+            "description_override": "",
+            "show_comment": true,
+            "comment_override": "",
+            "show_button": true,
+            "show_add_to_cart": true
+          },
+          "blocks": {}
+        },
+        "fr_comment": {
+          "type": "pattern-featured-record",
+          "settings": {
+            "product": "dj-sneak-voodoo-salon020-b2b",
+            "label": "Staff pick",
+            "layout": "vertical",
+            "size": "standard",
+            "background": "none",
+            "show_genres": true,
+            "show_description": true,
+            "description_lines": 3,
+            "description_override": "",
+            "show_comment": true,
+            "comment_override": "A Chicago staple in the shop this summer. Drop it after something deep and watch the room lift.",
+            "show_button": true,
+            "show_add_to_cart": false
+          },
+          "blocks": {}
+        },
+        "fr_soldout": {
+          "type": "pattern-featured-record",
+          "settings": {
+            "product": "2302-untitled",
+            "label": "Staff pick",
+            "layout": "vertical",
+            "size": "standard",
+            "background": "none",
+            "show_genres": true,
+            "show_description": true,
+            "description_lines": 3,
+            "description_override": "",
+            "show_comment": true,
+            "comment_override": "",
+            "show_button": true,
+            "show_add_to_cart": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "fr_long",
+        "fr_comment",
+        "fr_soldout"
+      ],
+      "disabled": true,
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "eyebrow": "This month",
+        "heading": "Staff picks",
+        "background": "none"
+      }
+    },
+    "apps_featured_records_demo": {
+      "type": "apps",
+      "blocks": {
+        "audioly_featured_records_play_buttons": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "weekly-electronic",
+            "productsToShow": 18,
+            "size": 56,
+            "position": "center",
+            "padding": 0,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 56,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 0,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        }
+      },
+      "block_order": [
+        "audioly_featured_records_play_buttons"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": false
+      }
+    },
+    "pattern_new_in_views": {
+      "type": "pattern-new-in-views",
+      "blocks": {
+        "view_electronic": {
+          "type": "view",
+          "settings": {
+            "label": "Electronic",
+            "collection": "new-in-electronic",
+            "see_all_label": "All new electronic arrivals"
+          }
+        },
+        "view_flipside": {
+          "type": "view",
+          "settings": {
+            "label": "Flipside",
+            "collection": "new-in-flipside",
+            "see_all_label": "All new flipside arrivals"
+          }
+        },
+        "view_popular": {
+          "type": "view",
+          "settings": {
+            "label": "Popular",
+            "collection": "new-in-popular",
+            "see_all_label": "All popular arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "view_electronic",
+        "view_flipside",
+        "view_popular"
+      ],
+      "settings": {
+        "heading": "Latest arrivals",
+        "anchor_id": "new-arrivals",
+        "products_to_show": 12,
+        "products_on_mobile": 12,
+        "container_width": "standard",
+        "image_ratio": "square",
+        "tabs_label": "Show",
+        "show_tab_counts": false,
+        "show_count": true,
+        "show_browse_note": true,
+        "browse_note_text": "",
+        "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
+        "browse_note_link_text": "Plus more titles available to order"
+      }
+    },
+    "apps_new_in_views_audioly": {
+      "type": "apps",
+      "blocks": {
+        "audioly_new_in_electronic": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "new-in-electronic",
+            "productsToShow": 12,
+            "size": 56,
+            "position": "center",
+            "padding": 0,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 56,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 0,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        },
+        "audioly_new_in_flipside": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "new-in-flipside",
+            "productsToShow": 12,
+            "size": 56,
+            "position": "center",
+            "padding": 0,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 56,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 0,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        },
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_T8KTdT": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "new-in-popular",
+            "productsToShow": 4,
+            "size": 60,
+            "position": "center",
+            "padding": 20,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 40,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 10,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        }
+      },
+      "block_order": [
+        "audioly_new_in_electronic",
+        "audioly_new_in_flipside",
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_T8KTdT"
+      ],
+      "name": "New in: Audioly play buttons (one block per view)",
+      "settings": {
+        "include_margins": false
+      }
+    },
+    "pattern_columns_feature_demo": {
+      "type": "pattern-columns",
+      "blocks": {
+        "col_a": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "center",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "feat": {
+              "type": "pattern-featured-record",
+              "settings": {
+                "product": "zoo-brazil-stockholm-to-paris-ep-phonogramme80-b2b",
+                "label": "Record of the week",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "dark",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "feat"
+          ]
+        },
+        "col_b": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "top",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "pattern_featured_record_KcyMd8": {
+              "type": "pattern-featured-record",
+              "name": "Featured record",
+              "settings": {
+                "product": "nathan-haynes-the-soft-chaos",
+                "label": "Staff pick",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "dark",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "pattern_featured_record_KcyMd8"
+          ]
+        }
+      },
+      "block_order": [
+        "col_a",
+        "col_b"
+      ],
+      "settings": {
+        "ratio": "50-50",
+        "width": "full",
+        "gap": "none",
+        "mobile_order": "normal",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "pattern_genre_tiles": {
+      "type": "pattern-genre-tiles",
+      "blocks": {
+        "genre_house": {
+          "type": "genre",
+          "settings": {
+            "label": "House",
+            "link": "",
+            "count": "614 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_jazz": {
+          "type": "genre",
+          "settings": {
+            "label": "Jazz",
+            "link": "",
+            "count": "513 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_techno": {
+          "type": "genre",
+          "settings": {
+            "label": "Techno",
+            "link": "",
+            "count": "370 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_disco": {
+          "type": "genre",
+          "settings": {
+            "label": "Disco",
+            "link": "",
+            "count": "303 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_world_music": {
+          "type": "genre",
+          "settings": {
+            "label": "World Music",
+            "link": "",
+            "count": "277 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_rock": {
+          "type": "genre",
+          "settings": {
+            "label": "Rock",
+            "link": "",
+            "count": "232 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_funk": {
+          "type": "genre",
+          "settings": {
+            "label": "Funk",
+            "link": "",
+            "count": "207 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_soul": {
+          "type": "genre",
+          "settings": {
+            "label": "Soul",
+            "link": "",
+            "count": "188 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_electronica": {
+          "type": "genre",
+          "settings": {
+            "label": "Electronica",
+            "link": "",
+            "count": "139 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_electro": {
+          "type": "genre",
+          "settings": {
+            "label": "Electro",
+            "link": "",
+            "count": "102 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_dub": {
+          "type": "genre",
+          "settings": {
+            "label": "Dub",
+            "link": "",
+            "count": "102 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_reggae": {
+          "type": "genre",
+          "settings": {
+            "label": "Reggae",
+            "link": "",
+            "count": "81 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_hip_hop": {
+          "type": "genre",
+          "settings": {
+            "label": "Hip Hop",
+            "link": "",
+            "count": "80 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_folk": {
+          "type": "genre",
+          "settings": {
+            "label": "Folk",
+            "link": "",
+            "count": "55 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_blues": {
+          "type": "genre",
+          "settings": {
+            "label": "Blues",
+            "link": "",
+            "count": "24 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_soundtrack": {
+          "type": "genre",
+          "settings": {
+            "label": "Soundtrack",
+            "link": "",
+            "count": "9 records",
+            "genre_handle": ""
+          }
+        },
+        "genre_classical": {
+          "type": "genre",
+          "settings": {
+            "label": "Classical",
+            "link": "",
+            "count": "5 records",
+            "genre_handle": ""
+          }
+        }
+      },
+      "block_order": [
+        "genre_house",
+        "genre_jazz",
+        "genre_techno",
+        "genre_disco",
+        "genre_world_music",
+        "genre_rock",
+        "genre_funk",
+        "genre_soul",
+        "genre_electronica",
+        "genre_electro",
+        "genre_dub",
+        "genre_reggae",
+        "genre_hip_hop",
+        "genre_folk",
+        "genre_blues",
+        "genre_soundtrack",
+        "genre_classical"
+      ],
+      "settings": {
+        "heading": "Browse by genre",
+        "heading_accent": "",
+        "anchor_id": "browse-by-genre",
+        "background": "paper",
+        "text": "",
+        "collection": "",
+        "link_label": "All records",
+        "link": "",
+        "origins_label": "Or browse by origin",
+        "origins": "Portugal\nBrazil\nJapan",
+        "origins_all_label": "All origins +",
+        "origins_all_link": ""
+      }
+    },
+    "pattern_service_row": {
+      "type": "pattern-service-row",
+      "blocks": {
+        "service_postage": {
+          "type": "service",
+          "settings": {
+            "icon": "parcel",
+            "label": "POSTAGE · EU & UK",
+            "highlight": "Flat rate in PT & ES",
+            "text": "Flat-rate postage to Portugal and Spain for up to 4 items. We also ship across the EU and the UK, with rates shown at checkout.",
+            "link": "/policies/shipping-policy",
+            "link_label": "Shipping details"
+          }
+        },
+        "service_collect": {
+          "type": "service",
+          "settings": {
+            "icon": "storefront",
+            "label": "Collect · Alcântara",
+            "highlight": "Collect in store",
+            "text": "Place an order and select collect from store  at checkout. Once confirmed you can collect your order during opening hours.",
+            "link": "/policies/shipping-policy",
+            "link_label": "How collection works"
+          }
+        },
+        "service_lisbon": {
+          "type": "service",
+          "disabled": true,
+          "settings": {
+            "icon": "clock",
+            "label": "Delivery · Lisbon",
+            "highlight": "Lisbon in 24 hours",
+            "text": "Flat-fee 24 hour express delivery on up to 4 items within Lisbon postcodes.",
+            "link": "/policies/shipping-policy",
+            "link_label": "Delivery zones"
+          }
+        }
+      },
+      "block_order": [
+        "service_postage",
+        "service_collect",
+        "service_lisbon"
+      ],
+      "settings": {
+        "heading": "",
+        "background": "stripes-dark",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    },
+    "pattern_space_band": {
+      "type": "pattern-space-band",
+      "blocks": {
+        "event_gfLeJM": {
+          "type": "event",
+          "settings": {
+            "date": "21 Nov",
+            "name": "Event name — 19:00",
+            "link": ""
+          }
+        },
+        "event_1": {
+          "type": "event",
+          "settings": {
+            "date": "[DD MMM]",
+            "name": "[Event name] — [time]",
+            "link": ""
+          }
+        },
+        "event_2": {
+          "type": "event",
+          "settings": {
+            "date": "[DD MMM]",
+            "name": "[Event name] — [time]",
+            "link": ""
+          }
+        },
+        "event_3": {
+          "type": "event",
+          "settings": {
+            "date": "[DD MMM]",
+            "name": "[Event name] — [time]",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "event_gfLeJM",
+        "event_1",
+        "event_2",
+        "event_3"
+      ],
+      "disabled": true,
+      "settings": {
+        "overlay_opacity": 70,
+        "label": "The space",
+        "heading": "A room for records, and for people.",
+        "heading_accent": "",
+        "heading_end": "",
+        "events_label": "What’s on",
+        "link_label": "See everything coming up",
+        "link": ""
+      }
+    },
+    "pattern_new_in_views_KEeDHL": {
+      "type": "pattern-new-in-views",
+      "blocks": {
+        "view_bWjJ6U": {
+          "type": "view",
+          "settings": {
+            "label": "All",
+            "collection": "coming-soon-electronic",
+            "see_all_label": "All coming soon"
+          }
+        },
+        "view_MBe8NG": {
+          "type": "view",
+          "settings": {
+            "label": "This week",
+            "collection": "this-week-coming-soon",
+            "see_all_label": "All arriving this week"
+          }
+        },
+        "view_LH93Yw": {
+          "type": "view",
+          "settings": {
+            "label": "Pre order",
+            "collection": "pre-order-coming-soon",
+            "see_all_label": "All pre-orders"
+          }
+        }
+      },
+      "block_order": [
+        "view_bWjJ6U",
+        "view_MBe8NG",
+        "view_LH93Yw"
+      ],
+      "name": "Pattern new in (views)",
+      "settings": {
+        "heading": "Coming soon",
+        "anchor_id": "coming-soon",
+        "products_to_show": 12,
+        "products_on_mobile": 8,
+        "container_width": "standard",
+        "image_ratio": "square",
+        "tabs_label": "Show",
+        "show_tab_counts": false,
+        "show_count": false,
+        "show_browse_note": false,
+        "browse_note_text": "",
+        "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
+        "browse_note_link_text": "Plus more titles available to order"
+      }
+    },
+    "179548282811c2c151": {
+      "type": "apps",
+      "blocks": {
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_iPRXpg": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "coming-soon-electronic",
+            "productsToShow": 12,
+            "size": 56,
+            "position": "center",
+            "padding": 20,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 40,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 10,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        },
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_EWTHYw": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "disabled": true,
+          "settings": {
+            "collection": "this-week-coming-soon",
+            "productsToShow": 12,
+            "size": 56,
+            "position": "center",
+            "padding": 20,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 40,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 10,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        },
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_p4hEAV": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "pre-order-coming-soon",
+            "productsToShow": 12,
+            "size": 56,
+            "position": "center",
+            "padding": 20,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 40,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 10,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        }
+      },
+      "block_order": [
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_iPRXpg",
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_EWTHYw",
+        "audioly_sticky_audio_player_play_pause_buttons_featured_collection_p4hEAV"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "pattern_editorial_row": {
+      "type": "pattern-editorial-row",
+      "blocks": {
+        "story_mix": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Ni5qcGVn_c1987202-a066-4fb4-9a4d-3315ee71f5f6.jpg",
+            "tag": "Mix",
+            "title": "Don Cherry",
+            "blurb": "[One line on the mix and who made it.]",
+            "link": ""
+          }
+        },
+        "story_label": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/Lush_20-_20Spooky_6c4397bd-bacf-4d92-9646-cca719a99af8.webp",
+            "tag": "Label spotlight",
+            "title": "4AD",
+            "blurb": "[One line on why this label matters right now.]",
+            "link": ""
+          }
+        },
+        "story_pick": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/11_-_jazzy_sport_music_shop_tokyo_2.jpg",
+            "tag": "Staff pick",
+            "title": "Jazzy Sport",
+            "blurb": "[One line from whoever picked it.]",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_mix",
+        "story_label",
+        "story_pick"
+      ],
+      "disabled": true,
+      "settings": {
+        "label": "",
+        "heading": "From the shop",
+        "heading_accent": "",
+        "heading_end": "",
+        "link_label": "All news",
+        "link": "/blogs/news",
+        "source": "stories",
+        "blog": "",
+        "posts_count": 3,
+        "show_excerpt": true,
+        "show_date": true,
+        "show_tag": true,
+        "columns": "3",
+        "mobile_layout": "stacked",
+        "background": "paper",
+        "container_width": "standard"
+      }
+    },
+    "pattern_visit": {
+      "type": "pattern-visit",
+      "settings": {
+        "background_texture": "stripes",
+        "label": "",
+        "heading": "VISIT",
+        "heading_accent": "",
+        "heading_end": "",
+        "use_shop_address": true,
+        "show_country": false,
+        "address_override": "",
+        "hours": "Tuesday - Saturday\n11:00 – 19:00",
+        "maps_label": "Open in Maps",
+        "maps_link": "https://maps.app.goo.gl/ursp6mbRLt6D15di7",
+        "show_newsletter": true,
+        "newsletter_label": "",
+        "newsletter_heading": "NEWSLETTER",
+        "newsletter_text": "All the latest news delivered to your inbox every 2 weeks",
+        "email_label": "Email address",
+        "email_placeholder": "you@example.com",
+        "button_label": "Subscribe",
+        "success_message": "Thanks, you’re on the list."
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "pattern_hero",
+    "pattern_this_week",
+    "apps_this_week_audioly",
+    "pattern_featured_records_demo",
+    "apps_featured_records_demo",
+    "pattern_new_in_views",
+    "apps_new_in_views_audioly",
+    "pattern_columns_feature_demo",
+    "pattern_genre_tiles",
+    "pattern_service_row",
+    "pattern_space_band",
+    "pattern_new_in_views_KEeDHL",
+    "179548282811c2c151",
+    "pattern_editorial_row",
+    "pattern_visit"
   ]
 }

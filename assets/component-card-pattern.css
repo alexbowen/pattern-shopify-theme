@@ -1,0 +1,303 @@
+/* Pattern product card (snippets/card-product.liquid): the same type system as the "This week"
+   lines, laid out like a catalogue label.
+   - Artist: display font, bold, ~18px, one line with ellipsis. Title: the card-title tokens
+     (--font-card-title / --size-card-title / --color-card-title in snippets/pattern-tokens.liquid:
+     body font, regular, 15px, muted), line-height 1.35, up to two lines with ellipsis. Meta: mono 12px (label · format · genre). Space is reserved for all three so
+     cards in a row line up.
+   - Price row under a hairline: amount without the currency code in the display font, then the
+     condition as a small outlined mono tag (New and Used share one style).
+   - Cover: 1px inset outline so pale sleeves keep an edge; hover / keyboard focus scales the image
+     slightly inside its frame and underlines the artist in the text colour.
+   The image container (.card__inner, .card__media) and badges are Dawn's: badges are left where
+   they are, and the cover's top-left corner stays clear. */
+.card-wrapper {
+  --card-text: var(--pattern-ink, rgb(var(--color-foreground)));
+  --card-muted: var(--pattern-muted, color-mix(in srgb, var(--card-text) 62%, transparent));
+  --card-artist-size: 1.8rem;
+  --card-title-size: var(--size-card-title, 1.5rem);
+  --card-title-line: 1.35;
+  --card-line: 1.2;
+}
+
+/* ===== Cover ===== */
+.card-wrapper .card__media {
+  overflow: hidden;
+}
+
+.card-wrapper .card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 0.1rem rgba(20, 20, 19, 0.12);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Slight scale inside the frame on hover and keyboard focus (replaces Dawn's slower zoom) */
+.card-wrapper .card__inner .card__media .media > img:nth-child(n) {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.card-wrapper:is(:hover, :has(.card-pattern__link:focus-visible)) .card__media .media > img:first-child:only-child,
+.card-wrapper:is(:hover, :has(.card-pattern__link:focus-visible)) .card__media .media > img + img {
+  transform: scale(1.02);
+}
+
+/* ===== Row alignment =====
+   Titles run to one or two lines, only some records have a label line, and covers can differ
+   slightly in height (collections set to "adapt to image"). The text column fills the card and
+   the meta row (with the price row under it) sits at its foot, so meta, hairline and price line
+   up across a row; a card without a label has its spare space above the meta row. */
+.card-wrapper .card--standard > .card__content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-wrapper .card--standard > .card__content > .card__information {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-wrapper .card__information > .card-pattern__meta {
+  margin-top: auto;
+}
+
+/* Spacing that the auto margin above replaces */
+.card-wrapper .card__information > .card-pattern__label + .card-pattern__meta,
+.card-wrapper .card__information > .card-pattern__heading + .card-pattern__meta {
+  padding-top: 0.6rem;
+}
+
+/* ===== Artist / title ===== */
+/* No reserved height: the label follows the title directly, and the bottom-pinned meta row keeps
+   rows aligned (see Row alignment) */
+.card-pattern__heading.card__heading {
+  font-size: var(--card-artist-size);
+  line-height: var(--card-line);
+  color: var(--card-text);
+}
+
+.card-pattern__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+
+.card-pattern__artist {
+  display: block;
+  font-family: var(--font-display, var(--font-heading-family));
+  font-weight: 700;
+  font-size: var(--card-artist-size);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.3rem;
+}
+
+.card-pattern__title {
+  font-family: var(--font-card-title, var(--font-body-family));
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--card-title-size);
+  line-height: var(--card-title-line);
+  letter-spacing: 0;
+  color: var(--color-card-title, var(--card-muted));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+/* Hover / keyboard focus: underline (text colour) on the artist (or the title when there's no artist) */
+.card-wrapper.underline-links-hover:hover .card-pattern__link {
+  text-decoration: none;
+}
+
+.card-wrapper:is(:hover, :has(.card-pattern__link:focus-visible)) .card-pattern__artist,
+.card-wrapper:is(:hover, :has(.card-pattern__link:focus-visible)) .card-pattern__link:not(:has(.card-pattern__artist)) .card-pattern__title {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.3rem;
+}
+
+/* ===== Label: its own line under the title, DM Mono italic, muted, one line ===== */
+.card-pattern__label {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-mono, inherit);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--card-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== Meta: format · genre, one line, always reserves its height ===== */
+.card-pattern__meta {
+  font-family: var(--font-mono, inherit);
+  margin: 0;
+  min-height: calc(1.2rem * 1.4);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--card-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dawn hides every empty <p> (base.css p:empty); the meta line keeps its height regardless */
+.card-pattern__meta:empty {
+  display: block;
+}
+
+.card-pattern__sep {
+  white-space: pre;
+}
+
+.card-pattern__sep {
+  white-space: pre;
+}
+
+/* ===== Price row: hairline above, amount, condition tag, availability chip ===== */
+.card-pattern__price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-width: 0;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 0.1rem solid rgba(20, 20, 19, 0.15);
+  align-content: flex-start;
+}
+
+/* Availability chip (Pre-order, snippets/pattern-availability.liquid): in narrow cards the chips
+   can wrap onto a second line. The rows are pinned to the bottom of each card, so a taller row
+   would lift its hairline and price above the cards next to it. In a list that contains a chip,
+   narrow cards all reserve the second line, so the hairlines and prices stay level across the
+   row. Lists without one are unchanged. */
+.card-wrapper .card__information {
+  container: pattern-card-info / inline-size;
+}
+
+@container pattern-card-info (max-width: 26rem) {
+  ul:has(.pattern-tag--accent) .card-pattern__price-row,
+  ul:has(.pattern-tag--muted) .card-pattern__price-row {
+    min-height: 5.8rem;
+  }
+}
+
+/* Available to order (order_in): the same outlined tag in muted ink, never the accent */
+.pattern-tag.pattern-tag--muted {
+  max-width: 100%;
+  border-color: var(--card-muted);
+  color: var(--card-muted);
+  white-space: normal;
+}
+
+/* In stock: small mono label in muted ink after a status dot (--status-in-stock in
+   snippets/pattern-tokens.liquid). It's short so it stays on the price line; where a card is
+   too narrow for price + condition + label (two-column mobile grid) the text is hidden and the
+   dot stays, so the row never wraps and cards keep their height. The text is still read out. */
+.card-pattern__stock {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--card-muted);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.card-pattern__stock-dot {
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--status-in-stock, #3b7a4a);
+}
+
+@container pattern-card-info (max-width: 19rem) {
+  .card-pattern__stock-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+:is(.pattern-fc--dark, .pattern-new-in--dark, .pattern-feature--bg-dark) .pattern-tag.pattern-tag--muted,
+:is(.pattern-fc--dark, .pattern-new-in--dark, .pattern-feature--bg-dark) .card-pattern__stock {
+  border-color: var(--pattern-paper-dim);
+  color: var(--pattern-paper-dim);
+}
+
+.card-pattern__price-row .price {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 1.6rem;
+  letter-spacing: 0;
+  color: var(--card-text);
+}
+
+.card-pattern__price-row .price .price-item,
+.card-pattern__price-row .price .price-item--regular,
+.card-pattern__price-row .price .price-item--sale {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+/* Condition tag: shared .pattern-tag (assets/pattern-base.css, snippets/pattern-tag.liquid) */
+/* Mobile (two columns): slightly smaller type and tighter spacing */
+@media screen and (max-width: 749px) {
+  .card-wrapper {
+    --card-artist-size: 1.6rem;
+  }
+
+  .card-wrapper .card__information {
+    padding: 0.8rem 0.2rem 1rem;
+  }
+
+  .card-pattern__meta,
+  .card-pattern__label {
+    font-size: 1.1rem;
+  }
+
+  .card-pattern__price-row .price {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-wrapper .card__inner .card__media .media > img:nth-child(n) {
+    transition: none;
+  }
+
+  .card-wrapper:is(:hover, :has(.card-pattern__link:focus-visible)) .card__media .media > img:first-child:only-child,
+  .card-wrapper:is(:hover, :has(.card-pattern__link:focus-visible)) .card__media .media > img + img {
+    transform: none;
+  }
+}

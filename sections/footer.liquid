@@ -4,6 +4,7 @@
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{{ 'pattern-footer.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .footer {
@@ -27,7 +28,7 @@
   }
 {%- endstyle -%}
 
-<footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+<footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding{% if section.settings.footer_style == 'dark' %} pattern-footer--dark pattern-stripe-dark{% endif %}">
   {%- liquid
     assign has_social_icons = true
     if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
@@ -127,9 +128,6 @@
                       {%- endif -%}
                       {%- if settings.brand_description != blank -%}
                         <div class="rte">{{ settings.brand_description }}</div>
-                      {%- endif -%}
-                      {%- if block.settings.show_social and has_social_icons -%}
-                        {%- render 'social-icons', class: 'footer__list-social' -%}
                       {%- endif -%}
                     </div>
                   {%- when 'image' -%}
@@ -242,9 +240,6 @@
             </div>
           {%- endif -%}
 
-          {%- if section.settings.show_social and has_social_icons -%}
-            {%- render 'social-icons', class: 'footer__list-social' -%}
-          {%- endif -%}
         </div>
       </div>
     {%- endunless -%}
@@ -297,6 +292,24 @@
         {%- endif -%}
       </div>
     </div>
+    {%- comment -%}
+      Social links (Theme settings > Social media) as a text row above the policy links, in place of
+      Dawn's round icons. Shown when the footer's "Show social media icons" setting (or a Brand
+      information block's) is on and at least one link is set.
+    {%- endcomment -%}
+    {%- liquid
+      assign show_social_row = section.settings.show_social
+      for block in section.blocks
+        if block.type == 'brand_information' and block.settings.show_social
+          assign show_social_row = true
+        endif
+      endfor
+    -%}
+    {%- if show_social_row and has_social_icons -%}
+      <div class="footer__content-bottom-wrapper page-width pattern-footer-social">
+        {%- render 'pattern-social-links' -%}
+      </div>
+    {%- endif -%}
     <div class="footer__content-bottom-wrapper page-width{% if section.settings.enable_country_selector == false and section.settings.enable_language_selector == false %} footer__content-bottom-wrapper--center{% endif %}">
       <div class="footer__copyright caption">
         <small class="copyright__content"
@@ -429,6 +442,17 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "footer_style",
+      "label": "Footer style",
+      "info": "Dark uses the dark stripe with paper text and joins a dark Visit block above it.",
+      "options": [
+        { "value": "paper", "label": "Paper" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "paper"
     },
     {
       "type": "header",

@@ -1,0 +1,297 @@
+/* Pattern base: shared building blocks for the Pattern sections. Values come from the tokens in
+   snippets/pattern-tokens.liquid. */
+
+/* Pattern sections default to full ink (Dawn's body text is ink at 75%). Zero specificity, so a
+   section's own colour (hero, space band, visit) always wins. */
+:where(.pattern-section) {
+  color: var(--pattern-ink);
+}
+
+/* Content width: 1440px max, 48px gutters (20px on small screens) */
+.pattern-wrap {
+  width: 100%;
+  max-width: var(--pattern-wrap-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--pattern-gutter);
+  padding-right: var(--pattern-gutter);
+  box-sizing: border-box;
+}
+
+/* Small uppercase mono label (eyebrows, "This week", "What's on"…) */
+.pattern-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The italic serif word inside a heading ("New cuts *for* curious listeners") */
+.pattern-accent-word {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Display headings */
+.pattern-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: inherit; /* Dawn colours h1-h6 with the scheme foreground; follow the section instead */
+}
+
+/* Square accent button */
+.pattern-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 5.2rem;
+  padding: 0 2.6rem;
+  border: 0;
+  background-color: var(--pattern-accent);
+  color: var(--pattern-on-accent);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
+}
+
+/* Accent button: hover/pressed uses the darker accent with its own text colour */
+.pattern-button:hover,
+.pattern-button:active {
+  background-color: var(--accent-hover);
+  color: var(--on-accent-hover);
+}
+
+/* Paper / ink / outline variants keep their own colours and just dim slightly */
+.pattern-button.pattern-button--paper:hover,
+.pattern-button.pattern-button--paper:active {
+  background-color: var(--pattern-paper);
+  color: var(--pattern-ink);
+  filter: brightness(0.94);
+}
+
+.pattern-button--paper {
+  background-color: var(--pattern-paper);
+  color: var(--pattern-ink);
+}
+
+/* Quiet text link (cart Remove / Add a note / View cart, empty-state and 404 secondary links):
+   body text in ink, underline on hover, accent ring on keyboard focus */
+.pattern-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pattern-ink);
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pattern-ink) 35%, transparent);
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+  transition: text-decoration-color 0.12s ease;
+}
+
+.pattern-text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.pattern-text-link:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.2rem;
+  box-shadow: none;
+}
+
+/* Small mono tag (snippets/pattern-tag.liquid): condition / format on product cards and the
+   product page price row. One outlined style for every tag (New, Used, format, Sold out). */
+.pattern-tag {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.6rem;
+  border: 0.1rem solid var(--pattern-ink);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--pattern-ink);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Availability chip on the price row of cards, the product page and cart lines (Pre-order, from
+   snippets/pattern-availability.liquid): the same outlined tag in the accent-text colour, no
+   fill. A long label wraps inside the tag instead of overflowing. On the dark section
+   backgrounds (where .pattern-tag turns paper) it uses the light accent made for the dark stripe. */
+.pattern-tag.pattern-tag--accent {
+  max-width: 100%;
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  white-space: normal;
+}
+
+:is(.pattern-fc--dark, .pattern-new-in--dark, .pattern-feature--bg-dark) .pattern-tag.pattern-tag--accent {
+  border-color: var(--accent-on-dark);
+  color: var(--accent-on-dark);
+}
+
+/* Genre / origin pills (snippets/pattern-product-info.liquid 'pills'): product page and the
+   featured record card. Parents and sub-genres look the same; origin is dashed. */
+.pattern-product-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-product-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.6rem;
+  padding: 0 1.6rem;
+  border: 0.1rem solid var(--pattern-clay);
+  border-radius: 99rem;
+  background-color: var(--pattern-clay);
+  color: var(--pattern-ink);
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Sub-genres (.pattern-product-pill--child) look exactly like parents here; they just follow their
+   parent in the list. The collection filter pills keep their own parent/child styling. */
+
+.pattern-product-pill--origin {
+  background-color: transparent;
+  border-color: var(--pattern-ink);
+  border-style: dashed;
+}
+
+.pattern-product-pill:hover {
+  background-color: var(--pattern-ink);
+  border-color: var(--pattern-ink);
+  color: var(--pattern-paper);
+}
+
+/* Pull quote (shop comments): italic accent serif with a 3px accent bar */
+.pattern-pull-quote {
+  margin: 0;
+  padding-left: 1.6rem;
+  border-left: 0.3rem solid var(--accent);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  color: inherit;
+  overflow-wrap: break-word;
+}
+
+/* Text link with an arrow; underline on hover */
+.pattern-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.4rem;
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pattern-link:hover,
+.pattern-link--underline {
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+/* Sections with an "Anchor ID" setting: land below the sticky header (offset set by the hero's
+   script), with 16px to spare */
+[data-pattern-anchor] {
+  scroll-margin-top: var(--pattern-anchor-offset, 1.6rem);
+}
+
+.pattern-arrow {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.pattern-button .pattern-arrow {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* Striped placeholder when an image setting is empty */
+.pattern-placeholder {
+  background: repeating-linear-gradient(135deg, var(--pattern-stripe) 0 12px, var(--pattern-clay) 12px 24px);
+}
+
+/* Dark diagonal stripe texture, shared by dark areas (space band placeholder, hero text panel,
+   visit footer). Colours and stripe width are tokens in snippets/pattern-tokens.liquid. Sets
+   background-image only, so the element's own background colour stays as the fallback. */
+.pattern-stripe-dark {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--pattern-stripe-dark-a) 0 var(--pattern-stripe-dark-width),
+    var(--pattern-stripe-dark-b) var(--pattern-stripe-dark-width) calc(var(--pattern-stripe-dark-width) * 2)
+  );
+}
+
+/* Light (clay) version of the same texture, from the placeholder stripe colours */
+.pattern-stripe-clay {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--pattern-stripe) 0 var(--pattern-stripe-dark-width),
+    var(--pattern-clay) var(--pattern-stripe-dark-width) calc(var(--pattern-stripe-dark-width) * 2)
+  );
+}
+
+/* Dawn hides every empty div (base.css div:empty); a placeholder panel is empty on purpose */
+.pattern-placeholder:empty,
+.pattern-stripe-dark:empty {
+  display: block;
+}
+
+/* Visible keyboard focus everywhere in Pattern sections */
+.pattern-section a:focus-visible,
+.pattern-section button:focus-visible,
+.pattern-section input:focus-visible,
+.pattern-section select:focus-visible,
+.pattern-section summary:focus-visible {
+  outline: 0.2rem solid currentColor;
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pattern-button {
+    transition: none;
+  }
+}
+
+/* Current page in Dawn's pagination: burnt orange text, and its underline (drawn in currentColor)
+   follows. --accent-text passes 4.5:1 on paper. */
+.pagination__item.pagination__item--current {
+  color: var(--accent-text);
+  opacity: 1; /* Dawn dims it with .light, which would drop below 4.5:1 */
+}

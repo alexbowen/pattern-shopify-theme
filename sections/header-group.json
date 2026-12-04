@@ -11,6 +11,27 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "pattern_announcement": {
+      "type": "pattern-announcement",
+      "disabled": true,
+      "settings": {
+        "text": "Flat-rate shipping in Portugal & Spain · Ships across the EU & UK · Collect in store",
+        "link": ""
+      }
+    },
+    "pattern_header": {
+      "type": "pattern-header",
+      "settings": {
+        "header_style": "dark",
+        "stripe_texture": false,
+        "logo": "shopify://shop_images/pattern-records-black.png",
+        "wordmark": "pattern",
+        "wordmark_accent": "records",
+        "menu": "main-menu",
+        "search_label": "Search",
+        "cart_label": "Cart"
+      }
+    },
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
@@ -25,6 +46,7 @@
       "block_order": [
         "announcement-bar-0"
       ],
+      "disabled": true,
       "settings": {
         "auto_rotate": false,
         "change_slides_speed": 5,
@@ -37,6 +59,7 @@
     },
     "header": {
       "type": "header",
+      "disabled": true,
       "settings": {
         "logo_position": "middle-left",
         "mobile_logo_position": "center",
@@ -56,6 +79,8 @@
     }
   },
   "order": [
+    "pattern_announcement",
+    "pattern_header",
     "announcement-bar",
     "header"
   ]

@@ -38,8 +38,51 @@
 
 <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
   {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- liquid
+      assign genre_param = 'filter.p.m.custom.pattern_genre'
+      # Discovery filters live in the pill bar: genre pills, and the origin line under them.
+      assign origin_param = 'filter.p.m.custom.origin'
+      # The old taxonomy genre filter duplicates the pills; keep it out of the utility row.
+      assign legacy_genre_param = 'filter.v.t.shopify.music-genre'
+      assign genre_pills = false
+      assign genre_param_excluded = ''
+      if section.settings.enable_filtering and section.settings.show_genre_pills
+        assign genre_pills_filter = collection.filters | where: 'param_name', genre_param | first
+        if genre_pills_filter
+          assign genre_pills = true
+          assign genre_param_excluded = genre_param
+        endif
+      endif
+
+      # With the pill bar, sorting moves into it (snippets/pattern-sort.liquid): desktop control next
+      # to the record count, mobile copy next to the Filter button. The Dawn sort UI is switched off
+      # so sort_by is only submitted once.
+      assign sort_in_bar = false
+      if genre_pills and section.settings.enable_sorting
+        assign sort_in_bar = true
+      endif
+      assign facets_sorting = section.settings.enable_sorting
+      if sort_in_bar
+        assign facets_sorting = false
+      endif
+
+      # Horizontal layout with genre pills: Pattern filter bar (chip row + mobile sheet, sort and
+      # record count at the right end). Other layouts keep Dawn's filters, with sort in the pill bar.
+      assign filter_bar = false
+      assign pills_show_sort = sort_in_bar
+      if sort_in_bar and section.settings.filter_type == 'horizontal'
+        assign filter_bar = true
+        assign pills_show_sort = false
+      endif
+      # Params the utility row and sheet skip (,a,b, list), and the discovery params a sheet
+      # "Clear" keeps.
+      assign utility_excludes = ',' | append: genre_param | append: ',' | append: legacy_genre_param | append: ',' | append: origin_param | append: ','
+      assign discovery_params = ',' | append: genre_param | append: ',' | append: origin_param | append: ','
+      # Active chips skip genres: the pills already show them as active.
+      assign chip_excludes = ',' | append: genre_param | append: ',' | append: legacy_genre_param | append: ','
+    -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
-    {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+    {%- if facets_sorting and section.settings.filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
         <form class="facets-vertical-form" id="FacetSortForm">
           <div class="facet-filters sorting caption">
@@ -97,6 +140,40 @@
       </facet-filters-form>
     {%- endif -%}
 
+    {%- if genre_pills -%}
+      {%- comment -%}
+        Header style "Dark stripe": the collection title, record count, genre and origin pills sit
+        in a dark striped band (the banner section above is hidden by pattern-collection.css).
+        "Paper": the banner shows the title as before and the pills keep their paper styles.
+      {%- endcomment -%}
+      {%- liquid
+        assign header_style = section.settings.header_style | default: 'dark'
+        assign header_description = ''
+        if header_style == 'dark'
+          assign header_description = collection.description
+        endif
+        # Same heading as the banner: /collections/all uses Theme settings > Pattern design >
+        # All products heading
+        assign header_title = collection.title
+        if collection.handle == 'all'
+          assign header_title = settings.all_products_heading | default: collection.title
+        endif
+      -%}
+      {% render 'genre-pills',
+        results: collection,
+        param_name: genre_param,
+        origin_param: origin_param,
+        show_sort: pills_show_sort,
+        header_style: header_style,
+        title: header_title,
+        description: header_description,
+        header_image: section.settings.header_image,
+        header_overlay: section.settings.header_overlay
+      %}
+    {%- endif -%}
+    {%- comment -%} After the filter UI's own stylesheet so the Pattern overrides win {%- endcomment -%}
+    {{ 'pattern-collection.css' | asset_url | stylesheet_tag }}
+
     <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
       {{ 'component-facets.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
@@ -110,12 +187,30 @@
           {% render 'facets',
             results: collection,
             enable_filtering: section.settings.enable_filtering,
-            enable_sorting: section.settings.enable_sorting,
+            enable_sorting: facets_sorting,
             filter_type: section.settings.filter_type,
-            paginate: paginate
+            paginate: paginate,
+            exclude_param: genre_param_excluded,
+            sort_in_bar: sort_in_bar,
+            filter_bar: filter_bar,
+            utility_excludes: utility_excludes,
+            discovery_params: discovery_params,
+            chip_excludes: chip_excludes
           %}
         </aside>
       {%- endif -%}
+      {%- comment -%}
+        Shop shelves: the Browse tabs lead the filter row (snippets/pattern-filter-bar.liquid). The
+        collection note goes here when Theme settings > Shop shelves > Collection note position is
+        Top (otherwise after the pagination, below).
+      {%- endcomment -%}
+      {%- liquid
+        assign shelf_note_container = ''
+        if section.settings.filter_type != 'vertical'
+          assign shelf_note_container = 'page-width'
+        endif
+      -%}
+      {% render 'pattern-shelf-switcher', current: collection, position: 'top', container_class: shelf_note_container %}
 
       <div
         class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -127,15 +222,27 @@
         {%- if collection.products.size == 0 -%}
           <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient"></div>
-            <div class="title-wrapper center">
-              <h2 class="title title--primary">
-                {{ 'sections.collection_template.empty' | t -}}
-                <br>
-                {{
-                  'sections.collection_template.use_fewer_filters_html'
-                  | t: link: collection.url, class: 'underlined-link link'
-                }}
-              </h2>
+            {%- liquid
+              assign empty_sort = collection.sort_by | default: collection.default_sort_by
+              assign empty_clear_url = collection.url | append: '?sort_by=' | append: empty_sort
+              # With no results Shopify reports no active filter values, so tell "filtered to nothing"
+              # from "empty collection" by the collection's unfiltered product count.
+              assign empty_filtered = false
+              if collection.all_products_count > 0
+                assign empty_filtered = true
+              endif
+            -%}
+            <div class="pattern-collection-empty">
+              {%- if empty_filtered -%}
+                <h2 class="pattern-collection-empty__title">No records match these filters</h2>
+                <p class="pattern-collection-empty__text">Try removing a filter or two.</p>
+                <facet-remove>
+                  <a href="{{ empty_clear_url }}" class="pattern-button pattern-collection-empty__button">Clear filters</a>
+                </facet-remove>
+              {%- else -%}
+                <h2 class="pattern-collection-empty__title">No records here yet</h2>
+                <a href="{{ routes.all_products_collection_url }}" class="pattern-button pattern-collection-empty__button">All records</a>
+              {%- endif -%}
             </div>
           </div>
         {%- else -%}
@@ -143,6 +250,7 @@
             class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
           >
             <div class="loading-overlay gradient"></div>
+            {% render 'pattern-results-count', paginate: paginate, page_size: collection.products.size %}
             <ul
               id="product-grid"
               data-id="{{ section.id }}"
@@ -187,6 +295,12 @@
             {%- endif -%}
           </div>
         {%- endif -%}
+        {%- comment -%}
+          Shop shelves note when Theme settings > Shop shelves > Collection note position is Bottom:
+          a closing line after the grid and pagination. Inside #ProductGridContainer, so facets.js
+          re-renders it with the grid on every filter / sort / page change.
+        {%- endcomment -%}
+        {% render 'pattern-shelf-switcher', current: collection, position: 'bottom', container_class: shelf_note_container %}
       </div>
     </div>
   {%- endpaginate -%}
@@ -380,6 +494,41 @@
       "id": "enable_sorting",
       "default": true,
       "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_genre_pills",
+      "default": true,
+      "label": "Show genre pills",
+      "info": "Shows the Pattern genre filter as pills above the grid instead of in the filter menu. Needs filtering enabled."
+    },
+    {
+      "type": "select",
+      "id": "header_style",
+      "label": "Header style",
+      "info": "Dark stripe puts the title, record count and pills in a dark striped band (needs genre pills). Paper is the plain header.",
+      "options": [
+        { "value": "dark", "label": "Dark stripe" },
+        { "value": "paper", "label": "Paper" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "image_picker",
+      "id": "header_image",
+      "label": "Background image",
+      "info": "Dark stripe header only. Covers the band behind the title and pills, replacing the stripe. Set a focal point on the image to control the crop."
+    },
+    {
+      "type": "range",
+      "id": "header_overlay",
+      "min": 50,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay strength",
+      "info": "Dark overlay on the background image. Pills get their own dark fill over an image, so 60–70% suits most photos.",
+      "default": 65
     },
     {
       "type": "header",

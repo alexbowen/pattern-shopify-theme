@@ -7,6 +7,10 @@
   - enable_sorting: {Boolean} Show sorting when true
   - filter_type: {String} Type of filter
   - paginate: {Object}
+  - exclude_param: {String} Optional. Param name of a filter rendered elsewhere (e.g. genre pills); left out of the filter dropdowns and drawer
+  - filter_bar: {Boolean} Optional. Render snippets/pattern-filter-bar.liquid (chip row + mobile sheet) instead of the Dawn markup below
+  - utility_excludes / discovery_params / chip_excludes: {String} Optional, ,a,b, lists passed to pattern-filter-bar.liquid
+  - sort_in_bar: {Boolean} Optional. Sorting lives in the genre pill bar: renders its mobile copy next to the Filter button (pass enable_sorting: false so the Dawn sort UI is off)
 
   Usage:
   {% render 'facets', results: collection, enable_filtering: true, enable_sorting: true, filter_type: 'vertical', paginate: paginate %}
@@ -28,7 +32,16 @@
   endif
 -%}
 
-<div class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+{%- if filter_bar -%}
+  {% render 'pattern-filter-bar',
+    results: results,
+    utility_excludes: utility_excludes,
+    discovery_params: discovery_params,
+    chip_excludes: chip_excludes,
+    paginate: paginate
+  %}
+{%- else -%}
+<div class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if sort_in_bar %} facets-container--bar-sort{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
   {%- if filter_type == 'vertical' or filter_type == 'horizontal' -%}
     <facet-filters-form class="facets small-hide">
       <form
@@ -110,6 +123,7 @@
             <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
             {%- for filter in results.filters -%}
+              {%- if exclude_param != blank and filter.param_name == exclude_param -%}{%- continue -%}{%- endif -%}
               {% liquid
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
@@ -509,6 +523,7 @@
             >
               {%- if enable_filtering -%}
                 {%- for filter in results.filters -%}
+                  {%- if exclude_param != blank and filter.param_name == exclude_param -%}{%- continue -%}{%- endif -%}
                   {% liquid
                     assign presentation = filter.presentation | default: default_presentation
                     if presentation == 'image'
@@ -782,6 +797,13 @@
     </details>
   </menu-drawer>
 
+  {%- if sort_in_bar -%}
+    {%- comment -%} Mobile: sort on the Filter button row. No name; facets.js copies it into #PatternSort. {%- endcomment -%}
+    <div class="facets-mobile-sort{% if filter_type == 'horizontal' or filter_type == 'vertical' %} medium-hide large-up-hide{% endif %}">
+      {% render 'pattern-sort', results: results, id: 'PatternSortMobile', proxy: true %}
+    </div>
+  {%- endif -%}
+
   <div class="active-facets active-facets-mobile medium-hide large-up-hide">
     {%- for filter in results.filters -%}
       {%- for value in filter.active_values -%}
@@ -935,3 +957,4 @@
     </facet-filters-form>
   {%- endif -%}
 </div>
+{%- endif -%}

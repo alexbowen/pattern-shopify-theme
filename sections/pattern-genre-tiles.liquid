@@ -1,0 +1,571 @@
+{%- comment -%}
+  Pattern "Browse by genre": heading (with italic accent word), intro, link to all records, genre
+  tiles (one block each) and an origin line.
+
+  Tiles sit in rows set by block position (hardcoded; there's no tiles-per-row setting): blocks
+  1-5 row 1, 6-11 row 2, 12-17 row 3, 18 onwards row 4 (six across, wrapping). Every tile is the
+  same size; tone by row: row 1 soft charcoal (the dark stripe base), row 2 clay darkened with 8%
+  ink, rows 3-4 sand.
+  Reordering blocks in the editor moves tiles between rows. Tablet: three across; phone: two.
+
+  Each tile links to the collection with the custom.pattern_genre filter pre-selected: the genre
+  handle (the block's handle setting, or its label handleized) is looked up in the pattern_genre metaobjects and its ID becomes the filter value.
+  A block link setting overrides that. Counts are a plain text setting (Liquid can't count
+  products by metafield), hidden when empty.
+
+  The origin line links to the collection with custom.origin pre-selected for each listed origin.
+
+  Background: the same setting and classes as the Pattern column block (paper, clay, clay stripes,
+  dark stripes). Text, links and origin chips take --genres-fg / --genres-muted, which flip to paper
+  tints on the dark background. A tile never shares the section's tone: on the dark background the
+  charcoal tiles (row 1) turn paper; on clay backgrounds the clay tiles (row 2) turn paper. Every
+  tile also has a hairline edge, so light tiles stay distinct on paper and clay.
+{%- endcomment -%}
+{%- liquid
+  assign bg = section.settings.background | default: 'paper'
+  assign texture_class = ''
+  if bg == 'stripes-dark'
+    assign texture_class = ' pattern-stripe-dark'
+  elsif bg == 'stripes-clay'
+    assign texture_class = ' pattern-stripe-clay'
+  endif
+  assign base_collection = section.settings.collection
+  assign base_url = base_collection.url | default: routes.all_products_collection_url
+  assign all_url = section.settings.link | default: base_url
+-%}
+
+{%- assign anchor_id = section.settings.anchor_id | strip | handleize -%}
+<section class="pattern-section pattern-genres pattern-genres--bg-{{ bg }}{{ texture_class }}"{% if anchor_id != blank %} id="{{ anchor_id }}" data-pattern-anchor{% endif %} aria-labelledby="PatternGenresHeading-{{ section.id }}">
+  <div class="pattern-wrap pattern-genres__inner">
+    <div class="pattern-genres__head">
+      <div class="pattern-genres__intro">
+        <h2 class="pattern-display pattern-genres__heading" id="PatternGenresHeading-{{ section.id }}">
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_accent != blank %}
+            <span class="pattern-accent-word">{{ section.settings.heading_accent | escape }}</span>
+          {%- endif -%}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <p class="pattern-genres__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ all_url }}" class="pattern-link">
+          {{- section.settings.link_label | escape -}}
+          {% render 'pattern-arrow' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="pattern-genres__grid">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            # Row from position: 1-5, 6-11, 12-17, then 18+ (row 4 wraps six across).
+            # A new <ul> opens at each row's first block.
+            assign i = forloop.index
+            if i <= 5
+              assign row = 1
+              assign row_start = 1
+            elsif i <= 11
+              assign row = 2
+              assign row_start = 6
+            elsif i <= 17
+              assign row = 3
+              assign row_start = 12
+            else
+              assign row = 4
+              assign row_start = 18
+            endif
+
+            assign genre_handle = block.settings.genre_handle | default: block.settings.label | handleize
+            assign tile_url = block.settings.link
+            if tile_url == blank and genre_handle != blank
+              assign genre = metaobjects.pattern_genre[genre_handle]
+              if genre != blank
+                assign genre_gid = 'gid://shopify/Metaobject/' | append: genre.system.id
+                assign tile_url = base_url | append: '?filter.p.m.custom.pattern_genre=' | append: genre_gid
+              endif
+            endif
+            if tile_url == blank
+              assign tile_url = base_url
+            endif
+          -%}
+          {%- if i == row_start -%}
+            {%- unless forloop.first -%}</ul>{%- endunless -%}
+            <ul class="pattern-genres__row pattern-genres__row--{{ row }}" role="list">
+          {%- endif -%}
+          <li class="pattern-genres__cell" {{ block.shopify_attributes }}>
+            <a href="{{ tile_url }}" class="pattern-genre-tile pattern-genre-tile--row-{{ row }}">
+              {%- comment -%} Name first in the DOM so the link reads "House, 614 records"; CSS puts the count on top. {%- endcomment -%}
+              <span class="pattern-genre-tile__name">{{ block.settings.label | escape }}</span>
+              <span class="pattern-genre-tile__top">
+                {%- if block.settings.count != blank -%}
+                  <span class="pattern-genre-tile__count"><span class="visually-hidden">, </span>{{ block.settings.count | escape }}</span>
+                {%- endif -%}
+                <svg class="pattern-genre-tile__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7"/></svg>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- assign origins = section.settings.origins | newline_to_br | split: '<br />' -%}
+    {%- if section.settings.origins != blank or section.settings.origins_all_label != blank -%}
+      <div class="pattern-genres__origins">
+        {%- if section.settings.origins_label != blank -%}
+          <span class="pattern-label pattern-genres__origins-label" id="PatternOriginsLabel-{{ section.id }}">{{ section.settings.origins_label | escape }}</span>
+        {%- endif -%}
+        <ul class="pattern-genres__origin-list" role="list" aria-labelledby="PatternOriginsLabel-{{ section.id }}">
+          {%- for origin in origins -%}
+            {%- assign origin_name = origin | strip -%}
+            {%- if origin_name == blank -%}{%- continue -%}{%- endif -%}
+            <li>
+              <a
+                href="{{ base_url }}?filter.p.m.custom.origin={{ origin_name | url_encode }}"
+                class="pattern-origin-chip"
+              >
+                {{- origin_name | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+          {%- if section.settings.origins_all_label != blank -%}
+            <li>
+              <a href="{{ section.settings.origins_all_link | default: base_url }}" class="pattern-origin-chip pattern-origin-chip--all">
+                {{- section.settings.origins_all_label | escape -}}
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Backgrounds (as blocks/pattern-column.liquid) */
+  .pattern-genres {
+    --genres-fg: var(--pattern-ink);
+    --genres-muted: var(--pattern-muted);
+    color: var(--genres-fg);
+  }
+
+  .pattern-genres--bg-paper {
+    --pattern-surface: var(--pattern-paper);
+    background-color: var(--pattern-paper);
+  }
+
+  .pattern-genres--bg-clay,
+  .pattern-genres--bg-stripes-clay {
+    --pattern-surface: var(--pattern-clay);
+    background-color: var(--pattern-clay);
+  }
+
+  .pattern-genres--bg-stripes-dark {
+    --pattern-surface: var(--pattern-ink);
+    --genres-fg: var(--pattern-paper);
+    --genres-muted: var(--pattern-paper-dim);
+    background-color: var(--pattern-ink);
+  }
+
+  .pattern-genres__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding-top: 2.4rem;
+    padding-bottom: var(--pattern-section-space);
+  }
+
+  /* On paper the section runs on from the one above; on a coloured band it needs full top space */
+  .pattern-genres:not(.pattern-genres--bg-paper) .pattern-genres__inner {
+    padding-top: var(--pattern-section-space);
+  }
+
+  .pattern-genres__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+
+  .pattern-genres__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .pattern-genres__heading {
+    font-size: clamp(4rem, 5vw, 7.2rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .pattern-genres__text {
+    margin: 0;
+    max-width: 52rem;
+    font-size: 1.7rem;
+    line-height: 1.5;
+    color: var(--genres-muted);
+  }
+
+  /* One grid per row: five across, then six and six (row 4, if any, six) */
+  .pattern-genres__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .pattern-genres__row {
+    display: grid;
+    grid-template-columns: repeat(var(--genre-cols), minmax(0, 1fr));
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pattern-genres__row--1 { --genre-cols: 5; }
+  .pattern-genres__row--2,
+  .pattern-genres__row--3,
+  .pattern-genres__row--4 { --genre-cols: 6; }
+
+  .pattern-genre-tile {
+    --tile-edge: var(--pattern-hairline);
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    gap: 1.2rem;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: clamp(14rem, 10.5vw, 16rem);
+    padding: 1.6rem 1.8rem;
+    box-shadow: inset 0 0 0 0.1rem var(--tile-edge);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+
+  /* Sand tiles (rows 3-4) are the closest to paper: a slightly stronger hairline keeps their edges */
+  .pattern-genre-tile--row-3,
+  .pattern-genre-tile--row-4 {
+    --tile-edge: color-mix(in srgb, var(--pattern-ink) 20%, transparent);
+  }
+
+  /* Tile edges on the dark background: the paper hairline */
+  .pattern-genres--bg-stripes-dark .pattern-genre-tile {
+    --tile-edge: var(--pattern-hairline-on-dark);
+  }
+
+  .pattern-genre-tile:hover {
+    transform: translateY(-0.3rem);
+  }
+
+  .pattern-genre-tile:hover .pattern-genre-tile__name,
+  .pattern-genre-tile:focus-visible .pattern-genre-tile__name {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.2rem;
+    text-underline-offset: 0.4rem;
+  }
+
+  /* Tone by row: 1 soft charcoal (paper text), 2 clay, 3-4 sand (ink text) */
+  .pattern-genre-tile--row-1 {
+    background-color: var(--pattern-stripe-dark-a);
+    color: var(--pattern-paper);
+  }
+
+  /* Clay and sand are only 1.15:1 apart, so row 2 is clay with 8% ink (about #CCC3B1, 1.34:1
+     against sand; ink text 10.5:1) to step clearly between the charcoal and sand rows */
+  .pattern-genre-tile--row-2 {
+    background-color: color-mix(in srgb, var(--pattern-clay) 92%, var(--pattern-ink));
+    color: var(--pattern-ink);
+  }
+
+  .pattern-genre-tile--row-3,
+  .pattern-genre-tile--row-4 {
+    background-color: var(--pattern-sand);
+    color: var(--pattern-ink);
+  }
+
+  /* A tile never shares the section's tone (before the hover rule, so the Opal hover still wins) */
+  .pattern-genres--bg-stripes-dark .pattern-genre-tile--row-1 {
+    background-color: var(--pattern-paper);
+    color: var(--pattern-ink);
+  }
+
+  .pattern-genres--bg-clay .pattern-genre-tile--row-2,
+  .pattern-genres--bg-stripes-clay .pattern-genre-tile--row-2 {
+    background-color: var(--pattern-paper);
+  }
+
+  /* Hover and keyboard focus: Opal fill with its text colour; the focus ring stays too */
+  .pattern-genres .pattern-genre-tile:hover,
+  .pattern-genres .pattern-genre-tile:focus-visible {
+    --tile-edge: transparent;
+    background-color: var(--pattern-accent);
+    color: var(--pattern-on-accent);
+  }
+
+  .pattern-genre-tile__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .pattern-genre-tile__icon {
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  /* Name: about 60% of the old middle-row size */
+  .pattern-genre-tile__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 2vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+  }
+
+  /* Origin line */
+  .pattern-genres__origins {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .pattern-genres__origins-label {
+    margin-right: 0.8rem;
+    color: var(--genres-muted);
+  }
+
+  .pattern-genres__origin-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pattern-origin-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 4.4rem;
+    padding: 0 2rem;
+    border: 0.1rem solid var(--genres-fg);
+    color: var(--genres-fg);
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    text-decoration: none;
+  }
+
+  .pattern-origin-chip:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+  }
+
+  .pattern-origin-chip--all {
+    border-style: dashed;
+  }
+
+  /* Tablet: three across on every row */
+  @media screen and (max-width: 989px) {
+    .pattern-genres__row--1,
+    .pattern-genres__row--2,
+    .pattern-genres__row--3,
+    .pattern-genres__row--4 { --genre-cols: 3; }
+
+    .pattern-genre-tile { min-height: 12.8rem; }
+  }
+
+  /* Phone: two across, shorter tiles */
+  @media screen and (max-width: 749px) {
+    .pattern-genres__grid,
+    .pattern-genres__row { gap: 0.8rem; }
+
+    .pattern-genres__row--1,
+    .pattern-genres__row--2,
+    .pattern-genres__row--3,
+    .pattern-genres__row--4 { --genre-cols: 2; }
+
+    .pattern-genre-tile { min-height: 10.4rem; padding: 1.2rem 1.4rem; gap: 0.8rem; }
+    .pattern-genre-tile__name { font-size: 1.9rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pattern-genre-tile {
+      transition: none;
+    }
+
+    .pattern-genre-tile:hover {
+      transform: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pattern genre tiles",
+  "tag": "div",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Browse by genre"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent word (italic)",
+      "info": "Optional. Added after the heading."
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "default": "browse-by-genre",
+      "info": "Lets links jump to this section with \"#\" and the ID, e.g. #browse-by-genre (the hero's Browse by genre link). Lowercase letters, numbers and hyphens."
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "info": "Tiles that would match the background switch to paper.",
+      "options": [
+        { "value": "stripes-dark", "label": "Stripes, dark" },
+        { "value": "stripes-clay", "label": "Stripes, clay" },
+        { "value": "clay", "label": "Clay" },
+        { "value": "paper", "label": "Paper" }
+      ],
+      "default": "paper"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro",
+      "default": "Start with a genre. The sub-genres open up inside."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection the tiles filter",
+      "info": "Leave empty for all products."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "All records"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Leave empty to link to the collection."
+    },
+    {
+      "type": "header",
+      "content": "Origin line"
+    },
+    {
+      "type": "text",
+      "id": "origins_label",
+      "label": "Label",
+      "default": "Or browse by origin"
+    },
+    {
+      "type": "textarea",
+      "id": "origins",
+      "label": "Origins",
+      "info": "One per line, exactly as stored in the product's origin field. Each links to the collection filtered by that origin.",
+      "default": "Portugal\nBrazil\nJapan"
+    },
+    {
+      "type": "text",
+      "id": "origins_all_label",
+      "label": "\"All origins\" label",
+      "default": "All origins +"
+    },
+    {
+      "type": "url",
+      "id": "origins_all_link",
+      "label": "\"All origins\" link",
+      "info": "Leave empty to link to the collection, where the origin filter lists every origin."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "genre",
+      "name": "Genre tile",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Tiles are ranked by position: the first 3 blocks make row 1 (largest), the next 4 row 2, the next 5 row 3, the rest row 4. Drag blocks to re-rank."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Genre label",
+          "default": "House"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to link to the collection with this genre selected."
+        },
+        {
+          "type": "text",
+          "id": "count",
+          "label": "Count text",
+          "info": "Optional, e.g. \"614 records\". Not updated automatically; hidden when empty."
+        },
+        {
+          "type": "text",
+          "id": "genre_handle",
+          "label": "Genre handle",
+          "info": "Only needed if the label differs from the Pattern genre's name, e.g. world-music. Used for the default link."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pattern genre tiles",
+      "blocks": [
+        { "type": "genre", "settings": { "label": "House", "count": "614 records" } },
+        { "type": "genre", "settings": { "label": "Jazz", "count": "513 records" } },
+        { "type": "genre", "settings": { "label": "Techno", "count": "370 records" } },
+        { "type": "genre", "settings": { "label": "Disco", "count": "303 records" } },
+        { "type": "genre", "settings": { "label": "World Music", "count": "277 records" } },
+        { "type": "genre", "settings": { "label": "Rock", "count": "232 records" } },
+        { "type": "genre", "settings": { "label": "Funk", "count": "207 records" } },
+        { "type": "genre", "settings": { "label": "Soul", "count": "188 records" } },
+        { "type": "genre", "settings": { "label": "Electronica", "count": "139 records" } },
+        { "type": "genre", "settings": { "label": "Electro", "count": "102 records" } },
+        { "type": "genre", "settings": { "label": "Dub", "count": "102 records" } },
+        { "type": "genre", "settings": { "label": "Reggae", "count": "81 records" } },
+        { "type": "genre", "settings": { "label": "Hip Hop", "count": "80 records" } },
+        { "type": "genre", "settings": { "label": "Folk", "count": "55 records" } },
+        { "type": "genre", "settings": { "label": "Blues", "count": "24 records" } },
+        { "type": "genre", "settings": { "label": "Soundtrack", "count": "9 records" } },
+        { "type": "genre", "settings": { "label": "Classical", "count": "5 records" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
