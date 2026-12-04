@@ -632,7 +632,19 @@
         "cart_line": "Available to order · Ships in {{ lead_time }}",
         "info_postage": "{{ regions }}, ships in {{ lead_time }}",
         "info_collect": "Collect in store, Alcântara, once it arrives",
-        "info_delivery": "Lisbon delivery once it arrives"
+        "info_delivery": "Lisbon delivery once it arrives",
+        "chip": "Available to order"
+      },
+      "in_stock": {
+        "marker": "In stock"
+      }
+    },
+    "shelves": {
+      "nav_label": "Browse the shop",
+      "order_in_lead": "Looking for something else?",
+      "order_in_link": {
+        "one": "{{ count }} title is available to order",
+        "other": "{{ count }} titles are available to order"
       }
     }
   }

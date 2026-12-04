@@ -19,7 +19,7 @@
         "headline_end": "curious listeners",
         "body": "Electronic and Organic sounds — new and used vinyl from our Alcântara store in Lisbon and online.",
         "link_1_label": "Shop all",
-        "link_1_link": "/collections/all?sort_by=created-descending",
+        "link_1_link": "/collections/in-the-shop?sort_by=created-descending",
         "link_1_style": "primary",
         "link_1_arrow": "right",
         "link_2_label": "New arrivals",
@@ -251,9 +251,9 @@
         "show_tab_counts": false,
         "show_count": true,
         "show_browse_note": true,
-        "browse_note_text": "Plus more titles available to order",
-        "browse_note_link": "/collections/all?sort_by=created-descending",
-        "browse_note_link_text": "Browse everything"
+        "browse_note_text": "",
+        "browse_note_link": "/collections/available-to-order?sort_by=created-descending",
+        "browse_note_link_text": "Plus more titles available to order"
       }
     },
     "apps_new_in_views_audioly": {
@@ -744,9 +744,9 @@
         "show_tab_counts": false,
         "show_count": false,
         "show_browse_note": false,
-        "browse_note_text": "Plus more titles available to order",
-        "browse_note_link": "/collections/all?sort_by=created-descending",
-        "browse_note_link_text": "Browse everything"
+        "browse_note_text": "",
+        "browse_note_link": "/collections/available-to-order?sort_by=created-descending",
+        "browse_note_link_text": "Plus more titles available to order"
       }
     },
     "179548282811c2c151": {

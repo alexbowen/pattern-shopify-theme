@@ -1,0 +1,62 @@
+{%- comment -%}
+  The one stock marker on a product card's price row (snippets/card-product.liquid). A card never
+  shows more than one. The state comes from snippets/pattern-availability.liquid; this snippet only
+  picks how to show it.
+  - arriving / preorder: the accent chip (Pre-order; Arriving only when that setting is on,
+    Theme settings > Availability)
+  - order_in: an outlined chip in muted ink, "Available to order" (locales:
+    pattern.availability.order_in.chip)
+  - in_stock: a small mono "In stock" label after a green status dot (--status-in-stock), when
+    Theme settings > Availability > "Show 'In stock' marker" is on, the current collection isn't
+    in "Hide it on these collection handles", and the section doesn't pass show_stock_marker: false
+  - sold out (can't be bought): nothing; the Sold out pill on the cover is the marker
+  Styles: assets/component-card-pattern.css (.card-pattern__stock, .pattern-tag--muted).
+
+  Accepts:
+  - product: {Object} product
+  - show_stock_marker: {Boolean} false hides the In stock marker (optional)
+
+  Usage:
+  {%- render 'pattern-card-marker', product: card_product, show_stock_marker: show_stock_marker -%}
+{%- endcomment -%}
+{%- if product.available -%}
+  {%- liquid
+    assign marker = ''
+    capture marker_chip
+      render 'pattern-availability', product: product, part: 'chip'
+    endcapture
+    capture marker_state
+      render 'pattern-availability', product: product, part: 'state'
+    endcapture
+    if marker_chip != blank
+      assign marker = 'chip'
+    elsif marker_state == 'order_in'
+      assign marker = 'order_in'
+    elsif marker_state == 'in_stock' and settings.show_in_stock_marker and show_stock_marker != false
+      assign marker = 'in_stock'
+      if collection.handle != blank
+        assign hide_handles = settings.in_stock_hide_handles | split: ','
+        for hide_handle in hide_handles
+          assign hide_handle = hide_handle | strip
+          if hide_handle == collection.handle
+            assign marker = ''
+            break
+          endif
+        endfor
+      endif
+    endif
+  -%}
+  {%- case marker -%}
+    {%- when 'chip' -%}
+      {%- render 'pattern-tag', text: marker_chip, class: 'pattern-tag--accent card-pattern__availability card-pattern__marker' -%}
+    {%- when 'order_in' -%}
+      {%- assign marker_label = 'pattern.availability.order_in.chip' | t -%}
+      {%- render 'pattern-tag', text: marker_label, class: 'pattern-tag--muted card-pattern__availability card-pattern__marker' -%}
+    {%- when 'in_stock' -%}
+      {%- assign marker_label = 'pattern.availability.in_stock.marker' | t -%}
+      <span class="card-pattern__stock card-pattern__marker" title="{{ marker_label | escape }}">
+        <span class="card-pattern__stock-dot" aria-hidden="true"></span>
+        <span class="card-pattern__stock-text">{{ marker_label | escape }}</span>
+      </span>
+  {%- endcase -%}
+{%- endif -%}

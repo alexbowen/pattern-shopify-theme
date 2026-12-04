@@ -16,6 +16,7 @@
   - horizontal_class: {Boolean} Add a card--horizontal class if set to true. Default: false (optional)
   - horizontal_quick_add: {Boolean} Changes the quick add button styles when set to true. Default: false (optional)
   - placeholder_image: {String} The placeholder image to use when no product exists. Default: 'product-apparel-2' (optional)
+  - show_stock_marker: {Boolean} Pass false to hide the "In stock" marker on this card (the theme setting still applies when it's left out) (optional)
 
   Usage:
   {% render 'card-product', show_vendor: section.settings.show_vendor %}
@@ -310,15 +311,13 @@
 
             {%- comment -%}
               Catalogue-label price row: amount without the currency code (cards only), then the
-              condition as a small outlined tag (New and Used look the same) when known, then the
-              accent availability chip (Pre-order; Arriving only when that setting is on, from
-              snippets/pattern-availability.liquid, Theme settings > Availability).
+              condition as a small outlined tag (New and Used look the same) when known, then at
+              most one stock marker (snippets/pattern-card-marker.liquid).
             {%- endcomment -%}
-            {%- capture card_availability_chip -%}{%- render 'pattern-availability', product: card_product, part: 'chip' -%}{%- endcapture -%}
             <div class="card-pattern__price-row">
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true, hide_currency_code: true %}
               {%- render 'pattern-tag', text: card_condition, class: 'card-pattern__condition' -%}
-              {%- render 'pattern-tag', text: card_availability_chip, class: 'pattern-tag--accent card-pattern__availability' -%}
+              {%- render 'pattern-card-marker', product: card_product, show_stock_marker: show_stock_marker -%}
             </div>
             {%- if card_product.quantity_price_breaks_configured? -%}
               {% if card_product.variants_count == 1 and quick_add == 'bulk' %}

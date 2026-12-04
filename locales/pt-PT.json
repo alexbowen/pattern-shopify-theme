@@ -553,7 +553,19 @@
         "cart_line": "Disponível para encomenda · Envio em {{ lead_time }}",
         "info_postage": "{{ regions }}, envio em {{ lead_time }}",
         "info_collect": "Levantamento na loja, em Alcântara, assim que chegar",
-        "info_delivery": "Entrega em Lisboa assim que chegar"
+        "info_delivery": "Entrega em Lisboa assim que chegar",
+        "chip": "Disponível para encomenda"
+      },
+      "in_stock": {
+        "marker": "Em stock"
+      }
+    },
+    "shelves": {
+      "nav_label": "Explorar a loja",
+      "order_in_lead": "Procura outra coisa?",
+      "order_in_link": {
+        "one": "{{ count }} título está disponível para encomenda",
+        "other": "{{ count }} títulos estão disponíveis para encomenda"
       }
     }
   }
