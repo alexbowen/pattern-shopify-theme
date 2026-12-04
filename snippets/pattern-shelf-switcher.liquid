@@ -32,9 +32,9 @@
 -%}
 {%- if on_shelf -%}
   {%- liquid
-    assign label_shop = settings.shelf_shop_label | strip | default: 'In the shop'
+    assign label_shop = settings.shelf_shop_label | strip | default: 'Available in store'
     assign label_order = settings.shelf_order_label | strip | default: 'Available to order'
-    assign label_all = settings.shelf_all_label | strip | default: 'Everything'
+    assign label_all = settings.shelf_all_label | strip | default: 'All'
     assign row_label = settings.shelves_label | strip
   -%}
   <div class="pattern-shelves page-width">

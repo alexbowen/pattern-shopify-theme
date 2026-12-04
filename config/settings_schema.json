@@ -1683,7 +1683,7 @@
         "type": "text",
         "id": "shelf_shop_label",
         "label": "Label",
-        "default": "In the shop"
+        "default": "Available in store"
       },
       {
         "type": "text",
@@ -1715,7 +1715,7 @@
         "type": "text",
         "id": "shelf_all_label",
         "label": "Label",
-        "default": "Everything"
+        "default": "All"
       },
       {
         "type": "text",
