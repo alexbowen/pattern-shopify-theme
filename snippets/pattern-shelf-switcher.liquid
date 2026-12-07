@@ -6,7 +6,9 @@
   to the address built by snippets/pattern-shelf-url.liquid (handle + the shelf's Sort setting).
   The current tab is found by collection handle, not by URL, so it stays marked whatever sort is
   picked; it gets aria-current="page".
-  Styles: .pattern-shelves in assets/pattern-collection.css (text tabs as in the new-in controls).
+  Styles: the shared tab classes (.pattern-tab-label, .pattern-tabs, .pattern-tab in
+  assets/pattern-base.css, the same as the homepage new-in tabs); the row layout is .pattern-shelves
+  in assets/pattern-collection.css.
 
   Collection note (one quiet line; the "all" collection has none):
   - available-to-order shelf: the order-in line (locales pattern.availability.order_in.line, with
@@ -83,9 +85,9 @@
   -%}
   <nav class="pattern-shelves pattern-shelves--{{ variant | default: 'desktop' }}" aria-label="{{ 'pattern.shelves.nav_label' | t | escape }}">
     {%- if row_label != blank -%}
-      <span class="pattern-label pattern-shelves__label" aria-hidden="true">{{ row_label | escape }}</span>
+      <span class="pattern-tab-label pattern-shelves__label" aria-hidden="true">{{ row_label | escape }}</span>
     {%- endif -%}
-    <ul class="pattern-shelves__tabs list-unstyled" role="list">
+    <ul class="pattern-tabs pattern-shelves__tabs list-unstyled" role="list">
       {%- for shelf_handle in shelf_handles -%}
         {%- liquid
           case forloop.index
@@ -112,14 +114,14 @@
         <li class="pattern-shelves__item">
           <a
             href="{{ shelf_url }}"
-            class="pattern-label pattern-shelves__tab{% if is_current %} pattern-shelves__tab--current{% endif %}"
+            class="pattern-tab pattern-shelves__tab{% if is_current %} pattern-shelves__tab--current{% endif %}"
             {% if is_current %}
               aria-current="page"
             {% endif %}
           >
             {{- shelf_label | escape -}}
             {%- if settings.shelves_show_counts and shelf_collection.products_count != blank -%}
-              <span class="pattern-shelves__count">{{ shelf_collection.products_count }}</span>
+              <span class="pattern-tab__count pattern-shelves__count">{{ shelf_collection.products_count }}</span>
             {%- endif -%}
           </a>
         </li>

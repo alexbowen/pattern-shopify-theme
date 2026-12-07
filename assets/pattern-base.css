@@ -29,6 +29,140 @@
   text-transform: uppercase;
 }
 
+/* ===== Tab controls =====
+   One look for every tab row: the collection page's Browse shelf tabs
+   (snippets/pattern-shelf-switcher.liquid) and the homepage new-in tabs and See all buttons
+   (sections/pattern-new-in-views.liquid). Values: the --tab-* tokens in
+   snippets/pattern-tokens.liquid. Each row only sets its own layout (row height, padding, rules).
+   - .pattern-tab-label: the muted word before the tabs ("Show", "Browse")
+   - .pattern-tabs: the tab list; .pattern-tab: one tab (a link or a role="tab" button)
+     Ink text; hover underlines in the text colour; current (aria-current="page" or
+     aria-selected="true") is orange with a 2px orange underline. The tab's -1px bottom margin
+     puts that underline on the row's bottom hairline when the tab runs the row's full height.
+   - .pattern-tab__count: an optional count inside a tab
+   - .pattern-tab-button: the outlined See all button (1px ink border, arrow); its words go in
+     .pattern-tab-button__text, which underlines on hover / focus */
+.pattern-tab-label,
+.pattern-tab,
+.pattern-tab-button {
+  font-family: var(--tab-font);
+  font-size: var(--tab-size);
+  font-weight: var(--tab-weight);
+  line-height: var(--tab-line-height);
+  letter-spacing: var(--tab-tracking);
+  text-transform: uppercase;
+}
+
+.pattern-tab-label {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--tab-label-color);
+}
+
+.pattern-tabs {
+  display: flex;
+  align-self: stretch;
+  gap: var(--tab-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--tab-color);
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 0.4rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pattern-tab:hover {
+  color: var(--tab-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+
+.pattern-tab[aria-current='page'],
+.pattern-tab[aria-selected='true'] {
+  color: var(--tab-active-color);
+  border-bottom-color: var(--tab-active-rule);
+  text-decoration: none;
+}
+
+.pattern-tab__count {
+  font-weight: 400;
+  color: var(--tab-label-color);
+}
+
+.pattern-tab:focus {
+  outline: none;
+}
+
+.pattern-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -0.2rem;
+}
+
+.pattern-tab-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.8rem;
+  padding: 0.8rem 2rem;
+  border: 1px solid var(--tab-color);
+  border-radius: 0;
+  background-color: var(--pattern-paper);
+  color: var(--tab-color);
+  text-decoration: none;
+  text-underline-offset: 0.4rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pattern-tab-button:hover,
+.pattern-tab-button:focus-visible {
+  border-color: var(--tab-active-rule);
+  color: var(--tab-active-color);
+}
+
+/* Only the words underline (not the count or arrow) */
+.pattern-tab-button:hover .pattern-tab-button__text,
+.pattern-tab-button:focus-visible .pattern-tab-button__text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+}
+
+.pattern-tab-button:focus {
+  outline: none;
+}
+
+.pattern-tab-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pattern-tab,
+  .pattern-tab-button {
+    transition: none;
+  }
+}
+
 /* The italic serif word inside a heading ("New cuts *for* curious listeners") */
 .pattern-accent-word {
   font-family: var(--font-accent);

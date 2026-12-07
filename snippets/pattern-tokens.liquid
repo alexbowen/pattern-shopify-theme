@@ -110,6 +110,22 @@
     --font-body-family: var(--font-body);
     --font-heading-family: var(--font-display);
 
+    /* Tab controls (.pattern-tabs / .pattern-tab / .pattern-tab-label / .pattern-tab-button in
+       assets/pattern-base.css): the collection page's Browse shelf tabs and the homepage new-in
+       tabs and See all buttons. One set, so they can't drift apart. 15px on desktop, easing to
+       14px on small phones (root is 62.5%, so 1.5rem = 15px). */
+    --tab-font: var(--font-mono);
+    --tab-size: clamp(1.4rem, 1.3rem + 0.25vw, 1.5rem);
+    --tab-weight: 500;
+    --tab-tracking: 0.08em;
+    --tab-line-height: 1.3;
+    --tab-color: var(--pattern-ink);
+    --tab-label-color: var(--pattern-muted);
+    --tab-active-color: var(--accent-text);
+    --tab-active-rule: var(--accent);
+    --tab-gap: 3.2rem;
+    --tab-label-gap: 2.4rem;
+
     /* Layout */
     --pattern-wrap-max: 144rem;
     --pattern-gutter: 4.8rem;
@@ -129,6 +145,8 @@
     :root {
       --pattern-gutter: 2rem;
       --pattern-section-space: 6.4rem;
+      --tab-gap: 2.8rem;
+      --tab-label-gap: 2rem;
     }
   }
 

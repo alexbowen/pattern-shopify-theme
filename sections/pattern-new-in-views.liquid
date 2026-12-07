@@ -75,10 +75,10 @@
     </div>
 
     {%- capture see_all_button -%}
-      <a href="{{ first_url }}" class="pattern-new-in-views__see-all" data-see-all>
-        <span class="pattern-new-in-views__see-all-text" data-see-all-text>{{ first_see_all | escape }}</span>
+      <a href="{{ first_url }}" class="pattern-tab-button pattern-new-in-views__see-all" data-see-all>
+        <span class="pattern-tab-button__text pattern-new-in-views__see-all-text" data-see-all-text>{{ first_see_all | escape }}</span>
         {%- if section.settings.show_count -%}
-          <span class="pattern-new-in-views__count" data-see-all-count>({{ first_count }})</span>
+          <span class="pattern-tab__count pattern-new-in-views__count" data-see-all-count>({{ first_count }})</span>
         {%- endif -%}
         {%- render 'pattern-arrow' -%}
       </a>
@@ -89,10 +89,10 @@
         {%- if view_count > 1 -%}
           <div class="pattern-new-in-views__tabs-wrap">
             {%- if section.settings.tabs_label != blank -%}
-              <span class="pattern-label pattern-new-in-views__show" aria-hidden="true">{{ section.settings.tabs_label | escape }}</span>
+              <span class="pattern-tab-label pattern-new-in-views__show" aria-hidden="true">{{ section.settings.tabs_label | escape }}</span>
             {%- endif -%}
             <div
-              class="pattern-new-in-views__tabs"
+              class="pattern-tabs pattern-new-in-views__tabs"
               role="tablist"
               aria-label="{{ 'sections.pattern_new_in.views_label' | t: heading: section.settings.heading | escape }}"
             >
@@ -113,7 +113,7 @@
                 -%}
                 <button
                   type="button"
-                  class="pattern-new-in-views__tab"
+                  class="pattern-tab pattern-new-in-views__tab"
                   id="new-in-{{ view_slug }}"
                   role="tab"
                   aria-selected="{{ is_active }}"
@@ -127,7 +127,7 @@
                 >
                   {{- view_label | escape -}}
                   {%- if section.settings.show_tab_counts -%}
-                    <span class="pattern-new-in-views__tab-count">{{ block.settings.collection.products_count }}</span>
+                    <span class="pattern-tab__count pattern-new-in-views__tab-count">{{ block.settings.collection.products_count }}</span>
                   {%- endif -%}
                 </button>
               {%- endfor -%}
@@ -250,7 +250,10 @@
     letter-spacing: -0.04em;
   }
 
-  /* Controls row: hairline rules above and below, "Show" + tabs on the left, See all on the right */
+  /* Controls row: hairline rules above and below, "Show" + tabs on the left, See all on the right.
+     Type, colours, hover and the active underline: the shared tab classes (.pattern-tab-label,
+     .pattern-tabs, .pattern-tab, .pattern-tab-button in assets/pattern-base.css); this section
+     only lays the row out. */
   .pattern-new-in-views__inner > .pattern-new-in-views__controls {
     margin-top: -1.6rem;
   }
@@ -272,120 +275,20 @@
   .pattern-new-in-views__tabs-wrap {
     display: flex;
     align-items: center;
-    gap: 2.4rem;
+    gap: var(--tab-label-gap);
     min-width: 0;
   }
 
-  .pattern-new-in-views__show {
-    flex: 0 0 auto;
-    color: var(--pattern-muted);
-  }
-
-  .pattern-new-in-views__tabs {
-    display: flex;
-    align-self: stretch;
-    gap: 3.2rem;
-    min-width: 0;
-  }
-
-  /* Tabs: plain text, no boxes. Active: orange text with a 2px orange underline on the bottom
-     rule. Inactive: underline in the text colour on hover. */
-  .pattern-new-in-views__tab {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0 0 -1px;
+  /* The tabs run the row's full height, so the active underline sits on the bottom rule */
+  .pattern-new-in-views .pattern-new-in-views__tab {
     padding: 1.8rem 0 calc(1.8rem - 1px);
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: none;
-    border-radius: 0;
-    box-shadow: none;
-    color: var(--pattern-ink);
-    font-family: var(--font-body);
-    font-size: 1.9rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: 0;
-    text-decoration: none;
-    text-underline-offset: 0.5rem;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  .pattern-new-in-views__tab:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: currentColor;
-  }
-
-  .pattern-new-in-views__tab[aria-selected='true'] {
-    color: var(--accent-text);
-    border-bottom-color: var(--accent);
-    text-decoration: none;
-  }
-
-  .pattern-new-in-views__tab-count {
-    font-family: var(--font-mono, 'DM Mono', monospace);
-    font-size: 1.2rem;
-    font-weight: 400;
-    color: var(--pattern-muted);
-  }
-
-  .pattern-new-in-views__tab:focus {
-    outline: none;
-  }
-
-  .pattern-new-in-views__tab:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 0.2rem;
-  }
-
-  /* See all: a real button (ink border on paper), at the end of the controls row and under the grid */
+  /* See all: at the end of the controls row and again under the grid */
   .pattern-new-in-views__see-all {
     flex: 0 0 auto;
     align-self: center;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    min-height: 4.8rem;
     margin: 0.8rem 0;
-    padding: 0 2rem;
-    border: 1px solid var(--pattern-ink);
-    background-color: var(--pattern-paper);
-    color: var(--pattern-ink);
-    font-family: var(--font-body);
-    font-size: 1.9rem;
-    font-weight: 500;
-    line-height: 1.2;
-    text-decoration: none;
-    text-underline-offset: 0.4rem;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .pattern-new-in-views__see-all:hover,
-  .pattern-new-in-views__see-all:focus-visible {
-    border-color: var(--accent);
-    color: var(--accent-text);
-  }
-
-  .pattern-new-in-views__see-all:hover .pattern-new-in-views__see-all-text,
-  .pattern-new-in-views__see-all:focus-visible .pattern-new-in-views__see-all-text {
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-  }
-
-  .pattern-new-in-views__see-all:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 0.3rem;
-    box-shadow: none;
-  }
-
-  .pattern-new-in-views__count {
-    font-family: var(--font-mono, 'DM Mono', monospace);
-    font-size: 1.4rem;
-    color: var(--pattern-muted);
   }
 
   /* Under the grid: See all again (left-aligned), then the note */
@@ -456,9 +359,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pattern-new-in-views__panel.is-fading,
-    .pattern-new-in-views__tab,
-    .pattern-new-in-views__see-all {
+    .pattern-new-in-views__panel.is-fading {
       transition: none;
     }
   }
@@ -479,8 +380,10 @@
     padding: 0;
   }
 
-  @media screen and (max-width: 749px) {
-    /* Controls: the rules hold the tab row, which scrolls sideways; See all full width below */
+  /* Under 990px: the rules hold the tab row, which scrolls sideways; See all gets its own
+     full-width line below (uppercase mono is wide: "All popular arrivals (123)" doesn't
+     fit beside the tabs on a tablet). */
+  @media screen and (max-width: 989px) {
     .pattern-new-in-views__inner > .pattern-new-in-views__controls {
       margin-top: -2rem;
     }
@@ -497,7 +400,6 @@
     }
 
     .pattern-new-in-views__tabs-wrap {
-      gap: 2rem;
       margin: 0 calc(var(--pattern-gutter) * -1);
       padding: 0 var(--pattern-gutter);
       border-top: 1px solid var(--niv-rule);
@@ -512,31 +414,33 @@
       display: none;
     }
 
-    .pattern-new-in-views__tabs {
-      gap: 2.8rem;
+    /* Trailing space so the last tab can scroll clear of the edge */
+    .pattern-new-in-views__tabs::after {
+      content: '';
+      flex: 0 0 0.1rem;
     }
 
-    .pattern-new-in-views__tab {
-      font-size: 1.8rem;
+    .pattern-new-in-views .pattern-new-in-views__tab {
       padding: 1.4rem 0 calc(1.4rem - 1px);
-    }
-
-    /* The scrolling row clips anything outside it, so the focus ring sits inside the tab */
-    .pattern-new-in-views__tab:focus-visible {
-      outline-offset: -0.2rem;
     }
 
     .pattern-new-in-views__see-all {
       justify-content: center;
       width: 100%;
       margin: 0;
-      font-size: 1.7rem;
+      text-align: center;
+    }
+
+    .pattern-new-in-views__see-all-text {
+      text-wrap: balance;
     }
 
     .pattern-new-in-views__foot .pattern-new-in-views__see-all {
       align-self: stretch;
     }
+  }
 
+  @media screen and (max-width: 749px) {
     /* Two columns ("Products on mobile" sets how many show, above) */
     .pattern-new-in-views .pattern-new-in-views__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -746,7 +650,7 @@
       "type": "checkbox",
       "id": "show_count",
       "label": "Show item count",
-      "info": "Adds the active view's product count to the See all button, e.g. \"All new electronic arrivals (142)\".",
+      "info": "Adds the active view's product count to the See all button, e.g. \"All new electronic (142)\".",
       "default": true
     },
     {
@@ -820,8 +724,8 @@
     {
       "name": "Pattern new in (views)",
       "blocks": [
-        { "type": "view", "settings": { "label": "Electronic", "see_all_label": "All new electronic arrivals" } },
-        { "type": "view", "settings": { "label": "Flipside", "see_all_label": "All new flipside arrivals" } },
+        { "type": "view", "settings": { "label": "Electronic", "see_all_label": "All new electronic" } },
+        { "type": "view", "settings": { "label": "Flipside", "see_all_label": "All new flipside" } },
         { "type": "view", "settings": { "label": "Popular", "see_all_label": "All popular arrivals" } }
       ]
     }

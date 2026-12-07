@@ -809,23 +809,8 @@
 .pattern-shelves {
   display: flex;
   align-items: center;
-  gap: 2.4rem;
+  gap: var(--tab-label-gap);
   min-width: 0;
-}
-
-.pattern-shelves__label {
-  flex: 0 0 auto;
-  color: var(--pattern-muted);
-}
-
-.pattern-shelves__tabs {
-  display: flex;
-  align-self: stretch;
-  gap: 3.2rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .pattern-shelves__item {
@@ -833,49 +818,13 @@
   flex: 0 0 auto;
 }
 
-/* Type: the shared .pattern-label class (DM Mono, uppercase, size / weight / tracking in
-   assets/pattern-base.css), the same as the "Browse" label before them. Ink, not muted. */
+/* Type, colours, hover, the current tab's underline and counts: the shared tab classes
+   (.pattern-tab-label / .pattern-tabs / .pattern-tab in assets/pattern-base.css), the same as the
+   homepage new-in tabs. Here only: the tabs fill the row's height (so the underline lands on the
+   bottom rule) and 1px top padding balances the 2px underline, so the text sits on the same
+   centre line as the Format / Condition / Label / Sort controls. */
 .pattern-shelves .pattern-shelves__tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 -1px;
-  padding: 0;
-  border-bottom: 2px solid transparent;
-  color: var(--pattern-ink);
-  white-space: nowrap;
-  text-decoration: none;
-  text-underline-offset: 0.4rem;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.pattern-shelves__tab:hover {
-  color: var(--pattern-ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: currentColor;
-}
-
-.pattern-shelves .pattern-shelves__tab--current,
-.pattern-shelves .pattern-shelves__tab--current:hover {
-  color: var(--accent-text);
-  border-bottom-color: var(--accent);
-  text-decoration: none;
-}
-
-/* Counts inherit the tab's mono type; lighter and muted */
-.pattern-shelves__count {
-  font-weight: 400;
-  color: var(--pattern-muted);
-}
-
-.pattern-shelves__tab:focus {
-  outline: none;
-}
-
-.pattern-shelves__tab:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -0.2rem;
+  padding-top: 1px;
 }
 
 /* Desktop: tabs on the left, filters + sort on the right, on one centre line. If they ever
@@ -1075,8 +1024,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pattern-shelves__tab {
-    transition: none;
-  }
-}

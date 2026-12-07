@@ -215,7 +215,7 @@
           "settings": {
             "label": "Electronic",
             "collection": "new-in-electronic",
-            "see_all_label": "All new electronic arrivals"
+            "see_all_label": "All new electronic"
           }
         },
         "view_flipside": {
@@ -223,7 +223,7 @@
           "settings": {
             "label": "Flipside",
             "collection": "new-in-flipside",
-            "see_all_label": "All new flipside arrivals"
+            "see_all_label": "All new flipside"
           }
         },
         "view_popular": {
