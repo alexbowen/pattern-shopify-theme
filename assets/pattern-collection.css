@@ -799,7 +799,10 @@
      then Filters + Sort (snippets/pattern-filter-bar.liquid mobile copy). */
 :is(.template-collection, .template-search) .filter-bar-container--shelves {
   --shelves-rule: var(--pattern-hairline);
-  margin-top: 2.4rem;
+  /* The only space between the dark header band and this row (--pattern-band-gap, in
+     snippets/pattern-tokens.liquid): enough that the row's top hairline doesn't sit on the
+     band's edge. Same at every width. */
+  margin-top: var(--pattern-band-gap);
   padding-top: 0;
   padding-bottom: 0;
   border-top: 1px solid var(--shelves-rule);
@@ -903,7 +906,6 @@
 @media screen and (max-width: 749px) {
   :is(.template-collection, .template-search) .filter-bar-container--shelves {
     --utility-height: 4.4rem;
-    margin-top: 1.6rem;
     padding-bottom: 1.2rem;
   }
 

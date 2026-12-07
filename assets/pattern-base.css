@@ -34,7 +34,9 @@
    (snippets/pattern-shelf-switcher.liquid) and the homepage new-in tabs and See all buttons
    (sections/pattern-new-in-views.liquid). Values: the --tab-* tokens in
    snippets/pattern-tokens.liquid. Each row only sets its own layout (row height, padding, rules).
-   - .pattern-tab-label: the muted word before the tabs ("Show", "Browse")
+   - .pattern-tab-label: the word before the tabs ("Show", "Browse"): a <span>, quieter than the
+     tabs (lighter, paler) and not interactive. The tab group names itself with it through
+     aria-labelledby.
    - .pattern-tabs: the tab list; .pattern-tab: one tab (a link or a role="tab" button)
      Ink text; hover underlines in the text colour; current (aria-current="page" or
      aria-selected="true") is orange with a 2px orange underline. The tab's -1px bottom margin
@@ -57,6 +59,11 @@
   flex: 0 0 auto;
   margin: 0;
   color: var(--tab-label-color);
+  font-weight: var(--tab-label-weight);
+  text-decoration: none;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .pattern-tabs {
@@ -105,7 +112,7 @@
 
 .pattern-tab__count {
   font-weight: 400;
-  color: var(--tab-label-color);
+  color: var(--tab-count-color);
 }
 
 .pattern-tab:focus {

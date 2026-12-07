@@ -89,12 +89,16 @@
         {%- if view_count > 1 -%}
           <div class="pattern-new-in-views__tabs-wrap">
             {%- if section.settings.tabs_label != blank -%}
-              <span class="pattern-tab-label pattern-new-in-views__show" aria-hidden="true">{{ section.settings.tabs_label | escape }}</span>
+              <span class="pattern-tab-label pattern-new-in-views__show" id="PatternNewInShow-{{ section.id }}">{{ section.settings.tabs_label | escape }}</span>
             {%- endif -%}
             <div
               class="pattern-tabs pattern-new-in-views__tabs"
               role="tablist"
-              aria-label="{{ 'sections.pattern_new_in.views_label' | t: heading: section.settings.heading | escape }}"
+              {% if section.settings.tabs_label != blank %}
+                aria-labelledby="PatternNewInViewsHeading-{{ section.id }} PatternNewInShow-{{ section.id }}"
+              {% else %}
+                aria-label="{{ 'sections.pattern_new_in.views_label' | t: heading: section.settings.heading | escape }}"
+              {% endif %}
             >
               {%- assign tab_index = 0 -%}
               {%- for block in section.blocks -%}
