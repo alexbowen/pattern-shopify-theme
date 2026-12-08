@@ -83,9 +83,20 @@
     assign label_all = settings.shelf_all_label | strip | default: 'All'
     assign row_label = settings.shelves_label | strip
   -%}
-  <nav class="pattern-shelves pattern-shelves--{{ variant | default: 'desktop' }}" aria-label="{{ 'pattern.shelves.nav_label' | t | escape }}">
+  {%- liquid
+    assign shelves_variant = variant | default: 'desktop'
+    assign shelves_label_id = 'PatternShelvesLabel-' | append: shelves_variant
+  -%}
+  <nav
+    class="pattern-shelves pattern-shelves--{{ shelves_variant }}"
+    {% if row_label != blank %}
+      aria-labelledby="{{ shelves_label_id }}"
+    {% else %}
+      aria-label="{{ 'pattern.shelves.nav_label' | t | escape }}"
+    {% endif %}
+  >
     {%- if row_label != blank -%}
-      <span class="pattern-tab-label pattern-shelves__label" aria-hidden="true">{{ row_label | escape }}</span>
+      <span class="pattern-tab-label pattern-shelves__label" id="{{ shelves_label_id }}">{{ row_label | escape }}</span>
     {%- endif -%}
     <ul class="pattern-tabs pattern-shelves__tabs list-unstyled" role="list">
       {%- for shelf_handle in shelf_handles -%}
