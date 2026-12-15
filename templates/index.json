@@ -85,7 +85,7 @@
         "audioly_this_week_play_buttons": {
           "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
           "settings": {
-            "collection": "weekly-electronic",
+            "collection": "in-the-shop",
             "productsToShow": 18,
             "size": 56,
             "position": "center",
