@@ -363,7 +363,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -642,7 +641,7 @@
       }
     },
     "gift_card": {
-      "intro": "A gift card for the record lover who has everything, or doesn't know what to pick.",
+      "intro": "includes bottle of vinyl cleaning solution (in store only)",
       "delivery_label": "Delivery",
       "delivery_text": "Sent by email, instantly or on a date you choose",
       "redeem_label": "Redeem",
