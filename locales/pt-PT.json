@@ -563,6 +563,15 @@
         "marker": "Esgotado"
       }
     },
+    "gift_card": {
+      "intro": "Um cartão-presente para quem já tem todos os discos, ou para quando não sabe qual escolher.",
+      "delivery_label": "Entrega",
+      "delivery_text": "Enviado por email, de imediato ou na data que escolher",
+      "redeem_label": "Usar",
+      "redeem_text": "Online no checkout, ou na loja em Alcântara",
+      "valid_label": "Validade",
+      "valid_text": "Veja os detalhes no email do cartão"
+    },
     "shelves": {
       "nav_label": "Explorar a loja",
       "order_in_lead": "Procura outra coisa?",

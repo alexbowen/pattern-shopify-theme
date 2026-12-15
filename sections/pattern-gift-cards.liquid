@@ -1,0 +1,218 @@
+{%- comment -%}
+  Pattern gift cards band: a slim, quiet homepage band (sand or paper) pointing to the gift card
+  product. One row on desktop: optional small image, heading, one line of text, then an outlined
+  mono button (.pattern-tab-button, the same as the new-in See all buttons). Stacked on phones.
+
+  The button links to the product picked in the section settings; with none picked it looks for
+  the product with the handle "pattern-records-gift-card". If neither exists the band isn't
+  shown on the storefront (it still shows in the theme editor, so it can be set up).
+{%- endcomment -%}
+{%- liquid
+  assign gift_product = section.settings.product
+  if gift_product == blank
+    assign gift_product = all_products['pattern-records-gift-card']
+  endif
+  assign gift_url = gift_product.url
+  assign bg = section.settings.background | default: 'sand'
+  assign show_band = section.settings.show
+  if gift_url == blank and request.design_mode == false
+    assign show_band = false
+  endif
+-%}
+{%- if show_band -%}
+  <section
+    class="pattern-section pattern-gift-cards pattern-gift-cards--{{ bg }}"
+    aria-labelledby="PatternGiftCardsHeading-{{ section.id }}"
+  >
+    <div class="pattern-wrap pattern-gift-cards__inner">
+      {%- if section.settings.image != blank -%}
+        <div class="pattern-gift-cards__media">
+          {{
+            section.settings.image
+            | image_url: width: 192
+            | image_tag: loading: 'lazy', alt: '', class: 'pattern-gift-cards__image', width: 96, height: 96
+          }}
+        </div>
+      {%- endif -%}
+      <div class="pattern-gift-cards__copy">
+        <h2 class="pattern-display pattern-gift-cards__heading" id="PatternGiftCardsHeading-{{ section.id }}">
+          {{- section.settings.heading | escape -}}
+        </h2>
+        {%- if section.settings.text != blank -%}
+          <p class="pattern-gift-cards__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="pattern-tab-button pattern-gift-cards__button"
+          {% if gift_url != blank %}
+            href="{{ gift_url }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+        >
+          <span class="pattern-tab-button__text">{{ section.settings.button_label | escape }}</span>
+          {%- render 'pattern-arrow' -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .pattern-gift-cards {
+    padding: 3.2rem 0;
+  }
+
+  .pattern-gift-cards--sand {
+    background-color: var(--pattern-sand);
+  }
+
+  .pattern-gift-cards--paper {
+    background-color: var(--pattern-paper);
+    border-top: 1px solid var(--pattern-hairline);
+    border-bottom: 1px solid var(--pattern-hairline);
+  }
+
+  .pattern-gift-cards__inner {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+  }
+
+  .pattern-gift-cards__media {
+    flex: 0 0 auto;
+    width: 6.4rem;
+  }
+
+  .pattern-gift-cards__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pattern-gift-cards__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 2rem;
+    min-width: 0;
+  }
+
+  .pattern-gift-cards__heading {
+    flex: 0 0 auto;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .pattern-gift-cards__text {
+    flex: 1 1 32rem;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: var(--pattern-ink);
+  }
+
+  .pattern-gift-cards__button {
+    flex: 0 0 auto;
+  }
+
+  .pattern-gift-cards__button[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .pattern-gift-cards {
+      padding: 2.4rem 0;
+    }
+
+    .pattern-gift-cards__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.6rem;
+    }
+
+    .pattern-gift-cards__media {
+      width: 4.8rem;
+    }
+
+    .pattern-gift-cards__copy {
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .pattern-gift-cards__text {
+      flex-basis: auto;
+    }
+
+    .pattern-gift-cards__button {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pattern gift cards",
+  "tag": "div",
+  "class": "pattern-gift-cards-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": "Show the band",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gift cards"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Not sure what to pick? Send a Pattern gift card, delivered by email and redeemable online or in the shop."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Gift card product",
+      "info": "Left empty, the button links to the product with the handle \"pattern-records-gift-card\". With neither, the band is hidden on the storefront."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Choose an amount"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Small image",
+      "info": "Optional, shown small before the heading (e.g. the card design). Square works best."
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "sand", "label": "Sand" },
+        { "value": "paper", "label": "Paper" }
+      ],
+      "default": "sand"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pattern gift cards"
+    }
+  ]
+}
+{% endschema %}

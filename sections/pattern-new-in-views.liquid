@@ -167,10 +167,23 @@
             {% endunless %}
           >
             <ul class="grid product-grid pattern-new-in-views__grid collection" role="list">
-              {%- for product in block.settings.collection.products limit: products_to_show -%}
+              {%- comment -%}
+                Gift cards are never shown here, even if a view's collection includes one: the loop
+                looks a few products further and stops once products_to_show records are listed.
+              {%- endcomment -%}
+              {%- assign view_shown = 0 -%}
+              {%- assign view_limit = products_to_show | plus: 4 -%}
+              {%- for product in block.settings.collection.products limit: view_limit -%}
                 {%- liquid
+                  if product.gift_card?
+                    continue
+                  endif
+                  if view_shown >= products_to_show
+                    break
+                  endif
+                  assign view_shown = view_shown | plus: 1
                   assign skip_card_styles = true
-                  if forloop.first and is_active
+                  if view_shown == 1 and is_active
                     assign skip_card_styles = false
                   endif
                 -%}

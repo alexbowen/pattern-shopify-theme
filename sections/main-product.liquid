@@ -1,6 +1,21 @@
+{%- comment -%}
+  Gift card products (product.gift_card?) use this same section, so they work whatever template
+  they're assigned. Record-only parts are left out: genre / origin pills and specs, condition /
+  format tags, the stock status marker, app blocks (Audioly), the shop comment, the taxes /
+  shipping line and the pickup widget. The Postage / Collect / Delivery rows are replaced by
+  three gift card rows (locales pattern.gift_card.*), and a short intro follows the title.
+  Layout and large-screen type: .pattern-product--gift-card in assets/pattern-product.css.
+{%- endcomment -%}
+{%- liquid
+  assign is_gift_card = false
+  if product.gift_card?
+    assign is_gift_card = true
+  endif
+  assign gift_rows_done = false
+-%}
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}{% if section.settings.hide_dynamic_checkout %} pattern-product--no-dynamic-checkout{% endif %}"
+  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}{% if section.settings.hide_dynamic_checkout %} pattern-product--no-dynamic-checkout{% endif %}{% if is_gift_card %} pattern-product--gift-card{% endif %}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -92,7 +107,9 @@
           {%- for block in section.blocks -%}
             {%- case block.type -%}
               {%- when '@app' -%}
-                {% render block %}
+                {%- unless is_gift_card -%}
+                  {% render block %}
+                {%- endunless -%}
               {%- when 'text' -%}
                 <p
                   class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
@@ -110,6 +127,9 @@
                     </h2>
                   </a>
                 </div>
+                {%- if is_gift_card -%}
+                  <p class="pattern-gift-card__intro">{{ 'pattern.gift_card.intro' | t }}</p>
+                {%- endif -%}
               {%- when 'price' -%}
                 <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                   {%- comment -%}
@@ -126,11 +146,13 @@
                       price_class: 'price--large',
                       hide_currency_code: true
                     -%}
-                    {%- render 'pattern-status-marker', product: product, context: 'product' -%}
-                    {%- capture price_tags -%}{%- render 'pattern-product-info', product: product, part: 'tags', show_availability: true -%}{%- endcapture -%}
-                    {%- if price_tags != blank -%}
-                      <span class="pattern-price-row__tags">{{ price_tags }}</span>
-                    {%- endif -%}
+                    {%- unless is_gift_card -%}
+                      {%- render 'pattern-status-marker', product: product, context: 'product' -%}
+                      {%- capture price_tags -%}{%- render 'pattern-product-info', product: product, part: 'tags', show_availability: true -%}{%- endcapture -%}
+                      {%- if price_tags != blank -%}
+                        <span class="pattern-price-row__tags">{{ price_tags }}</span>
+                      {%- endif -%}
+                    {%- endunless -%}
                   </div>
                 </div>
                 {%- if product.quantity_price_breaks_configured? -%}
@@ -138,6 +160,8 @@
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                   </div>
                 {%- endif -%}
+                {%- comment -%} Not for gift cards: they're digital, nothing to ship {%- endcomment -%}
+                {%- unless is_gift_card -%}
                 {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
                   <div class="product__tax caption rte">
                     {%- if cart.duties_included and cart.taxes_included -%}
@@ -152,6 +176,7 @@
                     {%- endif -%}
                   </div>
                 {%- endif -%}
+                {%- endunless -%}
                 <div {{ block.shopify_attributes }}>
                   {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                   {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
@@ -212,10 +237,11 @@
                 </p>
               {%- when 'description' -%}
                 {%- render 'pattern-product-description', product: product, collapse: section.settings.description_collapse, lines: section.settings.description_lines, section_id: section.id, block: block -%}
-                {%- if section.settings.show_shop_comment -%}
+                {%- if section.settings.show_shop_comment and is_gift_card == false -%}
                   {%- render 'pattern-shop-comment', product: product -%}
                 {%- endif -%}
               {%- when 'pattern_details' -%}
+                {%- if is_gift_card -%}{%- continue -%}{%- endif -%}
                 <div class="pattern-product-details" {{ block.shopify_attributes }}>
                   {%- if block.settings.show_pills -%}
                     {% render 'pattern-product-info', product: product, part: 'pills' %}
@@ -225,6 +251,22 @@
                   {%- endif -%}
                 </div>
               {%- when 'pattern_trust' -%}
+                {%- if is_gift_card -%}
+                  {%- comment -%} Gift cards: the three gift card rows, once, in place of the first row {%- endcomment -%}
+                  {%- unless gift_rows_done -%}
+                    {%- assign gift_rows_done = true -%}
+                    {%- assign gift_rows = 'delivery,redeem,valid' | split: ',' -%}
+                    {%- for gift_row in gift_rows -%}
+                      {%- assign gift_label_key = 'pattern.gift_card.' | append: gift_row | append: '_label' -%}
+                      {%- assign gift_text_key = 'pattern.gift_card.' | append: gift_row | append: '_text' -%}
+                      <div class="pattern-product-trust">
+                        <span class="pattern-label pattern-product-trust__label">{{ gift_label_key | t }}</span>
+                        <span class="pattern-product-trust__text">{{ gift_text_key | t }}</span>
+                      </div>
+                    {%- endfor -%}
+                  {%- endunless -%}
+                  {%- continue -%}
+                {%- endif -%}
                 {%- liquid
                   # Availability (snippets/pattern-availability.liquid): for arriving, pre-order and
                   # order-in, Postage / Collect / Delivery rows take their text from Theme settings > Availability.
@@ -539,12 +581,18 @@
               {%- when 'variant_picker' -%}
                 {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
               {%- when 'buy_buttons' -%}
+                {%- liquid
+                  assign show_pickup = true
+                  if is_gift_card
+                    assign show_pickup = false
+                  endif
+                -%}
                 {%- render 'buy-buttons',
                   block: block,
                   product: product,
                   product_form_id: product_form_id,
                   section_id: section.id,
-                  show_pickup_availability: true
+                  show_pickup_availability: show_pickup
                 -%}
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
