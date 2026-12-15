@@ -180,6 +180,19 @@
         "include_margins": false
       }
     },
+    "pattern_gift_cards_E6VxJi": {
+      "type": "pattern-gift-cards",
+      "name": "Pattern gift cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift vouchers",
+        "text": "Delivered by email and redeemable online or in the shop.",
+        "product": "",
+        "button_label": "Available here",
+        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
+        "background": "sand"
+      }
+    },
     "pattern_new_in_views": {
       "type": "pattern-new-in-views",
       "blocks": {
@@ -845,6 +858,17 @@
         "container_width": "standard"
       }
     },
+    "pattern_gift_cards": {
+      "type": "pattern-gift-cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift cards",
+        "text": "Not sure what to pick? Send a Pattern gift card, delivered by email and redeemable online or in the shop.",
+        "product": "",
+        "button_label": "Choose an amount",
+        "background": "sand"
+      }
+    },
     "pattern_visit": {
       "type": "pattern-visit",
       "settings": {
@@ -868,16 +892,6 @@
         "button_label": "Subscribe",
         "success_message": "Thanks, you’re on the list."
       }
-    },
-    "pattern_gift_cards": {
-      "type": "pattern-gift-cards",
-      "settings": {
-        "show": true,
-        "heading": "Gift cards",
-        "text": "Not sure what to pick? Send a Pattern gift card, delivered by email and redeemable online or in the shop.",
-        "button_label": "Choose an amount",
-        "background": "sand"
-      }
     }
   },
   "order": [
@@ -885,6 +899,7 @@
     "pattern_this_week",
     "pattern_featured_records_demo",
     "apps_featured_records_demo",
+    "pattern_gift_cards_E6VxJi",
     "pattern_new_in_views",
     "apps_new_in_views_audioly",
     "pattern_columns_feature_demo",
