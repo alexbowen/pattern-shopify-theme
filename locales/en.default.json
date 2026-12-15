@@ -641,6 +641,15 @@
         "marker": "Sold out"
       }
     },
+    "gift_card": {
+      "intro": "A gift card for the record lover who has everything, or doesn't know what to pick.",
+      "delivery_label": "Delivery",
+      "delivery_text": "Sent by email, instantly or on a date you choose",
+      "redeem_label": "Redeem",
+      "redeem_text": "Online at checkout, or in the shop in Alcântara",
+      "valid_label": "Valid",
+      "valid_text": "Check your card email for details"
+    },
     "shelves": {
       "nav_label": "Browse the shop",
       "order_in_lead": "Looking for something else?",

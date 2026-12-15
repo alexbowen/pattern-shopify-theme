@@ -10,6 +10,11 @@
   which flip to paper tints on the dark background.
 {%- endcomment -%}
 {%- liquid
+  # On a gift card's product page the row (postage, pickup, delivery) doesn't apply: not shown
+  assign service_hidden = false
+  if template.name == 'product' and product.gift_card?
+    assign service_hidden = true
+  endif
   assign bg = section.settings.background | default: 'paper'
   assign texture_class = ''
   if bg == 'stripes-dark'
@@ -32,7 +37,7 @@
   }
 {%- endstyle -%}
 
-{%- if section.blocks.size > 0 -%}
+{%- if section.blocks.size > 0 and service_hidden == false -%}
   <section
     class="pattern-section pattern-service pattern-service--bg-{{ bg }}{{ texture_class }}"
     {% if section.settings.heading != blank %}

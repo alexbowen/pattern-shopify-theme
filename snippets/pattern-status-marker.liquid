@@ -15,7 +15,7 @@
     marker on cards" is on (default off). Product page: always.
   - arriving / preorder: cards show the accent chip (Pre-order; Arriving only when that setting
     is on); the product page shows nothing here (its chip is with the condition / format tags).
-  A card never shows more than one marker.
+  A card never shows more than one marker. Gift cards (product.gift_card?) never show one.
 
   Accepts:
   - product: {Object} product
@@ -33,7 +33,9 @@
   assign sm_status = ''
   assign sm_chip = ''
 
-  if product.available == false
+  if product.gift_card?
+    assign sm_status = ''
+  elsif product.available == false
     assign sm_status = 'sold-out'
   else
     capture sm_state

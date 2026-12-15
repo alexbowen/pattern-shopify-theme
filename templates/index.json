@@ -868,6 +868,16 @@
         "button_label": "Subscribe",
         "success_message": "Thanks, you’re on the list."
       }
+    },
+    "pattern_gift_cards": {
+      "type": "pattern-gift-cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift cards",
+        "text": "Not sure what to pick? Send a Pattern gift card, delivered by email and redeemable online or in the shop.",
+        "button_label": "Choose an amount",
+        "background": "sand"
+      }
     }
   },
   "order": [
@@ -884,6 +894,7 @@
     "pattern_new_in_views_KEeDHL",
     "179548282811c2c151",
     "pattern_editorial_row",
+    "pattern_gift_cards",
     "pattern_visit"
   ]
 }
