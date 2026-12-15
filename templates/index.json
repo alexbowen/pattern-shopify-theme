@@ -298,7 +298,7 @@
         "col_a": {
           "type": "pattern-column",
           "settings": {
-            "background": "paper",
+            "background": "stripes-dark",
             "overlay_opacity": 50,
             "padding": "medium",
             "align": "center",
@@ -332,7 +332,7 @@
         "col_b": {
           "type": "pattern-column",
           "settings": {
-            "background": "paper",
+            "background": "stripes-dark",
             "overlay_opacity": 50,
             "padding": "medium",
             "align": "top",
