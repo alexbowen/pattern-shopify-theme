@@ -56,7 +56,7 @@
         "record_3": {
           "type": "pattern-record",
           "settings": {
-            "product": "js-zeiter-accelerate-ep-syncro74-b2b",
+            "product": "nathan-haynes-the-soft-chaos",
             "label": "",
             "artist": "",
             "title": ""
@@ -250,6 +250,7 @@
         "tabs_label": "Show",
         "show_tab_counts": false,
         "show_count": true,
+        "show_stock_marker": false,
         "show_browse_note": true,
         "browse_note_text": "",
         "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
@@ -743,6 +744,7 @@
         "tabs_label": "Show",
         "show_tab_counts": false,
         "show_count": false,
+        "show_stock_marker": false,
         "show_browse_note": false,
         "browse_note_text": "",
         "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
