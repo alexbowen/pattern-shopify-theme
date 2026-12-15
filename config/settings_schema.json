@@ -1473,14 +1473,21 @@
         "id": "show_in_stock_marker",
         "label": "Show 'In stock' marker",
         "default": true,
-        "info": "A small \"In stock\" label with a green dot on product cards for records in the shop. Available-to-order records show an \"Available to order\" chip instead (wording in Edit default theme content, Pattern > Availability). A card never shows more than one marker."
+        "info": "A green dot and \"In stock\" on product cards for records in the shop. A card never shows more than one status marker; sold-out records always show a red \"Sold out\" one. Wording: Edit default theme content, Pattern > Availability."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_order_in_marker",
+        "label": "Show 'Available to order' marker on cards",
+        "default": false,
+        "info": "An amber dot and \"Available to order\" on product cards for order-in records. The product page always shows it beside the price."
       },
       {
         "type": "text",
         "id": "in_stock_hide_handles",
         "label": "Hide it on these collection handles",
         "default": "in-the-shop",
-        "info": "Comma-separated collection handles. On these collection pages the marker is left off the cards (everything there is shop stock)."
+        "info": "Comma-separated collection handles. On these collection pages the In stock marker is left off the cards (everything there is shop stock)."
       },
       {
         "type": "header",

@@ -172,7 +172,7 @@
   white-space: pre;
 }
 
-/* ===== Price row: hairline above, amount, condition tag, availability chip ===== */
+/* ===== Price row: hairline above, amount, condition tag, status marker ===== */
 .card-pattern__price-row {
   display: flex;
   align-items: center;
@@ -185,72 +185,28 @@
   align-content: flex-start;
 }
 
-/* Availability chip (Pre-order, snippets/pattern-availability.liquid): in narrow cards the chips
-   can wrap onto a second line. The rows are pinned to the bottom of each card, so a taller row
-   would lift its hairline and price above the cards next to it. In a list that contains a chip,
-   narrow cards all reserve the second line, so the hairlines and prices stay level across the
-   row. Lists without one are unchanged. */
+/* Status marker (snippets/pattern-status-marker.liquid: In stock / Available to order / Sold out
+   dot + label, or the Pre-order chip; .pattern-status in assets/pattern-base.css). Its label is
+   no taller than the condition tag, so a row is the same height with or without one. In narrow
+   cards the marker can wrap onto a second line. The rows are pinned to the bottom of each card,
+   so a taller row would lift its hairline and price above the cards next to it: in a list that
+   contains any marker, narrow cards all reserve the second line, so the hairlines and prices
+   stay level across the row. Lists without one are unchanged. */
 .card-wrapper .card__information {
   container: pattern-card-info / inline-size;
 }
 
 @container pattern-card-info (max-width: 26rem) {
-  ul:has(.pattern-tag--accent) .card-pattern__price-row,
-  ul:has(.pattern-tag--muted) .card-pattern__price-row {
+  ul:has(.card-pattern__marker) .card-pattern__price-row {
     min-height: 5.8rem;
   }
 }
 
-/* Available to order (order_in): the same outlined tag in muted ink, never the accent */
-.pattern-tag.pattern-tag--muted {
-  max-width: 100%;
-  border-color: var(--card-muted);
-  color: var(--card-muted);
-  white-space: normal;
-}
-
-/* In stock: small mono label in muted ink after a status dot (--status-in-stock in
-   snippets/pattern-tokens.liquid). It's short so it stays on the price line; where a card is
-   too narrow for price + condition + label (two-column mobile grid) the text is hidden and the
-   dot stays, so the row never wraps and cards keep their height. The text is still read out. */
-.card-pattern__stock {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--card-muted);
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.card-pattern__stock-dot {
-  flex: 0 0 auto;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background-color: var(--status-in-stock, #3b7a4a);
-}
-
-@container pattern-card-info (max-width: 19rem) {
-  .card-pattern__stock-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-}
-
-:is(.pattern-fc--dark, .pattern-new-in--dark, .pattern-feature--bg-dark) .pattern-tag.pattern-tag--muted,
-:is(.pattern-fc--dark, .pattern-new-in--dark, .pattern-feature--bg-dark) .card-pattern__stock {
-  border-color: var(--pattern-paper-dim);
-  color: var(--pattern-paper-dim);
+/* Sold out: the cover is dimmed and slightly desaturated (the image only: Audioly's play button
+   and the rest of the card keep full strength). filter, not opacity, so Dawn's second-image
+   hover swap (which uses opacity) still works. */
+.card-wrapper--sold-out .card__inner .card__media .media > img {
+  filter: opacity(0.6) saturate(0.6);
 }
 
 .card-pattern__price-row .price {

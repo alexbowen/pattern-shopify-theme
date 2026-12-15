@@ -53,9 +53,13 @@
     --pattern-clay: #DCD2BF;
     --pattern-sand: #E9E1CF;
     --pattern-muted: #4F4B44;
-    /* Functional status colour: the "In stock" dot on product cards (4.5:1 on paper). Not a
-       brand colour; don't use it for anything else. */
-    --status-in-stock: #3B7A4A;
+    /* Stock status dots (snippets/pattern-status-marker.liquid, .pattern-status in
+       assets/pattern-base.css): traffic-light colours for the dot only; the label beside it is
+       ink and always carries the meaning. Not brand colours: never use --accent for a status,
+       and don't use these for anything else. */
+    --status-in-stock: #2F8F5B;
+    --status-order: #E8A317;
+    --status-sold-out: #C8372D;
     /* Accent (computed above from the setting). Use --accent for fills, markers and focus rings
        with --on-accent for anything on top; --accent-hover (+ --on-accent-hover) for hover and
        pressed fills; --accent-text for small accent-coloured text on light backgrounds. */

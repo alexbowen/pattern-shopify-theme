@@ -113,8 +113,10 @@
               {%- when 'price' -%}
                 <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                   {%- comment -%}
-                    Price row: condition and format tags (shared card tag style) beside the price.
-                    Inside #price-… so Dawn's variant refresh replaces them with the price.
+                    Price row: condition and format tags (shared card tag style), the price, then
+                    the stock status marker (In stock / Available to order / Sold out:
+                    snippets/pattern-status-marker.liquid, the same as the cards). Inside #price-…
+                    so Dawn's variant refresh replaces them with the price.
                   {%- endcomment -%}
                   <div class="pattern-price-row">
                     {%- render 'price',
@@ -124,6 +126,7 @@
                       price_class: 'price--large',
                       hide_currency_code: true
                     -%}
+                    {%- render 'pattern-status-marker', product: product, context: 'product' -%}
                     {%- capture price_tags -%}{%- render 'pattern-product-info', product: product, part: 'tags', show_availability: true -%}{%- endcapture -%}
                     {%- if price_tags != blank -%}
                       <span class="pattern-price-row__tags">{{ price_tags }}</span>
