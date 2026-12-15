@@ -16,7 +16,7 @@
   - horizontal_class: {Boolean} Add a card--horizontal class if set to true. Default: false (optional)
   - horizontal_quick_add: {Boolean} Changes the quick add button styles when set to true. Default: false (optional)
   - placeholder_image: {String} The placeholder image to use when no product exists. Default: 'product-apparel-2' (optional)
-  - show_stock_marker: {Boolean} Pass false to hide the "In stock" marker on this card (the theme setting still applies when it's left out) (optional)
+  - show_stock_marker: {Boolean} Pass false to hide the "In stock" marker on this card (the theme setting still applies when it's left out; Sold out always shows) (optional)
 
   Usage:
   {% render 'card-product', show_vendor: section.settings.show_vendor %}
@@ -42,7 +42,7 @@
       assign ratio = 1
     endif
   -%}
-  <div class="card-wrapper product-card-wrapper underline-links-hover">
+  <div class="card-wrapper product-card-wrapper underline-links-hover{% unless card_product.available %} card-wrapper--sold-out{% endunless %}">
     <div
       class="
         card card--{{ settings.card_style }}
@@ -127,14 +127,7 @@
             </h3>
           </div>
           <div class="card__badge {{ settings.badge_position }}">
-            {%- if card_product.available == false -%}
-              <span
-                id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
-                class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
-              >
-                {{- 'products.product.sold_out' | t -}}
-              </span>
-            {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+            {%- if card_product.compare_at_price > card_product.price and card_product.available -%}
               <span
                 id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
                 class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
@@ -312,12 +305,20 @@
             {%- comment -%}
               Catalogue-label price row: amount without the currency code (cards only), then the
               condition as a small outlined tag (New and Used look the same) when known, then at
-              most one stock marker (snippets/pattern-card-marker.liquid).
+              most one status marker (snippets/pattern-status-marker.liquid: a dot + label, or the
+              Pre-order chip). Sold out is shown here, not as a pill on the cover; the cover is
+              dimmed instead (.card-wrapper--sold-out, assets/component-card-pattern.css).
             {%- endcomment -%}
+            {%- assign badge_id = 'Badge-' | append: section_id | append: '-' | append: card_product.id -%}
             <div class="card-pattern__price-row">
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true, hide_currency_code: true %}
               {%- render 'pattern-tag', text: card_condition, class: 'card-pattern__condition' -%}
-              {%- render 'pattern-card-marker', product: card_product, show_stock_marker: show_stock_marker -%}
+              {%- render 'pattern-status-marker',
+                product: card_product,
+                context: 'card',
+                show_stock_marker: show_stock_marker,
+                id: badge_id
+              -%}
             </div>
             {%- if card_product.quantity_price_breaks_configured? -%}
               {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
@@ -662,15 +663,9 @@
             </div>
           {% endif %}
         {% endif %}
+        {%- comment -%} Sale badge only: Sold out is the status marker in the price row {%- endcomment -%}
         <div class="card__badge {{ settings.badge_position }}">
-          {%- if card_product.available == false -%}
-            <span
-              id="Badge-{{ section_id }}-{{ card_product.id }}"
-              class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
-            >
-              {{- 'products.product.sold_out' | t -}}
-            </span>
-          {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+          {%- if card_product.compare_at_price > card_product.price and card_product.available -%}
             <span
               id="Badge-{{ section_id }}-{{ card_product.id }}"
               class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"

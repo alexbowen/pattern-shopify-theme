@@ -292,6 +292,57 @@
   color: var(--accent-on-dark);
 }
 
+/* ===== Stock status marker (snippets/pattern-status-marker.liquid) =====
+   A coloured dot and a short DM Mono uppercase label in ink: In stock (green), Available to
+   order (amber), Sold out (red). The same on product cards and the product page; the dot
+   colours are the --status-* tokens (snippets/pattern-tokens.liquid), never the accent. The dot
+   is decorative; the label always carries the meaning.
+   - default (cards): 11px label, the size of the condition tag beside it
+   - --md (product page): 12px label */
+.pattern-status {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 100%;
+  color: var(--pattern-ink);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pattern-status--md {
+  font-size: 1.2rem;
+}
+
+.pattern-status__dot {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--status-dot, var(--status-in-stock));
+}
+
+.pattern-status--in-stock {
+  --status-dot: var(--status-in-stock);
+}
+
+.pattern-status--order {
+  --status-dot: var(--status-order);
+}
+
+.pattern-status--sold-out {
+  --status-dot: var(--status-sold-out);
+}
+
+:is(.pattern-fc--dark, .pattern-new-in--dark, .pattern-feature--bg-dark) .pattern-status {
+  color: var(--pattern-paper);
+}
+
 /* Genre / origin pills (snippets/pattern-product-info.liquid 'pills'): product page and the
    featured record card. Parents and sub-genres look the same; origin is dashed. */
 .pattern-product-pills {

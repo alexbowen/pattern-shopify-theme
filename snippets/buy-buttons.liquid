@@ -38,6 +38,15 @@
       endif
       assign availability_line = availability_line | strip
 
+      # Available to order shows its status beside the price instead (snippets/pattern-status-marker.liquid);
+      # the info rows below carry the delivery time and regions. Arriving / pre-order keep their line.
+      capture availability_state
+        render 'pattern-availability', product: product, part: 'state'
+      endcapture
+      if availability_state == 'order_in'
+        assign availability_line = ''
+      endif
+
       # Order-in: no Shop Pay / accelerated checkout (setting); arriving, pre-order and order-in:
       # no Shopify pickup widget, since the record isn't in the shop yet.
       capture availability_dynamic_checkout

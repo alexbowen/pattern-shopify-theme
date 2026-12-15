@@ -554,10 +554,13 @@
         "info_postage": "{{ regions }}, envio em {{ lead_time }}",
         "info_collect": "Levantamento na loja, em Alcântara, assim que chegar",
         "info_delivery": "Entrega em Lisboa assim que chegar",
-        "chip": "Disponível para encomenda"
+        "marker": "Disponível para encomenda"
       },
       "in_stock": {
         "marker": "Em stock"
+      },
+      "sold_out": {
+        "marker": "Esgotado"
       }
     },
     "shelves": {

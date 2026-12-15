@@ -156,7 +156,9 @@
   overflow-wrap: break-word;
 }
 
-/* ===== Price row: condition + format tags, then the price (tags under the price on phones) ===== */
+/* ===== Price row: condition + format tags, the price, then the status marker (In stock / Available
+   to order / Sold out, .pattern-status in assets/pattern-base.css). On phones the tags go under
+   the price; the marker stays beside the price and wraps below it when there's no room. ===== */
 .pattern-price-row {
   display: flex;
   flex-wrap: wrap;
@@ -168,6 +170,11 @@
 .pattern-price-row .price {
   margin: 0;
   min-width: 0;
+}
+
+/* The status marker replaces Dawn's Sold out badge in the price */
+.pattern-price-row .price .price__badge-sold-out {
+  display: none;
 }
 
 .pattern-price-row__tags {

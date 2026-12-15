@@ -24,11 +24,12 @@
     - 'date_status': ok | past | missing for arriving / preorder; blank for other states
     - 'purchasable': true | false (product.available)
     - 'chip': the price-row chip text: Pre-order for preorder, Arriving when "Show a chip for
-      Arriving" is on, blank otherwise (order-in never has one). The Sold out pill stays with the
-      existing card code.
+      Arriving" is on, blank otherwise (order-in never has one). In stock / Available to order /
+      Sold out are dot markers: snippets/pattern-status-marker.liquid.
     - 'button': the add-to-cart button label for an available product (Pre-order for preorder,
       blank otherwise, meaning the usual "Add to cart")
-    - 'line': the line under the add-to-cart button, blank for in stock / sold out
+    - 'line': the line under the add-to-cart button, blank for in stock / sold out (the product
+      page drops it for order_in, which shows its marker beside the price: snippets/buy-buttons.liquid)
     - 'cart_line': the short line under a cart item, blank for in stock / sold out
     - 'max_quantity': the quantity cap for preorder / order_in (setting, default 5), blank otherwise
     - 'comment': an HTML comment when the product has an availability state but can't be bought
