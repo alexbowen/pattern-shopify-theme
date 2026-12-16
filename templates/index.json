@@ -351,7 +351,7 @@
                 "product": "wbeeza-the-bump-ep-te-ns1002",
                 "label": "Record of the week",
                 "layout": "horizontal",
-                "size": "compact",
+                "size": "standard",
                 "background": "dark",
                 "show_genres": true,
                 "show_description": true,
@@ -386,7 +386,7 @@
                 "product": "sphere-inside-ourselves-bbe714alp",
                 "label": "Staff pick",
                 "layout": "horizontal",
-                "size": "compact",
+                "size": "standard",
                 "background": "dark",
                 "show_genres": true,
                 "show_description": true,
@@ -770,7 +770,7 @@
         "pattern_column_dyV68A": {
           "type": "pattern-column",
           "settings": {
-            "background": "paper",
+            "background": "stripes-dark",
             "overlay_opacity": 50,
             "padding": "medium",
             "align": "center",
@@ -805,7 +805,7 @@
         "pattern_column_jUzDia": {
           "type": "pattern-column",
           "settings": {
-            "background": "paper",
+            "background": "stripes-dark",
             "overlay_opacity": 50,
             "padding": "medium",
             "align": "center",
