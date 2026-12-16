@@ -180,19 +180,6 @@
         "include_margins": false
       }
     },
-    "pattern_gift_cards_E6VxJi": {
-      "type": "pattern-gift-cards",
-      "name": "Pattern gift cards",
-      "settings": {
-        "show": true,
-        "heading": "Gift vouchers",
-        "text": "Delivered by email and redeemable online or in the shop.",
-        "product": "",
-        "button_label": "Available here",
-        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
-        "background": "sand"
-      }
-    },
     "pattern_new_in_views": {
       "type": "pattern-new-in-views",
       "blocks": {
@@ -389,6 +376,19 @@
         "mobile_order": "normal",
         "padding_top": 0,
         "padding_bottom": 0
+      }
+    },
+    "pattern_gift_cards_E6VxJi": {
+      "type": "pattern-gift-cards",
+      "name": "Pattern gift cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift vouchers",
+        "text": "Delivered by email and redeemable online or in the shop.",
+        "product": "",
+        "button_label": "Available here",
+        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
+        "background": "sand"
       }
     },
     "pattern_genre_tiles": {
@@ -899,9 +899,9 @@
     "pattern_this_week",
     "pattern_featured_records_demo",
     "apps_featured_records_demo",
-    "pattern_gift_cards_E6VxJi",
     "pattern_new_in_views",
     "apps_new_in_views_audioly",
+    "pattern_gift_cards_E6VxJi",
     "pattern_columns_feature_demo",
     "pattern_genre_tiles",
     "pattern_service_row",
