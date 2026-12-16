@@ -1,7 +1,12 @@
 {%- comment -%}
-  Pattern gift cards band: a slim, quiet homepage band (sand or paper) pointing to the gift card
+  Pattern gift cards band: a slim, quiet homepage band pointing to the gift card
   product. One row on desktop: optional small image, heading, one line of text, then an outlined
   mono button (.pattern-tab-button, the same as the new-in See all buttons). Stacked on phones.
+
+  Background (same options and stripe classes as the service row and genre tiles): sand
+  (default), paper, stripes dark (.pattern-stripe-dark on the #2E2C29 base; heading, text and the
+  button turn paper, the button's hover / focus goes orange) or stripes clay (.pattern-stripe-clay,
+  the light version; content stays ink).
 
   The button links to the product picked in the section settings; with none picked it looks for
   the product with the handle "pattern-records-gift-card". If neither exists the band isn't
@@ -14,6 +19,12 @@
   endif
   assign gift_url = gift_product.url
   assign bg = section.settings.background | default: 'sand'
+  assign texture_class = ''
+  if bg == 'stripes-dark'
+    assign texture_class = ' pattern-stripe-dark'
+  elsif bg == 'stripes-clay'
+    assign texture_class = ' pattern-stripe-clay'
+  endif
   assign show_band = section.settings.show
   if gift_url == blank and request.design_mode == false
     assign show_band = false
@@ -21,7 +32,7 @@
 -%}
 {%- if show_band -%}
   <section
-    class="pattern-section pattern-gift-cards pattern-gift-cards--{{ bg }}"
+    class="pattern-section pattern-gift-cards pattern-gift-cards--{{ bg }}{{ texture_class }}"
     aria-labelledby="PatternGiftCardsHeading-{{ section.id }}"
   >
     <div class="pattern-wrap pattern-gift-cards__inner">
@@ -72,6 +83,44 @@
     background-color: var(--pattern-paper);
     border-top: 1px solid var(--pattern-hairline);
     border-bottom: 1px solid var(--pattern-hairline);
+  }
+
+  .pattern-gift-cards--stripes-clay {
+    background-color: var(--pattern-clay);
+  }
+
+  /* Dark stripes: paper text (12:1 on the stripes), the button inverted (paper border and text;
+     orange text and border on hover / focus, --accent-on-dark 5:1 here) */
+  .pattern-gift-cards--stripes-dark {
+    --pattern-surface: var(--pattern-stripe-dark-a);
+    background-color: var(--pattern-stripe-dark-a);
+    color: var(--pattern-paper);
+  }
+
+  .pattern-gift-cards--stripes-dark .pattern-gift-cards__text {
+    color: var(--pattern-paper);
+  }
+
+  /* A hairline edge so a dark image doesn't melt into the stripes */
+  .pattern-gift-cards--stripes-dark .pattern-gift-cards__image {
+    outline: 1px solid var(--pattern-hairline-on-dark);
+    outline-offset: -1px;
+  }
+
+  .pattern-gift-cards--stripes-dark .pattern-gift-cards__button {
+    border-color: var(--pattern-paper);
+    background-color: transparent;
+    color: var(--pattern-paper);
+  }
+
+  .pattern-gift-cards--stripes-dark .pattern-gift-cards__button:hover,
+  .pattern-gift-cards--stripes-dark .pattern-gift-cards__button:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-on-dark);
+  }
+
+  .pattern-gift-cards--stripes-dark .pattern-gift-cards__button:focus-visible {
+    outline-color: var(--accent-on-dark);
   }
 
   .pattern-gift-cards__inner {
@@ -204,7 +253,9 @@
       "label": "Background",
       "options": [
         { "value": "sand", "label": "Sand" },
-        { "value": "paper", "label": "Paper" }
+        { "value": "paper", "label": "Paper" },
+        { "value": "stripes-dark", "label": "Stripes, dark" },
+        { "value": "stripes-clay", "label": "Stripes, clay" }
       ],
       "default": "sand"
     }
