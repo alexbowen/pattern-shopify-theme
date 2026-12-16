@@ -292,6 +292,19 @@
         "include_margins": false
       }
     },
+    "pattern_gift_cards_E6VxJi": {
+      "type": "pattern-gift-cards",
+      "name": "Pattern gift cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift vouchers",
+        "text": "Delivered by email and redeemable online or in the shop.",
+        "product": "",
+        "button_label": "Available here",
+        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
+        "background": "sand"
+      }
+    },
     "pattern_columns_feature_demo": {
       "type": "pattern-columns",
       "blocks": {
@@ -376,19 +389,6 @@
         "mobile_order": "normal",
         "padding_top": 0,
         "padding_bottom": 0
-      }
-    },
-    "pattern_gift_cards_E6VxJi": {
-      "type": "pattern-gift-cards",
-      "name": "Pattern gift cards",
-      "settings": {
-        "show": true,
-        "heading": "Gift vouchers",
-        "text": "Delivered by email and redeemable online or in the shop.",
-        "product": "",
-        "button_label": "Available here",
-        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
-        "background": "sand"
       }
     },
     "pattern_genre_tiles": {
@@ -737,6 +737,94 @@
         "browse_note_link_text": "Plus more titles available to order"
       }
     },
+    "pattern_columns_NDm4kL": {
+      "type": "pattern-columns",
+      "blocks": {
+        "pattern_column_dyV68A": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "center",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "pattern_featured_record_kV7CrT": {
+              "type": "pattern-featured-record",
+              "name": "Featured record",
+              "settings": {
+                "product": "disco-pogo-a-disco-pogo-tribute-to-andrew-weatherall-9781068764233",
+                "label": "Staff pick",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "paper",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "pattern_featured_record_kV7CrT"
+          ]
+        },
+        "pattern_column_jUzDia": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "clay",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "center",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "pattern_featured_record_tTJAkA": {
+              "type": "pattern-featured-record",
+              "name": "Featured record",
+              "settings": {
+                "product": "",
+                "label": "Staff pick",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "none",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "pattern_featured_record_tTJAkA"
+          ]
+        }
+      },
+      "block_order": [
+        "pattern_column_dyV68A",
+        "pattern_column_jUzDia"
+      ],
+      "name": "Pattern columns",
+      "settings": {
+        "ratio": "50-50",
+        "width": "full",
+        "gap": "none",
+        "mobile_order": "normal",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "179548282811c2c151": {
       "type": "apps",
       "blocks": {
@@ -907,6 +995,7 @@
     "pattern_service_row",
     "pattern_space_band",
     "pattern_new_in_views_KEeDHL",
+    "pattern_columns_NDm4kL",
     "179548282811c2c151",
     "pattern_editorial_row",
     "pattern_gift_cards",
