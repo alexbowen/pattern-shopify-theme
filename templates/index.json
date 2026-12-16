@@ -698,6 +698,57 @@
         "padding_bottom": 0
       }
     },
+    "pattern_service_row": {
+      "type": "pattern-service-row",
+      "blocks": {
+        "service_postage": {
+          "type": "service",
+          "settings": {
+            "icon": "parcel",
+            "label": "POSTAGE · EU & UK",
+            "highlight": "Flat rate in PT & ES",
+            "text": "Flat-rate postage to Portugal and Spain for up to 4 items. We also ship across the EU and the UK, with rates shown at checkout.",
+            "link": "/policies/shipping-policy",
+            "link_label": "Shipping details"
+          }
+        },
+        "service_collect": {
+          "type": "service",
+          "settings": {
+            "icon": "storefront",
+            "label": "Collect · Alcântara",
+            "highlight": "Collect in store",
+            "text": "Place an order and select collect from store  at checkout. Once confirmed you can collect your order during opening hours.",
+            "link": "/policies/shipping-policy",
+            "link_label": "How collection works"
+          }
+        },
+        "service_lisbon": {
+          "type": "service",
+          "disabled": true,
+          "settings": {
+            "icon": "clock",
+            "label": "Delivery · Lisbon",
+            "highlight": "Lisbon in 24 hours",
+            "text": "Flat-fee 24 hour express delivery on up to 4 items within Lisbon postcodes.",
+            "link": "/policies/shipping-policy",
+            "link_label": "Delivery zones"
+          }
+        }
+      },
+      "block_order": [
+        "service_postage",
+        "service_collect",
+        "service_lisbon"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "background": "stripes-dark",
+        "padding_top": 48,
+        "padding_bottom": 96
+      }
+    },
     "pattern_new_in_views_KEeDHL": {
       "type": "pattern-new-in-views",
       "blocks": {
@@ -747,56 +798,6 @@
         "browse_note_text": "",
         "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
         "browse_note_link_text": "Plus more titles available to order"
-      }
-    },
-    "pattern_service_row": {
-      "type": "pattern-service-row",
-      "blocks": {
-        "service_postage": {
-          "type": "service",
-          "settings": {
-            "icon": "parcel",
-            "label": "POSTAGE · EU & UK",
-            "highlight": "Flat rate in PT & ES",
-            "text": "Flat-rate postage to Portugal and Spain for up to 4 items. We also ship across the EU and the UK, with rates shown at checkout.",
-            "link": "/policies/shipping-policy",
-            "link_label": "Shipping details"
-          }
-        },
-        "service_collect": {
-          "type": "service",
-          "settings": {
-            "icon": "storefront",
-            "label": "Collect · Alcântara",
-            "highlight": "Collect in store",
-            "text": "Place an order and select collect from store  at checkout. Once confirmed you can collect your order during opening hours.",
-            "link": "/policies/shipping-policy",
-            "link_label": "How collection works"
-          }
-        },
-        "service_lisbon": {
-          "type": "service",
-          "disabled": true,
-          "settings": {
-            "icon": "clock",
-            "label": "Delivery · Lisbon",
-            "highlight": "Lisbon in 24 hours",
-            "text": "Flat-fee 24 hour express delivery on up to 4 items within Lisbon postcodes.",
-            "link": "/policies/shipping-policy",
-            "link_label": "Delivery zones"
-          }
-        }
-      },
-      "block_order": [
-        "service_postage",
-        "service_collect",
-        "service_lisbon"
-      ],
-      "settings": {
-        "heading": "",
-        "background": "stripes-dark",
-        "padding_top": 48,
-        "padding_bottom": 96
       }
     },
     "pattern_space_band": {
