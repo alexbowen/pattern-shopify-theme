@@ -78,21 +78,24 @@
           "type": "pattern_trust",
           "settings": {
             "label": "Postage",
-            "text": "Flat-rate postage to PT & ES"
+            "text": "Flat-rate postage to PT & ES",
+            "availability_row": "auto"
           }
         },
         "trust_collect": {
           "type": "pattern_trust",
           "settings": {
             "label": "Collect",
-            "text": "Collect in store, Alcântara"
+            "text": "Collect in store, Alcântara",
+            "availability_row": "auto"
           }
         },
         "trust_lisbon": {
           "type": "pattern_trust",
           "settings": {
             "label": "Delivery",
-            "text": "Lisbon in 24 hours"
+            "text": "Lisbon in 24 hours",
+            "availability_row": "auto"
           }
         },
         "share": {
@@ -135,6 +138,44 @@
         "enable_video_looping": false,
         "padding_top": 16,
         "padding_bottom": 12
+      }
+    },
+    "pattern_service_row_LfN8Md": {
+      "type": "pattern-service-row",
+      "blocks": {
+        "service_i6xhFt": {
+          "type": "service",
+          "settings": {
+            "icon": "parcel",
+            "label": "Postage · PT & ES",
+            "highlight": "One flat rate",
+            "text": "To Portugal and Spain.",
+            "link": "",
+            "link_label": "Shipping details"
+          }
+        },
+        "service_YrBaha": {
+          "type": "service",
+          "settings": {
+            "icon": "storefront",
+            "label": "Collect · Alcântara",
+            "highlight": "Collect in store",
+            "text": "Pick up at the shop and have a listen while you're there.",
+            "link": "",
+            "link_label": "How collection works"
+          }
+        }
+      },
+      "block_order": [
+        "service_i6xhFt",
+        "service_YrBaha"
+      ],
+      "name": "Pattern service row",
+      "settings": {
+        "heading": "",
+        "background": "stripes-dark",
+        "padding_top": 48,
+        "padding_bottom": 96
       }
     },
     "related-products": {
@@ -210,6 +251,7 @@
   "order": [
     "main",
     "related-products",
+    "pattern_service_row_LfN8Md",
     "pattern_service_row_6zAPKC"
   ]
 }
