@@ -79,6 +79,33 @@
         "padding_bottom": 24
       }
     },
+    "apps_this_week_audioly": {
+      "type": "apps",
+      "blocks": {
+        "audioly_this_week_play_buttons": {
+          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
+          "settings": {
+            "collection": "weekly-electronic",
+            "productsToShow": 18,
+            "size": 56,
+            "position": "center",
+            "padding": 0,
+            "mobileSettingsEnabled": false,
+            "sizeOnMobile": 56,
+            "positionOnMobile": "center",
+            "paddingOnMobile": 0,
+            "hideIfPointerIsFine": false,
+            "alwaysVisibleIfActive": true
+          }
+        }
+      },
+      "block_order": [
+        "audioly_this_week_play_buttons"
+      ],
+      "settings": {
+        "include_margins": false
+      }
+    },
     "pattern_featured_records_demo": {
       "type": "pattern-featured-record-section",
       "blocks": {
@@ -985,6 +1012,7 @@
   "order": [
     "pattern_hero",
     "pattern_this_week",
+    "apps_this_week_audioly",
     "pattern_featured_records_demo",
     "apps_featured_records_demo",
     "pattern_new_in_views",
