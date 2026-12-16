@@ -156,8 +156,8 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 5.6rem 9.6rem;
-    padding-top: var(--pattern-section-space);
-    padding-bottom: var(--pattern-section-space);
+    padding-top: var(--band-pad-dark);
+    padding-bottom: var(--band-pad-dark);
   }
 
   .pattern-visit__col {
@@ -178,13 +178,10 @@
     color: var(--pattern-paper-dim);
   }
 
-  .pattern-visit__heading {
-    font-size: clamp(4rem, 5vw, 7.2rem);
-    line-height: 0.95;
-  }
-
+  /* Visit and Newsletter: the secondary heading size (as the service band's highlights) */
+  .pattern-visit__heading,
   .pattern-visit__subheading {
-    font-size: 3.6rem;
+    font-size: var(--size-heading-2);
     line-height: 1;
     letter-spacing: -0.04em;
   }

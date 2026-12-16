@@ -38,7 +38,7 @@
         "header_image": "shopify://shop_images/20171116-.com.apple.Foundation.NSItemProvider.FgbqxL.jpg",
         "header_overlay": 70,
         "padding_top": 0,
-        "padding_bottom": 36
+        "padding_bottom": 64
       }
     },
     "1787136658bc232081": {
@@ -114,8 +114,8 @@
       "settings": {
         "heading": "",
         "background": "stripes-dark",
-        "padding_top": 48,
-        "padding_bottom": 96
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "pattern_feature_split_a9fDWm": {

@@ -175,12 +175,12 @@
     flex-direction: column;
     gap: 4rem;
     padding-top: 2.4rem;
-    padding-bottom: var(--pattern-section-space);
+    padding-bottom: var(--band-pad-dark);
   }
 
   /* On paper the section runs on from the one above; on a coloured band it needs full top space */
   .pattern-genres:not(.pattern-genres--bg-paper) .pattern-genres__inner {
-    padding-top: var(--pattern-section-space);
+    padding-top: var(--band-pad-dark);
   }
 
   .pattern-genres__head {
@@ -198,7 +198,7 @@
   }
 
   .pattern-genres__heading {
-    font-size: clamp(4rem, 5vw, 7.2rem);
+    font-size: var(--size-display);
     line-height: 1;
     letter-spacing: -0.04em;
   }

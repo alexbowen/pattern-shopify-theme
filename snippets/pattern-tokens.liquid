@@ -141,7 +141,34 @@
     /* Layout */
     --pattern-wrap-max: 144rem;
     --pattern-gutter: 4.8rem;
-    --pattern-section-space: 9.6rem;
+
+    /* Spacing: one even scale (8 16 24 32 48 64 96 px) and one vertical padding per section type.
+       Each section has ONE source of space top and bottom (its own padding); nothing stacks a
+       margin on top of it. Mobile values (under 900px) are set below.
+       - --section-pad: standard paper sections (new-in, featured, editorial, related records)
+       - --band-pad-dark: dark / coloured bands (genre tiles, service row, Visit)
+       - --band-pad-slim: slim bands (Now playing bar, gift vouchers)
+       - --footer-pad: the footer
+       - --block-gap: related blocks inside a section; --grid-row-gap: rows of record cards */
+    --space-8: 0.8rem;
+    --space-16: 1.6rem;
+    --space-24: 2.4rem;
+    --space-32: 3.2rem;
+    --space-48: 4.8rem;
+    --space-64: 6.4rem;
+    --space-96: 9.6rem;
+    --section-pad: var(--space-64);
+    --band-pad-dark: var(--space-64);
+    --band-pad-slim: var(--space-32);
+    --footer-pad: var(--space-48);
+    --block-gap: var(--space-32);
+    --grid-row-gap: var(--space-24);
+    --pattern-section-space: var(--section-pad);
+
+    /* Heading sizes: display (section titles: Latest arrivals, Browse by genre…) and the
+       secondary heading (the service band's "One flat rate", Visit, Newsletter, More like this) */
+    --size-display: clamp(4rem, 5vw, 7.2rem);
+    --size-heading-2: clamp(3rem, 2.7vw, 4rem);
 
     /* Aliases for components built before the tokens */
     --pattern-charcoal: var(--pattern-ink);
@@ -156,7 +183,10 @@
   @media screen and (max-width: 900px) {
     :root {
       --pattern-gutter: 2rem;
-      --pattern-section-space: 6.4rem;
+      --section-pad: var(--space-48);
+      --band-pad-dark: var(--space-48);
+      --band-pad-slim: var(--space-24);
+      --footer-pad: var(--space-32);
       --tab-gap: 2.8rem;
       --tab-label-gap: 3.4rem;
     }

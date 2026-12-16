@@ -516,11 +516,15 @@
 }
 
 /* ===== Related products ===== */
+.template-product .related-products .product-grid {
+  row-gap: var(--grid-row-gap);
+}
+
 .template-product .related-products__heading {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.8rem, 3vw, 4rem);
-  letter-spacing: -0.035em;
+  font-size: var(--size-heading-2);
+  letter-spacing: -0.04em;
   color: var(--pattern-ink);
 }
 
