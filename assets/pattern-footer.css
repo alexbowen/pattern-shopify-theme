@@ -362,3 +362,17 @@ body:has(#MainContent > .shopify-section:last-child .pattern-visit) .footer.patt
   margin-top: 0;
   padding-top: 0;
 }
+
+/* ===== One source of space at the top of the footer =====
+   "Show social icons" makes Dawn render .footer__content-top, but the icons are drawn in the
+   bottom area (pattern-footer-social), so with no footer blocks and no newsletter form that top
+   area is empty and only adds its 5rem padding. Hide it then, and let the footer's own padding
+   (Theme editor > Footer > padding, 48px) be the only space above the footer content. */
+.footer .footer__content-top:not(:has(.footer__blocks-wrapper, .newsletter-form)) {
+  display: none;
+}
+
+.footer .footer__content-top:not(:has(.footer__blocks-wrapper, .newsletter-form)) + .footer__content-bottom {
+  padding-top: 0;
+  border-top: 0;
+}

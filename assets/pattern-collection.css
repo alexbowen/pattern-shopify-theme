@@ -1026,3 +1026,9 @@
   }
 }
 
+
+/* ===== Rows of record cards: the --grid-row-gap token (24px), not the global 8px grid spacing
+   setting, so rows breathe without the page stretching. Columns are unchanged. ===== */
+:is(.template-collection, .template-search) #ProductGridContainer .product-grid {
+  row-gap: var(--grid-row-gap);
+}
