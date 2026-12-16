@@ -62,7 +62,7 @@
             "title": ""
           },
           "blocks": {
-            "audioly_sticky_audio_player_product_card_play_pause_button_x7DcbK": {
+            "audioly_sticky_audio_player_product_card_play_pause_button_yfmrcR": {
               "type": "shopify://apps/audioly-sticky-audio-player/blocks/product-card-play-pause-button/1f530410-ca0c-4485-98fc-b2daea5cb117",
               "settings": {
                 "product": "{{closest.product}}",
@@ -79,7 +79,7 @@
             }
           },
           "block_order": [
-            "audioly_sticky_audio_player_product_card_play_pause_button_x7DcbK"
+            "audioly_sticky_audio_player_product_card_play_pause_button_yfmrcR"
           ]
         }
       },
