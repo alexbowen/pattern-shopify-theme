@@ -106,107 +106,6 @@
         "include_margins": false
       }
     },
-    "pattern_featured_records_demo": {
-      "type": "pattern-featured-record-section",
-      "blocks": {
-        "fr_long": {
-          "type": "pattern-featured-record",
-          "settings": {
-            "product": "inta-city-runnin-outta-time-journey-to-the-sun-remixes",
-            "label": "Staff pick",
-            "layout": "vertical",
-            "size": "standard",
-            "background": "none",
-            "show_genres": true,
-            "show_description": true,
-            "description_lines": 3,
-            "description_override": "",
-            "show_comment": true,
-            "comment_override": "",
-            "show_button": true,
-            "show_add_to_cart": true
-          },
-          "blocks": {}
-        },
-        "fr_comment": {
-          "type": "pattern-featured-record",
-          "settings": {
-            "product": "dj-sneak-voodoo-salon020-b2b",
-            "label": "Staff pick",
-            "layout": "vertical",
-            "size": "standard",
-            "background": "none",
-            "show_genres": true,
-            "show_description": true,
-            "description_lines": 3,
-            "description_override": "",
-            "show_comment": true,
-            "comment_override": "A Chicago staple in the shop this summer. Drop it after something deep and watch the room lift.",
-            "show_button": true,
-            "show_add_to_cart": false
-          },
-          "blocks": {}
-        },
-        "fr_soldout": {
-          "type": "pattern-featured-record",
-          "settings": {
-            "product": "2302-untitled",
-            "label": "Staff pick",
-            "layout": "vertical",
-            "size": "standard",
-            "background": "none",
-            "show_genres": true,
-            "show_description": true,
-            "description_lines": 3,
-            "description_override": "",
-            "show_comment": true,
-            "comment_override": "",
-            "show_button": true,
-            "show_add_to_cart": false
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "fr_long",
-        "fr_comment",
-        "fr_soldout"
-      ],
-      "disabled": true,
-      "settings": {
-        "eyebrow": "This month",
-        "heading": "Staff picks",
-        "background": "none"
-      }
-    },
-    "apps_featured_records_demo": {
-      "type": "apps",
-      "blocks": {
-        "audioly_featured_records_play_buttons": {
-          "type": "shopify://apps/audioly-sticky-audio-player/blocks/play-pause-buttons-featured-collection/1f530410-ca0c-4485-98fc-b2daea5cb117",
-          "settings": {
-            "collection": "weekly-electronic",
-            "productsToShow": 18,
-            "size": 56,
-            "position": "center",
-            "padding": 0,
-            "mobileSettingsEnabled": false,
-            "sizeOnMobile": 56,
-            "positionOnMobile": "center",
-            "paddingOnMobile": 0,
-            "hideIfPointerIsFine": false,
-            "alwaysVisibleIfActive": true
-          }
-        }
-      },
-      "block_order": [
-        "audioly_featured_records_play_buttons"
-      ],
-      "disabled": true,
-      "settings": {
-        "include_margins": false
-      }
-    },
     "pattern_new_in_views": {
       "type": "pattern-new-in-views",
       "blocks": {
@@ -611,144 +510,6 @@
         "background": "stripes-dark"
       }
     },
-    "pattern_columns_feature_demo": {
-      "type": "pattern-columns",
-      "blocks": {
-        "col_a": {
-          "type": "pattern-column",
-          "settings": {
-            "background": "paper",
-            "overlay_opacity": 50,
-            "padding": "medium",
-            "align": "center",
-            "min_height": "auto"
-          },
-          "blocks": {
-            "feat": {
-              "type": "pattern-featured-record",
-              "settings": {
-                "product": "wbeeza-the-bump-ep-te-ns1002",
-                "label": "Record of the week",
-                "layout": "horizontal",
-                "size": "standard",
-                "background": "paper",
-                "show_genres": true,
-                "show_description": true,
-                "description_lines": 3,
-                "description_override": "",
-                "show_comment": true,
-                "comment_override": "",
-                "show_button": true,
-                "show_add_to_cart": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "feat"
-          ]
-        },
-        "col_b": {
-          "type": "pattern-column",
-          "settings": {
-            "background": "paper",
-            "overlay_opacity": 50,
-            "padding": "medium",
-            "align": "top",
-            "min_height": "auto"
-          },
-          "blocks": {
-            "pattern_featured_record_KcyMd8": {
-              "type": "pattern-featured-record",
-              "name": "Featured record",
-              "settings": {
-                "product": "sphere-inside-ourselves-bbe714alp",
-                "label": "Staff pick",
-                "layout": "horizontal",
-                "size": "standard",
-                "background": "paper",
-                "show_genres": true,
-                "show_description": true,
-                "description_lines": 3,
-                "description_override": "",
-                "show_comment": true,
-                "comment_override": "",
-                "show_button": true,
-                "show_add_to_cart": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "pattern_featured_record_KcyMd8"
-          ]
-        }
-      },
-      "block_order": [
-        "col_a",
-        "col_b"
-      ],
-      "disabled": true,
-      "settings": {
-        "ratio": "50-50",
-        "width": "full",
-        "gap": "none",
-        "mobile_order": "normal",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "pattern_service_row": {
-      "type": "pattern-service-row",
-      "blocks": {
-        "service_postage": {
-          "type": "service",
-          "settings": {
-            "icon": "parcel",
-            "label": "POSTAGE · EU & UK",
-            "highlight": "Flat rate in PT & ES",
-            "text": "Flat-rate postage to Portugal and Spain for up to 4 items. We also ship across the EU and the UK, with rates shown at checkout.",
-            "link": "/policies/shipping-policy",
-            "link_label": "Shipping details"
-          }
-        },
-        "service_collect": {
-          "type": "service",
-          "settings": {
-            "icon": "storefront",
-            "label": "Collect · Alcântara",
-            "highlight": "Collect in store",
-            "text": "Place an order and select collect from store  at checkout. Once confirmed you can collect your order during opening hours.",
-            "link": "/policies/shipping-policy",
-            "link_label": "How collection works"
-          }
-        },
-        "service_lisbon": {
-          "type": "service",
-          "disabled": true,
-          "settings": {
-            "icon": "clock",
-            "label": "Delivery · Lisbon",
-            "highlight": "Lisbon in 24 hours",
-            "text": "Flat-fee 24 hour express delivery on up to 4 items within Lisbon postcodes.",
-            "link": "/policies/shipping-policy",
-            "link_label": "Delivery zones"
-          }
-        }
-      },
-      "block_order": [
-        "service_postage",
-        "service_collect",
-        "service_lisbon"
-      ],
-      "disabled": true,
-      "settings": {
-        "heading": "",
-        "background": "stripes-dark",
-        "padding_top": 48,
-        "padding_bottom": 96
-      }
-    },
     "pattern_new_in_views_KEeDHL": {
       "type": "pattern-new-in-views",
       "blocks": {
@@ -798,60 +559,6 @@
         "browse_note_text": "",
         "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
         "browse_note_link_text": "Plus more titles available to order"
-      }
-    },
-    "pattern_space_band": {
-      "type": "pattern-space-band",
-      "blocks": {
-        "event_gfLeJM": {
-          "type": "event",
-          "settings": {
-            "date": "21 Nov",
-            "name": "Event name — 19:00",
-            "link": ""
-          }
-        },
-        "event_1": {
-          "type": "event",
-          "settings": {
-            "date": "[DD MMM]",
-            "name": "[Event name] — [time]",
-            "link": ""
-          }
-        },
-        "event_2": {
-          "type": "event",
-          "settings": {
-            "date": "[DD MMM]",
-            "name": "[Event name] — [time]",
-            "link": ""
-          }
-        },
-        "event_3": {
-          "type": "event",
-          "settings": {
-            "date": "[DD MMM]",
-            "name": "[Event name] — [time]",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "event_gfLeJM",
-        "event_1",
-        "event_2",
-        "event_3"
-      ],
-      "disabled": true,
-      "settings": {
-        "overlay_opacity": 70,
-        "label": "The space",
-        "heading": "A room for records, and for people.",
-        "heading_accent": "",
-        "heading_end": "",
-        "events_label": "What’s on",
-        "link_label": "See everything coming up",
-        "link": ""
       }
     },
     "179548282811c2c151": {
@@ -916,65 +623,6 @@
         "include_margins": true
       }
     },
-    "pattern_editorial_row": {
-      "type": "pattern-editorial-row",
-      "blocks": {
-        "story_mix": {
-          "type": "story",
-          "settings": {
-            "image": "shopify://shop_images/Ni5qcGVn_c1987202-a066-4fb4-9a4d-3315ee71f5f6.jpg",
-            "tag": "Mix",
-            "title": "Don Cherry",
-            "blurb": "[One line on the mix and who made it.]",
-            "link": ""
-          }
-        },
-        "story_label": {
-          "type": "story",
-          "settings": {
-            "image": "shopify://shop_images/Lush_20-_20Spooky_6c4397bd-bacf-4d92-9646-cca719a99af8.webp",
-            "tag": "Label spotlight",
-            "title": "4AD",
-            "blurb": "[One line on why this label matters right now.]",
-            "link": ""
-          }
-        },
-        "story_pick": {
-          "type": "story",
-          "settings": {
-            "image": "shopify://shop_images/11_-_jazzy_sport_music_shop_tokyo_2.jpg",
-            "tag": "Staff pick",
-            "title": "Jazzy Sport",
-            "blurb": "[One line from whoever picked it.]",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "story_mix",
-        "story_label",
-        "story_pick"
-      ],
-      "disabled": true,
-      "settings": {
-        "label": "",
-        "heading": "From the shop",
-        "heading_accent": "",
-        "heading_end": "",
-        "link_label": "All news",
-        "link": "/blogs/news",
-        "source": "stories",
-        "blog": "",
-        "posts_count": 3,
-        "show_excerpt": true,
-        "show_date": true,
-        "show_tag": true,
-        "columns": "3",
-        "mobile_layout": "stacked",
-        "background": "paper",
-        "container_width": "standard"
-      }
-    },
     "pattern_visit": {
       "type": "pattern-visit",
       "settings": {
@@ -1004,19 +652,13 @@
     "pattern_hero",
     "pattern_this_week",
     "apps_this_week_audioly",
-    "pattern_featured_records_demo",
-    "apps_featured_records_demo",
     "pattern_new_in_views",
     "apps_new_in_views_audioly",
     "pattern_genre_tiles",
     "pattern_columns_NDm4kL",
     "pattern_gift_cards_E6VxJi",
-    "pattern_columns_feature_demo",
-    "pattern_service_row",
     "pattern_new_in_views_KEeDHL",
-    "pattern_space_band",
     "179548282811c2c151",
-    "pattern_editorial_row",
     "pattern_visit"
   ]
 }
