@@ -1,0 +1,12 @@
+{
+  "name": "pattern-theme-scripts",
+  "private": true,
+  "description": "Dev-only tools for the Pattern theme (not part of the theme; ignored by .shopifyignore).",
+  "type": "module",
+  "scripts": {
+    "measure": "node measure-layout.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
