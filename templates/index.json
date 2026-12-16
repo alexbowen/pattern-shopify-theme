@@ -319,105 +319,6 @@
         "include_margins": false
       }
     },
-    "pattern_gift_cards_E6VxJi": {
-      "type": "pattern-gift-cards",
-      "name": "Pattern gift cards",
-      "settings": {
-        "show": true,
-        "heading": "Gift vouchers",
-        "text": "Delivered by email and redeemable online or in the shop.",
-        "product": "",
-        "button_label": "Available here",
-        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
-        "background": "sand"
-      }
-    },
-    "pattern_columns_feature_demo": {
-      "type": "pattern-columns",
-      "blocks": {
-        "col_a": {
-          "type": "pattern-column",
-          "settings": {
-            "background": "stripes-dark",
-            "overlay_opacity": 50,
-            "padding": "medium",
-            "align": "center",
-            "min_height": "auto"
-          },
-          "blocks": {
-            "feat": {
-              "type": "pattern-featured-record",
-              "settings": {
-                "product": "wbeeza-the-bump-ep-te-ns1002",
-                "label": "Record of the week",
-                "layout": "horizontal",
-                "size": "standard",
-                "background": "dark",
-                "show_genres": true,
-                "show_description": true,
-                "description_lines": 3,
-                "description_override": "",
-                "show_comment": true,
-                "comment_override": "",
-                "show_button": true,
-                "show_add_to_cart": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "feat"
-          ]
-        },
-        "col_b": {
-          "type": "pattern-column",
-          "settings": {
-            "background": "stripes-dark",
-            "overlay_opacity": 50,
-            "padding": "medium",
-            "align": "top",
-            "min_height": "auto"
-          },
-          "blocks": {
-            "pattern_featured_record_KcyMd8": {
-              "type": "pattern-featured-record",
-              "name": "Featured record",
-              "settings": {
-                "product": "sphere-inside-ourselves-bbe714alp",
-                "label": "Staff pick",
-                "layout": "horizontal",
-                "size": "standard",
-                "background": "dark",
-                "show_genres": true,
-                "show_description": true,
-                "description_lines": 3,
-                "description_override": "",
-                "show_comment": true,
-                "comment_override": "",
-                "show_button": true,
-                "show_add_to_cart": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "pattern_featured_record_KcyMd8"
-          ]
-        }
-      },
-      "block_order": [
-        "col_a",
-        "col_b"
-      ],
-      "settings": {
-        "ratio": "50-50",
-        "width": "full",
-        "gap": "none",
-        "mobile_order": "normal",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "pattern_genre_tiles": {
       "type": "pattern-genre-tiles",
       "blocks": {
@@ -609,6 +510,245 @@
         "origins_all_link": ""
       }
     },
+    "pattern_columns_NDm4kL": {
+      "type": "pattern-columns",
+      "blocks": {
+        "pattern_column_dyV68A": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "center",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "pattern_featured_record_kV7CrT": {
+              "type": "pattern-featured-record",
+              "name": "Featured record",
+              "settings": {
+                "product": "disco-pogo-a-disco-pogo-tribute-to-andrew-weatherall-9781068764233",
+                "label": "Staff pick",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "paper",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "pattern_featured_record_kV7CrT"
+          ]
+        },
+        "pattern_column_jUzDia": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "center",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "pattern_featured_record_tTJAkA": {
+              "type": "pattern-featured-record",
+              "name": "Featured record",
+              "settings": {
+                "product": "the-chronicles-of-doom-unraveling-raps-masked-iconoclast",
+                "label": "Staff pick",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "paper",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "pattern_featured_record_tTJAkA"
+          ]
+        }
+      },
+      "block_order": [
+        "pattern_column_dyV68A",
+        "pattern_column_jUzDia"
+      ],
+      "name": "Pattern columns",
+      "settings": {
+        "ratio": "50-50",
+        "width": "full",
+        "gap": "none",
+        "mobile_order": "normal",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "pattern_gift_cards_E6VxJi": {
+      "type": "pattern-gift-cards",
+      "name": "Pattern gift cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift vouchers",
+        "text": "Delivered by email and redeemable online or in the shop.",
+        "product": "",
+        "button_label": "Available here",
+        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
+        "background": "stripes-dark"
+      }
+    },
+    "pattern_columns_feature_demo": {
+      "type": "pattern-columns",
+      "blocks": {
+        "col_a": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "center",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "feat": {
+              "type": "pattern-featured-record",
+              "settings": {
+                "product": "wbeeza-the-bump-ep-te-ns1002",
+                "label": "Record of the week",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "paper",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "feat"
+          ]
+        },
+        "col_b": {
+          "type": "pattern-column",
+          "settings": {
+            "background": "paper",
+            "overlay_opacity": 50,
+            "padding": "medium",
+            "align": "top",
+            "min_height": "auto"
+          },
+          "blocks": {
+            "pattern_featured_record_KcyMd8": {
+              "type": "pattern-featured-record",
+              "name": "Featured record",
+              "settings": {
+                "product": "sphere-inside-ourselves-bbe714alp",
+                "label": "Staff pick",
+                "layout": "horizontal",
+                "size": "standard",
+                "background": "paper",
+                "show_genres": true,
+                "show_description": true,
+                "description_lines": 3,
+                "description_override": "",
+                "show_comment": true,
+                "comment_override": "",
+                "show_button": true,
+                "show_add_to_cart": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "pattern_featured_record_KcyMd8"
+          ]
+        }
+      },
+      "block_order": [
+        "col_a",
+        "col_b"
+      ],
+      "disabled": true,
+      "settings": {
+        "ratio": "50-50",
+        "width": "full",
+        "gap": "none",
+        "mobile_order": "normal",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "pattern_new_in_views_KEeDHL": {
+      "type": "pattern-new-in-views",
+      "blocks": {
+        "view_bWjJ6U": {
+          "type": "view",
+          "settings": {
+            "label": "All",
+            "collection": "coming-soon-electronic",
+            "see_all_label": "All coming soon"
+          }
+        },
+        "view_MBe8NG": {
+          "type": "view",
+          "settings": {
+            "label": "This week",
+            "collection": "this-week-coming-soon",
+            "see_all_label": "All arriving this week"
+          }
+        },
+        "view_LH93Yw": {
+          "type": "view",
+          "settings": {
+            "label": "Pre order",
+            "collection": "pre-order-coming-soon",
+            "see_all_label": "All pre-orders"
+          }
+        }
+      },
+      "block_order": [
+        "view_bWjJ6U",
+        "view_MBe8NG",
+        "view_LH93Yw"
+      ],
+      "name": "Pattern new in (views)",
+      "settings": {
+        "heading": "Coming soon",
+        "anchor_id": "coming-soon",
+        "products_to_show": 12,
+        "products_on_mobile": 8,
+        "container_width": "standard",
+        "image_ratio": "square",
+        "tabs_label": "Show",
+        "show_tab_counts": false,
+        "show_count": false,
+        "show_stock_marker": false,
+        "show_browse_note": false,
+        "browse_note_text": "",
+        "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
+        "browse_note_link_text": "Plus more titles available to order"
+      }
+    },
     "pattern_service_row": {
       "type": "pattern-service-row",
       "blocks": {
@@ -711,145 +851,6 @@
         "events_label": "What’s on",
         "link_label": "See everything coming up",
         "link": ""
-      }
-    },
-    "pattern_new_in_views_KEeDHL": {
-      "type": "pattern-new-in-views",
-      "blocks": {
-        "view_bWjJ6U": {
-          "type": "view",
-          "settings": {
-            "label": "All",
-            "collection": "coming-soon-electronic",
-            "see_all_label": "All coming soon"
-          }
-        },
-        "view_MBe8NG": {
-          "type": "view",
-          "settings": {
-            "label": "This week",
-            "collection": "this-week-coming-soon",
-            "see_all_label": "All arriving this week"
-          }
-        },
-        "view_LH93Yw": {
-          "type": "view",
-          "settings": {
-            "label": "Pre order",
-            "collection": "pre-order-coming-soon",
-            "see_all_label": "All pre-orders"
-          }
-        }
-      },
-      "block_order": [
-        "view_bWjJ6U",
-        "view_MBe8NG",
-        "view_LH93Yw"
-      ],
-      "name": "Pattern new in (views)",
-      "settings": {
-        "heading": "Coming soon",
-        "anchor_id": "coming-soon",
-        "products_to_show": 12,
-        "products_on_mobile": 8,
-        "container_width": "standard",
-        "image_ratio": "square",
-        "tabs_label": "Show",
-        "show_tab_counts": false,
-        "show_count": false,
-        "show_stock_marker": false,
-        "show_browse_note": false,
-        "browse_note_text": "",
-        "browse_note_link": "/collections/available-to-order?sort_by=title-ascending",
-        "browse_note_link_text": "Plus more titles available to order"
-      }
-    },
-    "pattern_columns_NDm4kL": {
-      "type": "pattern-columns",
-      "blocks": {
-        "pattern_column_dyV68A": {
-          "type": "pattern-column",
-          "settings": {
-            "background": "stripes-dark",
-            "overlay_opacity": 50,
-            "padding": "medium",
-            "align": "center",
-            "min_height": "auto"
-          },
-          "blocks": {
-            "pattern_featured_record_kV7CrT": {
-              "type": "pattern-featured-record",
-              "name": "Featured record",
-              "settings": {
-                "product": "disco-pogo-a-disco-pogo-tribute-to-andrew-weatherall-9781068764233",
-                "label": "Staff pick",
-                "layout": "horizontal",
-                "size": "standard",
-                "background": "paper",
-                "show_genres": true,
-                "show_description": true,
-                "description_lines": 3,
-                "description_override": "",
-                "show_comment": true,
-                "comment_override": "",
-                "show_button": true,
-                "show_add_to_cart": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "pattern_featured_record_kV7CrT"
-          ]
-        },
-        "pattern_column_jUzDia": {
-          "type": "pattern-column",
-          "settings": {
-            "background": "stripes-dark",
-            "overlay_opacity": 50,
-            "padding": "medium",
-            "align": "center",
-            "min_height": "auto"
-          },
-          "blocks": {
-            "pattern_featured_record_tTJAkA": {
-              "type": "pattern-featured-record",
-              "name": "Featured record",
-              "settings": {
-                "product": "the-chronicles-of-doom-unraveling-raps-masked-iconoclast",
-                "label": "Staff pick",
-                "layout": "horizontal",
-                "size": "standard",
-                "background": "paper",
-                "show_genres": true,
-                "show_description": true,
-                "description_lines": 3,
-                "description_override": "",
-                "show_comment": true,
-                "comment_override": "",
-                "show_button": true,
-                "show_add_to_cart": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "pattern_featured_record_tTJAkA"
-          ]
-        }
-      },
-      "block_order": [
-        "pattern_column_dyV68A",
-        "pattern_column_jUzDia"
-      ],
-      "name": "Pattern columns",
-      "settings": {
-        "ratio": "50-50",
-        "width": "full",
-        "gap": "none",
-        "mobile_order": "normal",
-        "padding_top": 0,
-        "padding_bottom": 0
       }
     },
     "179548282811c2c151": {
@@ -973,17 +974,6 @@
         "container_width": "standard"
       }
     },
-    "pattern_gift_cards": {
-      "type": "pattern-gift-cards",
-      "settings": {
-        "show": true,
-        "heading": "Gift cards",
-        "text": "Not sure what to pick? Send a Pattern gift card, delivered by email and redeemable online or in the shop.",
-        "product": "",
-        "button_label": "Choose an amount",
-        "background": "sand"
-      }
-    },
     "pattern_visit": {
       "type": "pattern-visit",
       "settings": {
@@ -1017,16 +1007,15 @@
     "apps_featured_records_demo",
     "pattern_new_in_views",
     "apps_new_in_views_audioly",
+    "pattern_genre_tiles",
+    "pattern_columns_NDm4kL",
     "pattern_gift_cards_E6VxJi",
     "pattern_columns_feature_demo",
-    "pattern_genre_tiles",
     "pattern_service_row",
-    "pattern_space_band",
     "pattern_new_in_views_KEeDHL",
-    "pattern_columns_NDm4kL",
+    "pattern_space_band",
     "179548282811c2c151",
     "pattern_editorial_row",
-    "pattern_gift_cards",
     "pattern_visit"
   ]
 }
