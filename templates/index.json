@@ -442,7 +442,7 @@
                 "product": "disco-pogo-a-disco-pogo-tribute-to-andrew-weatherall-9781068764233",
                 "label": "Staff pick",
                 "layout": "horizontal",
-                "size": "large",
+                "size": "compact",
                 "background": "clay",
                 "show_genres": true,
                 "show_description": true,
@@ -477,7 +477,7 @@
                 "product": "the-chronicles-of-doom-unraveling-raps-masked-iconoclast",
                 "label": "Staff pick",
                 "layout": "horizontal",
-                "size": "large",
+                "size": "compact",
                 "background": "clay",
                 "show_genres": true,
                 "show_description": true,
@@ -503,8 +503,8 @@
       "name": "Pattern columns",
       "settings": {
         "ratio": "50-50",
-        "width": "full",
-        "gap": "none",
+        "width": "contained",
+        "gap": "large",
         "mobile_order": "normal",
         "padding_top": 0,
         "padding_bottom": 0
