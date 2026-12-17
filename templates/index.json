@@ -218,6 +218,19 @@
         "include_margins": false
       }
     },
+    "pattern_gift_cards_E6VxJi": {
+      "type": "pattern-gift-cards",
+      "name": "Pattern gift cards",
+      "settings": {
+        "show": true,
+        "heading": "Gift vouchers",
+        "text": "Delivered by email and redeemable online or in the shop.",
+        "product": "",
+        "button_label": "Available here",
+        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
+        "background": "stripes-dark"
+      }
+    },
     "pattern_genre_tiles": {
       "type": "pattern-genre-tiles",
       "blocks": {
@@ -398,7 +411,7 @@
         "heading": "Browse by genre",
         "heading_accent": "",
         "anchor_id": "browse-by-genre",
-        "background": "stripes-dark",
+        "background": "paper",
         "text": "",
         "collection": "",
         "link_label": "All records",
@@ -415,7 +428,7 @@
         "pattern_column_dyV68A": {
           "type": "pattern-column",
           "settings": {
-            "background": "paper",
+            "background": "stripes-dark",
             "overlay_opacity": 50,
             "padding": "medium",
             "align": "center",
@@ -430,7 +443,7 @@
                 "label": "Staff pick",
                 "layout": "horizontal",
                 "size": "standard",
-                "background": "paper",
+                "background": "clay",
                 "show_genres": true,
                 "show_description": true,
                 "description_lines": 3,
@@ -450,7 +463,7 @@
         "pattern_column_jUzDia": {
           "type": "pattern-column",
           "settings": {
-            "background": "paper",
+            "background": "stripes-dark",
             "overlay_opacity": 50,
             "padding": "medium",
             "align": "center",
@@ -465,7 +478,7 @@
                 "label": "Staff pick",
                 "layout": "horizontal",
                 "size": "standard",
-                "background": "paper",
+                "background": "clay",
                 "show_genres": true,
                 "show_description": true,
                 "description_lines": 3,
@@ -495,19 +508,6 @@
         "mobile_order": "normal",
         "padding_top": 0,
         "padding_bottom": 0
-      }
-    },
-    "pattern_gift_cards_E6VxJi": {
-      "type": "pattern-gift-cards",
-      "name": "Pattern gift cards",
-      "settings": {
-        "show": true,
-        "heading": "Gift vouchers",
-        "text": "Delivered by email and redeemable online or in the shop.",
-        "product": "",
-        "button_label": "Available here",
-        "image": "shopify://shop_images/PatternedAI-free-image-1753180800249.png",
-        "background": "stripes-dark"
       }
     },
     "pattern_new_in_views_KEeDHL": {
@@ -654,9 +654,9 @@
     "apps_this_week_audioly",
     "pattern_new_in_views",
     "apps_new_in_views_audioly",
+    "pattern_gift_cards_E6VxJi",
     "pattern_genre_tiles",
     "pattern_columns_NDm4kL",
-    "pattern_gift_cards_E6VxJi",
     "pattern_new_in_views_KEeDHL",
     "179548282811c2c151",
     "pattern_visit"
