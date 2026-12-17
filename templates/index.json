@@ -477,7 +477,7 @@
                 "product": "the-chronicles-of-doom-unraveling-raps-masked-iconoclast",
                 "label": "Staff pick",
                 "layout": "horizontal",
-                "size": "compact",
+                "size": "standard",
                 "background": "clay",
                 "show_genres": true,
                 "show_description": true,
@@ -503,8 +503,8 @@
       "name": "Pattern columns",
       "settings": {
         "ratio": "50-50",
-        "width": "contained",
-        "gap": "large",
+        "width": "full",
+        "gap": "none",
         "mobile_order": "normal",
         "padding_top": 0,
         "padding_bottom": 0
